@@ -35,6 +35,15 @@ player's own pick and year, observed totals, and signed gaps from the modeled
 outcome. The [method and validation](expected-pick-reference-report.md) and
 [five technical approvals](technical-panel.md) document its scope.
 
+All five technical reviewers approved the expected-pick method (mean score
+96.4/100). Five new AI reviewers representing basic NBA fans then used the
+rendered page without instructions on its controls. Each chose a pick, explained
+the reference, found another player, returned to the comparison and reported
+satisfaction. Three initially needed to enter a complete name. The revised
+search accepts unique partial names and offers a choice for ambiguous ones.
+The [first-exposure and follow-up records](fan-review.md) distinguish the fan
+study from the model validation.
+
 The private repository includes the portfolio source changes and data needed to
 reconstruct the working website in [portfolio-draft.patch](portfolio-draft.patch).
 The base is commit `63520a139dd93ca1f287a5e010cc08784cc3317c` of
