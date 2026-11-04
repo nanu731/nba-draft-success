@@ -20,3 +20,7 @@ Reviewed November 4, 2026. The four R scripts collect a draft ledger, measure im
 - Starting with 279 players who met the 1,000-minute performance threshold, checked the contract responses, player identity, active flag, cap hit, contract seasons and team for the 267 eligible candidates. Reproduced all 180 matches across three salary budgets. The contract evidence dates to October 23, 2026. The scenario carries previous-season WAR forward under those terms. It does not establish roster changes after the snapshot, future performance or a negotiated trade price.
 
 **Disposition:** all four findings are resolved. The portfolio's three JSON inputs match the reviewed exports byte for byte, including the final 2,000-resample analysis. The separate blind panel follows Brain's handoff of the populated draft.
+
+### After the first panel
+
+At analysis revision `d016583`, independently refitting the selected models on 2009–2019 reproduced the counts, mean signed errors and RMSEs in all eight held-out outcome-by-tier rows. For picks 1–5, the flat rate model underpredicted measured LEBRON by 0.777 points per 100 possessions on average across 15 players from 2020–2022. This illustrates the cost of pooling the whole draft. All ten comparison profiles with no NBA minutes now explicitly carry zero minutes and an undefined rate for both target and outcome. The project validator also passed its checks of the one-standard-error selection cutoffs. These checks concern the underlying exports; later reader scores belong in the panel record.
