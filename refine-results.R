@@ -1,6 +1,23 @@
 # Rebuild display diagnostics and examples without rerunning unchanged models
 # or bootstrap draws: Rscript refine-results.R
 suppressPackageStartupMessages({library(tidyverse); library(jsonlite)})
+contract_pool_file <- ".source-current-contract-pool.csv"
+contract_pool_hash <- function() {
+  strsplit(system2("shasum", c("-a", "256", contract_pool_file), stdout = TRUE), " ")[[1]][1]
+}
+
+read_contract_pool <- function(trade) {
+  if (!is.null(trade$annual_source_pool_sha256) &&
+      !identical(contract_pool_hash(), trade$annual_source_pool_sha256)) {
+    stop("Contract pool differs from the recorded source. Rebuild trade-benchmarks.R first.")
+  }
+  pool <- read_csv(contract_pool_file, show_col_types = FALSE,
+                   col_types = cols(retrieved = col_character()))
+  stopifnot(nrow(pool) == trade$matched_contracts, !anyDuplicated(pool$nba_id),
+            all(pool$cap_hit > 0), all(is.finite(pool$war)))
+  pool
+}
+
 add_annual_alternatives <- function(trade,pool) {
   if (is.data.frame(trade$annual_matches)) trade$annual_matches <- transpose(trade$annual_matches)
   trade$annual_matches <- map(trade$annual_matches,function(row) {
@@ -144,10 +161,7 @@ refine_results <- function(examples_only = FALSE) {
 
   if (file.exists("trade-benchmarks.json") && file.exists(".source-current-contract-pool.csv")) {
     trade <- read_json("trade-benchmarks.json", simplifyVector = FALSE)
-    pool <- read_csv(".source-current-contract-pool.csv", show_col_types = FALSE,
-                     col_types = cols(retrieved = col_character()))
-    stopifnot(nrow(pool) == trade$matched_contracts, !anyDuplicated(pool$nba_id),
-              all(pool$cap_hit > 0), all(is.finite(pool$war)))
+    pool <- read_contract_pool(trade)
     fits <- map_dfr(results$picks, ~ tibble(pick = .x$pick, expected_war = .x$expected_war))
     ceilings <- quantile(pool$cap_hit, c(.25,.5,.75), names = FALSE)
     annual <- crossing(fits, tibble(budget_percentile = c(25,50,75), budget = ceilings)) |>
@@ -165,7 +179,7 @@ refine_results <- function(examples_only = FALSE) {
     trade$annual_matches <- annual
     trade$annual_cap_ceilings <- tibble(budget_percentile = c(25,50,75), budget = ceilings)
     trade$multi_year_optional <- TRUE
-    trade$annual_source_pool_sha256 <- strsplit(system2("shasum", c("-a", "256", ".source-current-contract-pool.csv"), stdout = TRUE), " ")[[1]][1]
+    trade$annual_source_pool_sha256 <- contract_pool_hash()
     trade <- add_annual_alternatives(trade,pool)
     write_json(trade, "trade-benchmarks.json", pretty = TRUE, auto_unbox = TRUE, na = "null", null = "null", digits = 6)
   }
@@ -175,17 +189,18 @@ refine_results <- function(examples_only = FALSE) {
 }
 
 if (sys.nframe() == 0L) {
-  if ("--examples-only" %in% commandArgs(trailingOnly = TRUE)) {
+  args <- commandArgs(trailingOnly = TRUE)
+  if ("--examples-only" %in% args) {
     refine_results(examples_only = TRUE)
-  } else if (any(c("--disclosures-only","--alternatives-only") %in% commandArgs(trailingOnly = TRUE))) {
+  } else if (any(c("--disclosures-only","--alternatives-only") %in% args)) {
     trade <- read_json("trade-benchmarks.json",simplifyVector = FALSE)
-    pool <- read_csv(".source-current-contract-pool.csv",show_col_types = FALSE,col_types = cols(retrieved = col_character()))
+    pool <- read_contract_pool(trade)
     write_json(add_annual_alternatives(trade,pool),"trade-benchmarks.json",pretty = TRUE,auto_unbox = TRUE,na = "null",null = "null",digits = 6)
-    if (!"--alternatives-only" %in% commandArgs(trailingOnly = TRUE)) {
+    if (!"--alternatives-only" %in% args) {
       source("career-diagnostics.R")
       update_career_disclosures()
     }
-    message(if ("--alternatives-only" %in% commandArgs(trailingOnly = TRUE)) {
+    message(if ("--alternatives-only" %in% args) {
       "Updated annual references and sourced counted term only; other diagnostics unchanged."
     } else "Added annual alternatives, sparse class observations and paired rank/timing disclosures; no model refits.")
   } else refine_results()
