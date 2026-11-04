@@ -1,5 +1,31 @@
 # NBA Draft Success
 
+## First four seasons after selection
+
+Among 735 players with a measurable four-season LEBRON rate, the rank correlation
+between overall pick number and on-court impact was −0.13 (95% whole-class
+bootstrap interval −0.16 to −0.10). Across 828 picks with resolved total
+production, the corresponding correlation with accumulated LEBRON WAR was −0.52
+(−0.56 to −0.47). Earlier picks produced more total value on average. A pick
+alone tells us much less about how effective an individual will be while playing.
+
+The primary sample contains 838 actual selections in 2009–2022. Ten players
+had missing ratings for a season they played. Ninety-three others had no NBA
+appearance during their four-season window. Their accumulated contribution was
+zero and their on-court rate is undefined.
+
+The one-standard-error selection rule retained a constant prediction for
+individual LEBRON rate. A line on log pick performed best in development among
+the rate candidates but offered only a small improvement. For total WAR the rule
+retained a line on log pick. In the held-out 2020–2022 drafts its prediction
+error was 4.60 wins against 5.55 for the mean-only baseline. Pick 56 was the
+only slot to clear the simultaneous residual screen and both stability checks.
+Its measured four-year average was 0.11 WAR, about 0.68 below the curve. This
+is a historical observation over 14 classes.
+
+[Model results](draft-results.json) · [Sources and methodology](research.md) ·
+[Career paths](career-paths.json) · [Contract scenarios](trade-benchmarks.json)
+
 ## Project purpose
 
 Analyze how NBA draft position relates to a player's career path, estimate the
@@ -39,7 +65,7 @@ Future work should consult it and update it when decisions change.
 | What player represents a pick's historical production? | Player comparisons matched on the same metrics and career window, with a range of outcomes. |
 | What present-day player value would we assign to a pick? | A dated, custom trade-value chart with visible metrics and editable assumptions. |
 
-## Proposed analysis approach — not yet finalized
+## Analysis workflow
 
 1. **Choose the sample and definitions.** Set draft years, pick coverage, the data
    cutoff, the career observation window, and what counts as success.
@@ -86,29 +112,29 @@ Future work should consult it and update it when decisions change.
   are different assets. Any later extension needs explicit slot probabilities,
   protection terms, and timing assumptions.
 
-## Candidate data sources
+## Data sources
 
-These are starting points for validation, not selected collection methods.
+See [research.md](research.md) and [provenance.json](provenance.json) for the sources used and their fingerprints.
 
 - [NBA draft history](https://www.nba.com/stats/draft/history): candidate source for
   draft selections.
 - [Basketball-Reference draft index](https://www.basketball-reference.com/draft/):
-  candidate source for draft records and career summaries. Its
+  source of draft records. Its
   [draft-data guide](https://faq.sports-reference.com/portal/en/kb/articles/draft-information-on-basketball-reference)
   describes the career statistics available on individual draft pages.
 - Season-level production, current player metrics, and contract data:
-  `TODO_VALIDATE_ADDITIONAL_SOURCES`.
+  BBall Index’s historical dashboard, Basketball-Reference regular-season totals, and Fanspo player contract records.
 
-## Open decisions
+## Scope and definitions
 
 | Decision | Status |
 | --- | --- |
-| Draft years and picks to include | `TODO_DRAFT_COVERAGE` |
-| Historical data cutoff and equal observation window | `TODO_CUTOFF_AND_CAREER_WINDOW` |
-| Primary production/impact measures and supporting measures | `LEBRON primary; secondary measures depend on coverage` |
-| Meaning and measurement of talent | `TODO_TALENT_DEFINITION` |
-| Career-path categories and thresholds | `TODO_CAREER_CATEGORIES` |
-| Current-day valuation date, inputs, and subjective rules | `TODO_TRADE_VALUE_RULES` |
+| Draft years and picks to include | Actual picks 1–60 in the 2009–2022 drafts for the main study |
+| Historical data cutoff and equal observation window | Through 2025–26, first four regular seasons since selection |
+| Primary production/impact measures and supporting measures | `Possession-weighted LEBRON rate and cumulative LEBRON WAR` |
+| Meaning and measurement of talent | On-court impact is observed through LEBRON. Isolating latent talent remains outside this study. |
+| Career-path categories and thresholds | Show yearly measured impact, rating coverage and empirical outcome percentiles. |
+| Current-day valuation date, inputs, and subjective rules | November 4, 2026 scenario using October 23 contract snapshots, prior-season WAR, a cap-hit budget and continuous contract years. |
 | Final presentation: report, dashboard, or another format | `Interactive project page in the existing portfolio` |
 
 ## Current status and next step
