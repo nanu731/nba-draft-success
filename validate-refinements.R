@@ -77,5 +77,7 @@ validate_refinements <- function() {
     close(abs(row$annual_difference), min(abs(available$war - row$target_annual_war)))
   }
   message("Validated 180 annual signed-pool matches, 180 same-slot examples, all 838 actual outcomes and playing-time/debut denominators; no bootstrap refit.")
+  source("validate-career-diagnostics.R")
+  validate_career_diagnostics()
 }
 if (sys.nframe() == 0L) validate_refinements()

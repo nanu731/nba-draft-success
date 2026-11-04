@@ -1,0 +1,87 @@
+# Validate only the new paired, annual and per-test-class diagnostics.
+suppressPackageStartupMessages({library(tidyverse); library(jsonlite)})
+validate_career_diagnostics <- function() {
+  output <- fromJSON("career-diagnostics.json")
+  actual <- read_json("actual-outcomes.json",simplifyVector = FALSE)
+  ledger <- read_csv(".source-draft-season-ledger.csv",show_col_types = FALSE) |>
+    filter(draft_year <= 2022,since_draft <= 4)
+  windows <- read_csv(".source-player-windows.csv",show_col_types = FALSE) |>
+    filter(horizon == 4,eligible,complete)
+  original <- fromJSON("draft-results.json")
+  close <- function(a,b,tolerance = 3e-6) stopifnot(all(abs(a-b) < tolerance))
+  stopifnot(nrow(output$paired_change) == 4,nrow(output$annual_opportunity) == 16,
+            output$meta$class_resamples == original$meta$bootstrap_repetitions,
+            output$meta$bootstrap_seed == original$meta$bootstrap_seed)
+  for (i in seq_len(4)) {
+    row <- output$paired_change[i, ]
+    limits <- c(0,5,14,30,60)
+    group <- ledger |> filter(pick > limits[i],pick <= limits[i+1])
+    one <- group |> filter(since_draft == 1,is.finite(lebron))
+    four <- group |> filter(since_draft == 4,is.finite(lebron))
+    paired <- inner_join(one |> select(bref_id,one = lebron),four |> select(bref_id,four = lebron),by = "bref_id")
+    stopifnot(row$n_drafted == nrow(group)/4,row$n_rated_year1 == nrow(one),
+              row$n_rated_year4 == nrow(four),row$n_rated_both == nrow(paired),
+              row$retention_numerator == nrow(paired),row$retention_denominator == nrow(one),
+              row$n_rated_both+row$n_year1_rated_year4_no_nba+row$n_year1_rated_year4_played_missing_metric == row$n_rated_year1)
+    close(row$mean_change,mean(paired$four-paired$one))
+    close(row$mean_year1_paired,mean(paired$one))
+    close(row$mean_year4_paired,mean(paired$four))
+    close(row$retention_fraction,nrow(paired)/nrow(one))
+    stopifnot(row$change_low <= row$change_high)
+    for (year in 1:4) {
+      annual <- output$annual_opportunity |> filter(band == row$band,year_after_draft == .env$year)
+      source <- group |> filter(since_draft == .env$year)
+      stopifnot(nrow(annual) == 1,annual$n_drafted == nrow(source),
+                annual$n_1000_minutes == sum(source$observed_minutes >= 1000),
+                annual$n_nba == sum(source$observed_games > 0),
+                annual$n_rated+annual$n_played_missing_metric == annual$n_nba)
+      close(annual$mean_minutes_all,mean(source$observed_minutes))
+    }
+  }
+  for (outcome in c("war","lebron")) {
+    table <- output$adjacent_slots[[outcome]]
+    stopifnot(nrow(table) == 59)
+    for (slot in 1:59) {
+      left <- windows |> filter(pick == .env$slot,is.finite(.data[[outcome]]))
+      right <- windows |> filter(pick == .env$slot+1,is.finite(.data[[outcome]]))
+      paired <- merge(left,right,by = "draft_year",suffixes = c("_earlier","_later"))
+      expected <- paired[[paste0(outcome,"_later")]]-paired[[paste0(outcome,"_earlier")]]
+      stopifnot(table$n_matched_classes[slot] == nrow(paired),
+                table$n_missing_pair_classes[slot]+nrow(paired) == 14)
+      close(table$mean_difference[slot],mean(expected))
+      stopifnot(table$low[slot] <= table$high[slot],table$valid_class_resamples[slot] >= 1900)
+    }
+    rows <- output$held_out_classes[[outcome]]
+    original_summary <- if (outcome == "war") original$summary else original$rate_analysis
+    close(sqrt(weighted.mean(rows$rmse^2,rows$n)),original_summary$test_rmse)
+    stopifnot(identical(rows$draft_year,2020:2022))
+    data <- if (outcome == "war") windows else windows |> filter(is.finite(lebron))
+    data$observed <- data[[outcome]]
+    training <- data |> filter(draft_year <= 2019)
+    formula <- if (outcome == "war") observed ~ log(pick) else observed ~ 1
+    fit <- lm(formula,data = training)
+    for (year in 2020:2022) {
+      test <- data |> filter(draft_year == .env$year)
+      prediction <- predict(fit,test)
+      row <- rows |> filter(draft_year == .env$year)
+      stopifnot(row$n == nrow(test))
+      close(row$rmse,sqrt(mean((prediction-test$observed)^2)))
+      close(row$mean_signed_error,mean(prediction-test$observed))
+    }
+  }
+  for (player in actual$players) {
+    source <- ledger |> filter(draft_year == .env$player$draft_year,pick == .env$player$pick) |> arrange(since_draft)
+    annual <- player$annual_exposure
+    stopifnot(length(annual) == 4,length(player$annual_minutes) == 4)
+    close(unlist(player$annual_minutes),source$observed_minutes)
+    for (year in 1:4) {
+      stopifnot(annual[[year]]$year_after_draft == year,
+                annual[[year]]$minutes == source$observed_minutes[year],
+                annual[[year]]$games == source$observed_games[year],
+                annual[[year]]$has_1000_minutes == (source$observed_minutes[year] >= 1000),
+                annual[[year]]$rated == is.finite(source$lebron[year]))
+    }
+  }
+  message("Validated paired-player changes/retention, 16 annual bands, 118 matched-slot contrasts, six held-out class errors and 3352 actual annual exposure records.")
+}
+if (sys.nframe() == 0L) validate_career_diagnostics()

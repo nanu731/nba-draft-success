@@ -120,6 +120,8 @@ refine_results <- function() {
     trade$annual_source_pool_sha256 <- strsplit(system2("shasum", c("-a", "256", ".source-current-contract-pool.csv"), stdout = TRUE), " ")[[1]][1]
     write_json(trade, "trade-benchmarks.json", pretty = TRUE, auto_unbox = TRUE, na = "null", null = "null", digits = 6)
   }
+  source("career-diagnostics.R")
+  build_career_diagnostics()
   message("Refined same-slot examples, actual outcomes, playing-time/debut denominators and annual signed-pool comparisons; bootstrap unchanged.")
 }
 
