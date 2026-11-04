@@ -8,13 +8,13 @@ add_annual_alternatives <- function(trade,pool) {
     row$absolute_distance <- abs(row$annual_difference)
     row$nearest_matches <- pool |> filter(cap_hit <= row$budget) |>
       mutate(annual_difference = war-target,absolute_distance = abs(annual_difference)) |>
-      arrange(absolute_distance,cap_hit,nba_id) |> slice_head(n = 5) |>
+      arrange(absolute_distance,cap_hit,nba_id) |> slice_head(n = 3) |>
       mutate(rank = row_number(),counted_term_seasons = seasons) |>
-      select(rank,player,nba_id,war,cap_hit,annual_difference,absolute_distance,age,team,counted_term_seasons,source,retrieved)
+      select(rank,player,nba_id,war,cap_hit,annual_difference,absolute_distance,age,team,seasons,counted_term_seasons,counted_cap_total,source,retrieved)
     row
   })
-  trade$annual_alternatives_count <- 5L
-  trade$annual_alternatives_method <- "Five nearest observed single-season WAR values under the same cap-hit ceiling, ranked by absolute annual WAR distance; ties use lower cap hit then NBA ID. Counted term is contract context only, not a multiplier for annual WAR. Alternatives illustrate nearby production matches, not precise trade prices."
+  trade$annual_alternatives_count <- 3L
+  trade$annual_alternatives_method <- "Three nearest observed single-season WAR values under the same cap-hit ceiling, ranked by absolute annual WAR distance; ties use lower cap hit then NBA ID. Seasons and counted cap total come from the verified signed pool's counted commitment (up to four seasons), and are contract context only. Unequal-duration cap totals are not ranking inputs or multipliers for annual WAR. Alternatives illustrate nearby production matches, not precise trade prices."
   trade
 }
 
@@ -151,6 +151,8 @@ if (sys.nframe() == 0L) {
       source("career-diagnostics.R")
       update_career_disclosures()
     }
-    message("Added annual alternatives, sparse class observations and paired rank/timing disclosures; no model refits.")
+    message(if ("--alternatives-only" %in% commandArgs(trailingOnly = TRUE)) {
+      "Updated annual references and sourced counted term only; other diagnostics unchanged."
+    } else "Added annual alternatives, sparse class observations and paired rank/timing disclosures; no model refits.")
   } else refine_results()
 }

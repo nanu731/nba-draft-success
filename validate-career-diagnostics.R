@@ -58,23 +58,30 @@ validate_disclosure_diagnostics <- function() {
       close(actual$difference,expected$lebron.y[i]-expected$lebron.x[i])
     }
   }
+  validate_annual_alternatives()
+  message("Validated sparse three-class observations, paired rank-difference intervals and observed-debut sensitivity; no model fits.")
+}
+validate_annual_alternatives <- function() {
+  close <- function(a,b) stopifnot(all(abs(a-b) < 3e-6))
   trade <- read_json("trade-benchmarks.json",simplifyVector = FALSE)
   pool <- read_csv(".source-current-contract-pool.csv",show_col_types = FALSE)
-  stopifnot(trade$annual_alternatives_count == 5,length(trade$annual_matches) == 180)
+  stopifnot(trade$annual_alternatives_count == 3,length(trade$annual_matches) == 180)
   for (row in trade$annual_matches) {
     target <- row$expected_war/4
-    expected <- pool |> filter(cap_hit <= row$budget) |> arrange(abs(war-target),cap_hit,nba_id) |> slice_head(n = 5)
-    stopifnot(length(row$nearest_matches) == 5,row$nearest_matches[[1]]$nba_id == row$nba_id)
-    for (i in 1:5) {
+    expected <- pool |> filter(cap_hit <= row$budget) |> arrange(abs(war-target),cap_hit,nba_id) |> slice_head(n = 3)
+    stopifnot(length(row$nearest_matches) == 3,row$nearest_matches[[1]]$nba_id == row$nba_id)
+    for (i in 1:3) {
       actual <- row$nearest_matches[[i]]
       stopifnot(actual$rank == i,actual$nba_id == expected$nba_id[i],actual$cap_hit <= row$budget,
-                actual$counted_term_seasons == expected$seasons[i])
+                actual$counted_term_seasons == expected$seasons[i],actual$seasons == expected$seasons[i],
+                actual$counted_cap_total == expected$counted_cap_total[i])
       close(actual$war,expected$war[i])
       close(actual$annual_difference,expected$war[i]-target)
       close(actual$absolute_distance,abs(expected$war[i]-target))
+      close(actual$counted_cap_total,sum(unlist(expected[i,c("cap_hit","cap_hit_y2","cap_hit_y3","cap_hit_y4")]),na.rm = TRUE))
     }
   }
-  message("Validated 900 annual alternatives, both sparse three-class observations, paired rank-difference intervals and observed-debut sensitivity; no model fits.")
+  message("Validated 540 annual alternatives and sourced counted term/cap totals; annual-only ranking unchanged.")
 }
 validate_career_diagnostics <- function() {
   output <- fromJSON("career-diagnostics.json")
@@ -165,5 +172,5 @@ validate_career_diagnostics <- function() {
   validate_disclosure_diagnostics()
 }
 if (sys.nframe() == 0L) {
-  if ("--disclosures-only" %in% commandArgs(trailingOnly = TRUE)) validate_disclosure_diagnostics() else if ("--correlations-only" %in% commandArgs(trailingOnly = TRUE)) validate_equal_population_correlations() else validate_career_diagnostics()
+  if ("--alternatives-only" %in% commandArgs(trailingOnly = TRUE)) validate_annual_alternatives() else if ("--disclosures-only" %in% commandArgs(trailingOnly = TRUE)) validate_disclosure_diagnostics() else if ("--correlations-only" %in% commandArgs(trailingOnly = TRUE)) validate_equal_population_correlations() else validate_career_diagnostics()
 }
