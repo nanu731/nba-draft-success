@@ -92,3 +92,5 @@ for (outcome in c("war", "lebron")) {
   close(t$held_out[[outcome]]$rmse, independent$rmse)
 }
 message("Validated coverage, all 60 comp targets/actuals, opportunity denominators, class holdouts, numerical model-selection cutoffs and training-only tier diagnostics.")
+source("validate-refinements.R")
+validate_refinements()

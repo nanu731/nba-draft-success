@@ -3,8 +3,24 @@
   "meta": {
     "as_of": "2026-11-04",
     "horizon": 4,
-    "development_years": [2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019],
-    "test_years": [2020, 2021, 2022],
+    "development_years": [
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+    ],
+    "test_years": [
+      2020,
+      2021,
+      2022
+    ],
     "error_convention": "Prediction minus observed outcome; positive means overprediction, negative means underprediction",
     "evaluation": "Selected model fitted only on 2009-2019; evaluate all 2020-2022 draft classes together by pick band. These test classes were excluded from model selection and fitting.",
     "units": {
@@ -33,7 +49,8 @@
         "pick_min": 31,
         "pick_max": 60
       }
-    ]
+    ],
+    "timing_caution": "Class holdout is retrospective: the 2019 class's four-season outcome matures after 2022-23, so a fit trained through draft 2019 is not a forecast available before the 2020 draft. Calendar seasons overlap across class windows."
   },
   "model_selection": {
     "war": {
@@ -44,7 +61,14 @@
       "one_se_cutoff": 5.621221,
       "selected_model": "log",
       "selected_cv_rmse": 5.30074,
-      "eligible_models": ["log", "linear", "quadratic", "cubic", "spline3", "spline4"],
+      "eligible_models": [
+        "log",
+        "linear",
+        "quadratic",
+        "cubic",
+        "spline3",
+        "spline4"
+      ],
       "rule": "Smallest coefficient count within best mean fold RMSE plus that candidate's fold-RMSE SE; ties use lower CV RMSE"
     },
     "lebron": {
@@ -55,7 +79,15 @@
       "one_se_cutoff": 1.239438,
       "selected_model": "mean",
       "selected_cv_rmse": 1.23057,
-      "eligible_models": ["mean", "log", "linear", "quadratic", "cubic", "spline3", "spline4"],
+      "eligible_models": [
+        "mean",
+        "log",
+        "linear",
+        "quadratic",
+        "cubic",
+        "spline3",
+        "spline4"
+      ],
       "rule": "Smallest coefficient count within best mean fold RMSE plus that candidate's fold-RMSE SE; ties use lower CV RMSE"
     }
   },
@@ -150,7 +182,19 @@
         "n_unresolved_war": 0,
         "mean_minutes_all": 6927.457143,
         "median_minutes_all": 6994.5,
-        "mean_minutes_participants": 6927.457143
+        "mean_minutes_participants": 6927.457143,
+        "n_1000_minutes": 70,
+        "probability_1000_minutes": 1,
+        "n_1000_minutes_complete_war": 70,
+        "n_1000_minutes_measured_rate": 70,
+        "n_1000_minute_season": 68,
+        "probability_1000_minute_season": 0.971429,
+        "n_1000_minute_season_complete_war": 68,
+        "n_1000_minute_season_measured_rate": 68,
+        "n_delayed_debut": 6,
+        "probability_delayed_debut": 0.085714,
+        "probability_delayed_among_debutants": 0.085714,
+        "n_no_debut_in_window": 0
       },
       {
         "tier": "6–14",
@@ -163,7 +207,19 @@
         "n_unresolved_war": 2,
         "mean_minutes_all": 5803.611111,
         "median_minutes_all": 5697.5,
-        "mean_minutes_participants": 5803.611111
+        "mean_minutes_participants": 5803.611111,
+        "n_1000_minutes": 124,
+        "probability_1000_minutes": 0.984127,
+        "n_1000_minutes_complete_war": 122,
+        "n_1000_minutes_measured_rate": 122,
+        "n_1000_minute_season": 116,
+        "probability_1000_minute_season": 0.920635,
+        "n_1000_minute_season_complete_war": 114,
+        "n_1000_minute_season_measured_rate": 114,
+        "n_delayed_debut": 3,
+        "probability_delayed_debut": 0.02381,
+        "probability_delayed_among_debutants": 0.02381,
+        "n_no_debut_in_window": 0
       },
       {
         "tier": "15–30",
@@ -176,7 +232,19 @@
         "n_unresolved_war": 5,
         "mean_minutes_all": 3694.433036,
         "median_minutes_all": 3584,
-        "mean_minutes_participants": 3727.716216
+        "mean_minutes_participants": 3727.716216,
+        "n_1000_minutes": 180,
+        "probability_1000_minutes": 0.803571,
+        "n_1000_minutes_complete_war": 176,
+        "n_1000_minutes_measured_rate": 176,
+        "n_1000_minute_season": 152,
+        "probability_1000_minute_season": 0.678571,
+        "n_1000_minute_season_complete_war": 148,
+        "n_1000_minute_season_measured_rate": 148,
+        "n_delayed_debut": 18,
+        "probability_delayed_debut": 0.080357,
+        "probability_delayed_among_debutants": 0.081081,
+        "n_no_debut_in_window": 2
       },
       {
         "tier": "31–60",
@@ -189,7 +257,19 @@
         "n_unresolved_war": 3,
         "mean_minutes_all": 1504.832536,
         "median_minutes_all": 445.5,
-        "mean_minutes_participants": 1923.608563
+        "mean_minutes_participants": 1923.608563,
+        "n_1000_minutes": 169,
+        "probability_1000_minutes": 0.404306,
+        "n_1000_minutes_complete_war": 166,
+        "n_1000_minutes_measured_rate": 166,
+        "n_1000_minute_season": 121,
+        "probability_1000_minute_season": 0.289474,
+        "n_1000_minute_season_complete_war": 120,
+        "n_1000_minute_season_measured_rate": 120,
+        "n_delayed_debut": 56,
+        "probability_delayed_debut": 0.133971,
+        "probability_delayed_among_debutants": 0.171254,
+        "n_no_debut_in_window": 91
       }
     ],
     "test": [
@@ -204,7 +284,19 @@
         "n_unresolved_war": 0,
         "mean_minutes_all": 7460.6,
         "median_minutes_all": 7693,
-        "mean_minutes_participants": 7460.6
+        "mean_minutes_participants": 7460.6,
+        "n_1000_minutes": 15,
+        "probability_1000_minutes": 1,
+        "n_1000_minutes_complete_war": 15,
+        "n_1000_minutes_measured_rate": 15,
+        "n_1000_minute_season": 15,
+        "probability_1000_minute_season": 1,
+        "n_1000_minute_season_complete_war": 15,
+        "n_1000_minute_season_measured_rate": 15,
+        "n_delayed_debut": 1,
+        "probability_delayed_debut": 0.066667,
+        "probability_delayed_among_debutants": 0.066667,
+        "n_no_debut_in_window": 0
       },
       {
         "tier": "6–14",
@@ -217,7 +309,19 @@
         "n_unresolved_war": 0,
         "mean_minutes_all": 5296.740741,
         "median_minutes_all": 5484,
-        "mean_minutes_participants": 5296.740741
+        "mean_minutes_participants": 5296.740741,
+        "n_1000_minutes": 26,
+        "probability_1000_minutes": 0.962963,
+        "n_1000_minutes_complete_war": 26,
+        "n_1000_minutes_measured_rate": 26,
+        "n_1000_minute_season": 23,
+        "probability_1000_minute_season": 0.851852,
+        "n_1000_minute_season_complete_war": 23,
+        "n_1000_minute_season_measured_rate": 23,
+        "n_delayed_debut": 0,
+        "probability_delayed_debut": 0,
+        "probability_delayed_among_debutants": 0,
+        "n_no_debut_in_window": 0
       },
       {
         "tier": "15–30",
@@ -230,7 +334,19 @@
         "n_unresolved_war": 0,
         "mean_minutes_all": 4056.5,
         "median_minutes_all": 3851,
-        "mean_minutes_participants": 4056.5
+        "mean_minutes_participants": 4056.5,
+        "n_1000_minutes": 42,
+        "probability_1000_minutes": 0.875,
+        "n_1000_minutes_complete_war": 42,
+        "n_1000_minutes_measured_rate": 42,
+        "n_1000_minute_season": 34,
+        "probability_1000_minute_season": 0.708333,
+        "n_1000_minute_season_complete_war": 34,
+        "n_1000_minute_season_measured_rate": 34,
+        "n_delayed_debut": 1,
+        "probability_delayed_debut": 0.020833,
+        "probability_delayed_among_debutants": 0.020833,
+        "n_no_debut_in_window": 0
       },
       {
         "tier": "31–60",
@@ -243,9 +359,29 @@
         "n_unresolved_war": 0,
         "mean_minutes_all": 1648.545455,
         "median_minutes_all": 873,
-        "mean_minutes_participants": 1908.842105
+        "mean_minutes_participants": 1908.842105,
+        "n_1000_minutes": 43,
+        "probability_1000_minutes": 0.488636,
+        "n_1000_minutes_complete_war": 43,
+        "n_1000_minutes_measured_rate": 43,
+        "n_1000_minute_season": 27,
+        "probability_1000_minute_season": 0.306818,
+        "n_1000_minute_season_complete_war": 27,
+        "n_1000_minute_season_measured_rate": 27,
+        "n_delayed_debut": 9,
+        "probability_delayed_debut": 0.102273,
+        "probability_delayed_among_debutants": 0.118421,
+        "n_no_debut_in_window": 12
       }
-    ]
+    ],
+    "definitions": {
+      "denominator": "All actual eligible selections in the indicated band, including unresolved impact and no NBA appearance",
+      "n_1000_minutes": "At least 1000 total NBA regular-season minutes across all four post-draft seasons; an exposure threshold, not proof of rotation quality",
+      "n_1000_minute_season": "At least one of the four post-draft regular seasons with 1000 NBA minutes; a labeled substantial-playing-time proxy, not proof of role or quality",
+      "subgroup_counts": "Fields ending _complete_war or _measured_rate restrict the threshold numerator to that measured subset; divide only by the corresponding n_complete_war or n_measured_rate. Unqualified counts and probabilities use n_drafted.",
+      "n_delayed_debut": "No NBA games in post-draft year one, but at least one NBA game in years two through four; no-debut players are a separate category",
+      "n_no_debut_in_window": "No NBA regular-season appearance in all four elapsed seasons; debut after the window is not counted as an in-window delayed debut"
+    }
   },
   "historical_examples": {
     "pick_41": {
@@ -261,5 +397,11 @@
       "interpretation": "Highest observed four-season WAR among the 14 pick-41 outcomes; an upside example, not a typical outcome or contract surplus. Includes a draft-to-debut waiting season."
     }
   },
-  "limitations": ["Only three held-out classes; subgroup diagnostics have small samples and no claim of precisely estimated tier bias.", "Rate calibration includes only measured participants; opportunity denominators include every eligible actual selection.", "Tier means average players equally; within-player LEBRON averages weight provider possessions.", "These are retrospective frozen-source outcomes, not verified contemporaneous forecasts; class windows overlap calendar seasons.", "The displayed portfolio curve is refitted on all complete classes and is distinct from the training-only fit evaluated here."]
+  "limitations": [
+    "Only three held-out classes; subgroup diagnostics have small samples and no claim of precisely estimated tier bias.",
+    "Rate calibration includes only measured participants; opportunity denominators include every eligible actual selection.",
+    "Tier means average players equally; within-player LEBRON averages weight provider possessions.",
+    "These are retrospective frozen-source outcomes, not verified contemporaneous forecasts; class windows overlap calendar seasons.",
+    "The displayed portfolio curve is refitted on all complete classes and is distinct from the training-only fit evaluated here."
+  ]
 }

@@ -462,3 +462,5 @@ message("Primary: ", nrow(main), "/", nrow(main_all), " complete; ", sum(main$no
         " no NBA appearances; ", sum(!main_all$complete), " unresolved; model ", selected)
 print(models)
 print(correlations)
+source("refine-results.R")
+refine_results()

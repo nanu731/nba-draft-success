@@ -93,3 +93,5 @@ jsonlite::write_json(list(pick_years = yearly, as_of = "2026-11-04", source_date
   matched_contracts = nrow(pool), default_budget_percentile = 50,
   method = "Match fitted four-season pick WAR to last-season WAR repeated over continuous contract seasons, capped at four. Count the current season and subsequent fully guaranteed years (including explicitly exercised options) listed in current or upcoming deals. Apply the salary budget only to the 2026–27 cap hit. No growth, re-signing, change in role, discounting or salary-matching assumption.", matches = matches),
   "trade-benchmarks.json", auto_unbox = TRUE, digits = 5, na = "null", pretty = TRUE)
+source("refine-results.R")
+refine_results()
