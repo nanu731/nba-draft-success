@@ -743,3 +743,18 @@ Five fresh blind reviewers tested the rendered site on port 4342. The served HTM
 | **Round mean** | **45.0** | **41.0** | **86.0** | Five hands-on scores. |
 
 **Handoff.** The Jokić worked example answers the prior auditability request for one player. Label that coverage explicitly in other players' records or extend the annual impact detail where permitted. Move the selected-player control and chart key before the long tables/disclosures and keep the year labels intact on phones. Label the two pick-41 figures by period, with the annual target's arithmetic: 1.86 fitted four-year WAR divided by four. The 98/100 target remains open.
+
+## Round 13 • November 4, 2026
+
+Five fresh blind reviewers operated the rendered page on port 4343. The page hash matched the frozen manifest for portfolio revision `8e51881306a7a91f8dda44f3121434adcd462574`. HTML SHA-256 `638ca6ab318f1af1881024d8583b0bdb87dfeb34d03d5c98ede012bef01e3598`; manifest SHA-256 `cd90364f1964c2a9d241e839bb2dfcf8a73c2ef1f331063d4d77937a59c33e4e`. No prior scores, target or implementation guidance were supplied.
+
+| Reviewer | Basketball / 50 | UI / 50 | Total / 100 | Hands-on evidence |
+| --- | ---: | ---: | ---: | --- |
+| Basketball operations strategist | 44 | 42 | 86 | 1280 × 720. Changed pick 41→30, opened Annual WAR and confirmed 2.94 fitted four-season WAR becomes 0.74 annually. The rookie upper salary was $2.93m, below the lowest offered incumbent ceiling of $5.31m. Suggested a “match rookie salary” ceiling and visible team-option terms. |
+| Basketball statistician | 46 | 43 | 89 | 1280 × 720. Opened the model comparison; held-out WAR error was 4.60 versus 5.55 for the mean-only fit. Requested that comparison beside the curve and observed year-by-year context for the annualized pick-41 number. |
+| NBA scout | 46 | 43 | 89 | 1280 × 720. Inspected Jokić’s waiting year and three playing seasons. Careers picks 41 and 60 correctly showed the same second-round denominator (121/418 with a 1,000-minute season). Requested finer bands with counts and uncertainty if comparisons within the second round are needed. |
+| Reporter and historian | 47 | 44 | 91 | 1280 × 720. Selected Jokić at 41 and traced 26.09 WAR across the elapsed window. Requested “estimated wins above replacement” in the lead and season WAR beside minutes in the same record table. |
+| Player-development coach | 46 | 46 | 92 | 390 × 844. Selected Jokić, opened his record and switched to Tre Jones. The record fit the phone, but understanding Jones's workload per appearance required dividing minutes by games in four rows. Requested MPG beside totals. |
+| **Round mean** | **45.8** | **43.6** | **89.4** | Five independently submitted scores. |
+
+**Disposition.** No reviewer reported a broken interaction or contradictory calculation. Prioritize explicit WAR language and visible held-out error, readable per-season workloads with available impact values, and a same-first-year-budget option in the incumbent comparison if matching cost is intended. Four elapsed seasons capture timing and opportunity; they cannot identify the cause of a delayed debut, a causal effect of playing time, or an acquisition price. The 98/100 target remains open.
