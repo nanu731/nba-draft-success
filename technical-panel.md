@@ -46,3 +46,20 @@ The owner selected “A real player who represents the expected outcome of a dra
 ### Pre-result review of the optional workload comparison
 
 All five retained reviewers cleared the narrow protocol for execution, **without granting final approval**. The version Research reported frozen before running the workload diagnostic is `expected-pick-protocol.md`, SHA-256 `d1efce9ead3e8f6409ba5bf45c23fa58b38b6b67593a53116336758b4bd47928`. T1 and T2 stressed that an attainable mixture of WAR and minutes does not guarantee a close individual player. T3 and T5 required a minutes-gap ceiling calibrated with leave-one-player-out retrieval within the applicable reference library. T4 required training-only targets and support, and evaluation of the actual emitted policy, including WAR-only fallbacks, on all 178 held-out selections. Report fallback counts, common supported subsets and native-unit gaps. Independent held-out minutes can evaluate a narrow workload claim; they do not validate style or other traits.
+
+### First expected-pick implementation review
+
+The same five independently reviewed `expected-pick-references.R` (`d92aaf45…`), `expected-pick-references.json` (`58d73bcf…`), diagnostics (`f6d9103e…`) and the initial validator (`1cb0d568…`). The production purpose was the owner's fitted slot expectation.
+
+| Reviewer | Score | Decision on these bytes | Evidence |
+| --- | ---: | --- | --- |
+| T1 | 96 | Approve | Reproduced all 60 names and maximum WAR proximity sacrificed, 0.0994 versus the 0.10 allowance. Historical tie and anomaly checks passed. |
+| T2 | 96 | Approve | Reproduced the 828 complete, zero-inclusive model population and all 60 workload/production references. Ten secondary candidates carried failed minutes support. |
+| T3 | 93 | Approve | Reproduced 60 baseline names, 179 joint alternatives and 178 test evaluations. Forced minutes failure returned the nearest-WAR fallback; an empty pool returned no reference. |
+| T4 | 97 | Changes required | Reproduced all 178 actual held-out identities and errors, but an out-of-range WAR target just 0.01 above the library maximum still yielded a non-null proposal ID or a “supported” alternative despite top-level display abstention. |
+| T5 | 98 | Approve | Reproduced all 60 names, the training/final leave-one-out minutes-gap ceilings of 1,977/1,798, and inclusion of all 178 held-out observations, including 12 with zero minutes. |
+| **Mean** | **96.0** | **4/5 approved** | No fan grading at this stage. |
+
+The archived name for pick 1 changes from Jae Crowder (nearest by WAR, gap +0.095 WAR and −3,358 minutes) to Brandon Jennings (−0.155 WAR and +148 minutes). This reflects the predeclared workload choice within the WAR caliper, not a play-style claim. On the three reused test classes the emitted method produced WAR RMSE 4.6024 versus 4.6067 for nearest WAR and minutes RMSE 2,145 versus 2,874. All three classes improved on workload; none of the 178 required fallback. These figures do not establish predictive superiority on a new population. Some matches still have substantial workload gaps (e.g. 1,459 minutes at pick 2), and names vary under target uncertainty.
+
+**Last blocking case.** A WAR target of 36.57202 exceeds the library maximum 36.56202, yet the proximity-only alternative label could still call Towns supported. T4 requested shared range-and-gap checks across the proposal, evaluation and alternatives; tests just outside both ends and at an isolated interior target; and a check that supported WAR with poor workload still emits a valid WAR-only fallback. No current displayed or held-out selection should change.
