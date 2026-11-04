@@ -1,0 +1,254 @@
+{
+  "schema_version": "nba-draft-sources-v1",
+  "analysis_as_of": "2026-11-04",
+  "lebron_response_sha256": "090be5120f63630d0888bb165045009e51b4a3ee976c6ef843398d3759f43068",
+  "lebron_retrieved_utc": "2026-10-23T05:48:39Z",
+  "note": "Provider records are retained locally. Source page modification times record retrieval; frozen raw files reproduce normalization.",
+  "sources": [
+    {
+      "kind": "lebron_provider_snapshot",
+      "file": "lebron-2009-10__2010-11__2011-12__2012-13__2013-14__2014-15__2015-16__2016-17__2017-18__2018-19__2019-20__2020-21__2021-22__2022-23__2023-24__2024-25__2025-26-090be5120f63630d0888bb165045009e51b4a3ee976c6ef843398d3759f43068.json",
+      "url": "https://fanspo.com/bbi-role-explorer/api/lebron_dashboard_data",
+      "sha256": "090be5120f63630d0888bb165045009e51b4a3ee976c6ef843398d3759f43068",
+      "retrieved_utc": "2026-10-23T05:48:39Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2009.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2009.html",
+      "sha256": "be685585c3e7ec27eeb7c5097ad8c47ff9ef8eca33020bfe7990be477c0ca0fd",
+      "retrieved_utc": "2026-11-04T06:20:05Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2010.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2010.html",
+      "sha256": "d4cbc95ec5046dc76ee3c7c9400209e631758a60d06191f43bb93de2a3ea7c73",
+      "retrieved_utc": "2026-11-04T06:20:06Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2011.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2011.html",
+      "sha256": "19f70dfe1a371c471b1947c835ff22ff73accea16800fb15c519d96192cccc8d",
+      "retrieved_utc": "2026-11-04T06:20:10Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2012.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2012.html",
+      "sha256": "5202c287bd15badf788dc69c51df1173827beb2d91532142c8950cd24df86948",
+      "retrieved_utc": "2026-11-04T06:20:13Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2013.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2013.html",
+      "sha256": "f57f5c380daf60f71c9972ac9f0ae2896417ee43a5b0eea89cfb7ec1bbc5bcea",
+      "retrieved_utc": "2026-11-04T06:20:17Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2014.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2014.html",
+      "sha256": "78ec58be43dfa5fa0dfff956419ac8cbf2a4162322f9531d1022ae3bd8eca44a",
+      "retrieved_utc": "2026-11-04T06:20:21Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2015.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2015.html",
+      "sha256": "62cdfe04839664279e6edd46fdc570934a90997084b82a982612439e1cf28408",
+      "retrieved_utc": "2026-11-04T06:20:24Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2016.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2016.html",
+      "sha256": "af7a0ae75d075c3227ee039b220cfc6dc09ac064c925649843dfd0f449074da1",
+      "retrieved_utc": "2026-11-04T06:20:28Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2017.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2017.html",
+      "sha256": "3530ae67aa97a25d302318e7a179dbbee233ca369a4307cf3260fbae80aaad21",
+      "retrieved_utc": "2026-11-04T06:20:32Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2018.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2018.html",
+      "sha256": "bdbe3f21e65e31181c9cbab8e5d2a8c87bc033a6ad59cb48a400c07a0750d31b",
+      "retrieved_utc": "2026-11-04T06:20:35Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2019.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2019.html",
+      "sha256": "1509f416eb896c938bafdaddc6cf944d3b121110f06b2e869aba5dbe9a66a320",
+      "retrieved_utc": "2026-11-04T06:20:39Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2020.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2020.html",
+      "sha256": "5ae2bb1956197295ba25625a20910c0f38bd90220d2ce8fc0809e5e107a2c7fb",
+      "retrieved_utc": "2026-11-04T06:20:43Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2021.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2021.html",
+      "sha256": "3c8b00d5e98dc4a5a2f6933fdd4f624366443b6ef780adcb2b9c2495008b5dfb",
+      "retrieved_utc": "2026-11-04T06:20:46Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2022.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2022.html",
+      "sha256": "7ed21a2bee66fe5840564df8c95df36e35fe859fbabb9d0bda72f838f54c8b7b",
+      "retrieved_utc": "2026-11-04T06:20:50Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2023.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2023.html",
+      "sha256": "94e8d10708876258557377a70dba19940a377cc013d38079c69a3462e0f1122e",
+      "retrieved_utc": "2026-11-04T06:20:54Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2024.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2024.html",
+      "sha256": "c352fe29209c4985642636578a45350abde666ec2d88efd7a6d22b07026228d1",
+      "retrieved_utc": "2026-11-04T06:20:57Z"
+    },
+    {
+      "kind": "draft",
+      "file": ".source-draft-2025.html",
+      "url": "https://www.basketball-reference.com/draft/NBA_2025.html",
+      "sha256": "9f717913c221bee1a0b8f1b2f99f1818821fd624a0c13da0b18e812a716f2eda",
+      "retrieved_utc": "2026-11-04T06:21:44Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2010.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2010_totals.html",
+      "sha256": "65e7094a20d783c084252465d43a87074523f5381b4dd536ed465846d54d7e9f",
+      "retrieved_utc": "2026-11-04T06:21:48Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2011.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2011_totals.html",
+      "sha256": "3a7ccd9cd8759be6ad7b7155df24280f1f783ba2f460b4ff6dd57c8a6bac4501",
+      "retrieved_utc": "2026-11-04T06:21:56Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2012.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2012_totals.html",
+      "sha256": "1384399ad923525149667fe691ebb8d707371f98ca14452aa3ee8fcf506c1292",
+      "retrieved_utc": "2026-11-04T06:22:05Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2013.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2013_totals.html",
+      "sha256": "daecebdbe02703f9db5aa4d13dbf20a36113796dccc600a636c9a105a7d045f7",
+      "retrieved_utc": "2026-11-04T06:22:13Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2014.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2014_totals.html",
+      "sha256": "6a4284757dff92b4065350adc4e67876524c259ffa878571f149cca21c2b1f8d",
+      "retrieved_utc": "2026-11-04T06:22:22Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2015.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2015_totals.html",
+      "sha256": "3f2fbd60638c263302cf6cbfcd5a090fed5ef692488da9a2a114c3c339158edb",
+      "retrieved_utc": "2026-11-04T06:22:31Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2016.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2016_totals.html",
+      "sha256": "4308ada38803f66e261cb08b297784097264515752d5bc73ec488df6457d51d4",
+      "retrieved_utc": "2026-11-04T06:22:40Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2017.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2017_totals.html",
+      "sha256": "057ff6bb65287d1d0bc7bc2e5d0a8531616fcad46f498e6701ab26854b25cde5",
+      "retrieved_utc": "2026-11-04T06:22:48Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2018.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2018_totals.html",
+      "sha256": "2d667bd4a6107ec920bed08a7f56332c31138aff7ed871df12ab9b4b65a4e8ef",
+      "retrieved_utc": "2026-11-04T06:22:57Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2019.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2019_totals.html",
+      "sha256": "37e4fb6361d5e7c6888d249506358888f22aaaca6a5194c7791c73ff413de49f",
+      "retrieved_utc": "2026-11-04T06:23:08Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2020.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2020_totals.html",
+      "sha256": "bb80dafbd699dbce11e325d3e16bd2421ceec6c784878c5bdd789468afc16fd1",
+      "retrieved_utc": "2026-11-04T06:23:18Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2021.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2021_totals.html",
+      "sha256": "b0a88a95791d8dc171b3515e7d2d57e0c69a629681bd301f3ffdeb920be3fb36",
+      "retrieved_utc": "2026-11-04T06:23:28Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2022.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2022_totals.html",
+      "sha256": "47787708427ceacdb77ff629d506e116723f5802e5aa581557941f321a34a970",
+      "retrieved_utc": "2026-11-04T06:23:38Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2023.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2023_totals.html",
+      "sha256": "758242061a81c083983b619899756c1b9528cb87353d276fdc030fa1e7179bdd",
+      "retrieved_utc": "2026-11-04T06:23:50Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2024.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2024_totals.html",
+      "sha256": "e7e2ceae4525e53b7e901f3f2735aa7d5a1cf9516c8100b196bde8281c3454af",
+      "retrieved_utc": "2026-11-04T06:24:00Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2025.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2025_totals.html",
+      "sha256": "b0a4c1f555bc1d50cd1f09720323ca39a157deb51f8f57fa6de3be31e080d1e5",
+      "retrieved_utc": "2026-11-04T06:24:10Z"
+    },
+    {
+      "kind": "season_participation",
+      "file": ".source-totals-2026.html",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2026_totals.html",
+      "sha256": "21cb7242cc0fdff75d5717a8440f855f0abc04ee331571d02ee7df2f56909389",
+      "retrieved_utc": "2026-11-04T06:20:05Z"
+    }
+  ]
+}
