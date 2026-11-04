@@ -415,3 +415,68 @@ Valued the 121/418 single-season versus 169/418 four-season minutes outcomes, 14
 ### Handoff
 
 Round 6 averaged 82.0/100. All five scores went to Brain and Implementations. The priority defect is pointer activation of the wrong player when markers overlap. Other actionable findings concern context-sensitive held-out errors, preserving disclosures through measure changes, duplicate percentile cards, opening cohort/metric scope, section-link size and distinguishing four-year totals from annualized figures. The acceptance threshold remains open; the individual scores above are unchanged.
+
+## Round 7 • November 4, 2026
+
+Five new blind basketball reviewers used the built site independently. Portfolio HEAD `7665181f5e22e1dc6f6ea7cc834444e11932553a`; returned HTML SHA-256 `f05eaf987883232e368c10cb3d4e9eec2429ab2e81ddccf9bb1f30947425fc35`. The scorecard remained 50 points per dimension. Reviewers received no previous scores, target or instructions on how to operate the site.
+
+| Reviewer | Basketball / 50 | Reader experience / 50 | Total / 100 |
+| --- | ---: | ---: | ---: |
+| Basketball operations strategist | 46 | 43 | 89 |
+| Basketball statistician | 45 | 41 | 86 |
+| Scouting director | 45 | 41 | 86 |
+| NBA reporter and historian | 46 | 39 | 85 |
+| Player-development coach | 46 | 40 | 86 |
+| **Round mean** | **45.6** | **40.8** | **86.4** |
+
+### Basketball operations strategist
+
+**46/50 basketball + 43/50 reader experience = 89/100.** Fresh 1280 × 720 desktop tab. Used all five sections, selected 41→14→58, switched to LEBRON, tried both example modes and selected Jokić’s plotted point. Verified 26.09 WAR, 6,214 minutes and year-two debut. Pick 14's annual benchmark was 5.57/4 = 1.39 WAR.
+
+> On Careers, selecting pick 58 after pick 14 left the entire result unchanged. Highlighting the relevant pick band would give that control a visible purpose.
+
+> On Overview, clicking Jokić after expanding prediction error scrolled the chart out of view and placed his details in a narrow right column beside mostly empty space.
+
+Suggested keeping the chosen player and chart together, moving longer disclosures below. The first 720 pixels ended before the chart axis and legend. The incumbent ceiling screens existing contract cap hits; it does not establish that another team could acquire those players for that price. Counted this as a limitation of decision use, not a data defect.
+
+### Basketball statistician
+
+**45/50 basketball + 41/50 reader experience = 86/100.** 1280 × 720. Used the five sections, switched WAR→LEBRON, selected 41→1→60 with End, opened models, coverage and glossary, compared annual matches and tested Careers at two picks.
+
+> The selected LEBRON model predicts the same rate at every slot, yet it underpredicted held-out top-five picks by **0.78 points per 100 possessions** across 15 players.
+
+> Switching the shared selector from pick 60 to pick 1 left the opening second-round statistic and every table unchanged.
+
+Praised the 735-player correlation comparison, player versus mean uncertainty, honest unresolved/no-appearance treatment, and retrospective validation. Requested the early-pick calibration beside the flat rate plot, more of the plot visible initially, and explicit units for the two 0.47 figures at pick 41. The public materials provide limited means for independently reproducing all calculations.
+
+### Scouting director
+
+**45/50 basketball + 41/50 reader experience = 86/100.** 1280 × 720. Visited all five sections, opened the actual pick-41 outcomes and selected Jokić. At 52, Micić showed zero in-window NBA minutes and no rate. Tested changed slots on Careers and a refresh on Players.
+
+> Switching from pick 52 to pick 2 on Careers left the section unchanged, still leading with second-round outcomes.
+
+> On Players, refreshing the pick-2 view restored pick 41. Including the pick in the URL would let a scout share the case they actually reviewed.
+
+Suggested showing when production arrives across actual post-draft years alongside the annualized average. Praised distinguishing Jokić's maximum from Tre Jones's 90th-percentile example, participation from performance, and returning players from a changing rated population.
+
+### NBA reporter and historian
+
+**46/50 basketball + 39/50 reader experience = 85/100.** 1280 × 720. Visited player examples, picked 3, opened its player history and reloaded. Inspected the annual comparator and pick-41 case, including Varnado, Tre Jones and Jokić.
+
+> I chose pick 3, opened Players, and found Luka Dončić’s 2018 row at 33.55 WAR. Reloading kept me on Players but silently returned me to pick 41. A reporter sharing that link would send readers to the wrong example.
+
+The same-735-player comparison supported the headline. Praised the all-team and shortened-season caveats. Asked for a more compact header and chart controls, and optional sourced draft-rights context for featured players when interpreting team decisions.
+
+### Player-development coach
+
+**46/50 basketball + 40/50 reader experience = 86/100.** 390 × 844. Visited all five sections, changed WAR to LEBRON and 41→57, expanded outcomes, errors and cohort checks, viewed the paired and delayed-debut evidence, and switched example modes.
+
+> At pick 57, nine of 14 selections recorded no NBA minutes in the four-year window. They count toward the WAR results, while the median LEBRON of −1.33 applies to the five rated players.
+
+> The table has 799 pixels of content in a 342-pixel window. I had to scroll sideways to reach debut status and annual minutes, which moved the player’s name offscreen.
+
+Suggested sticky player names or a stacked four-season record and swipe cue. Also requested year-one production context for the annual benchmark and a smaller opening header or a prominent selected-pick median/rated count on phones. No numerical contradiction found in the examples tested.
+
+### Handoff
+
+The panel averaged 86.4/100. Brain and Implementations received each score and the findings. Three reviewers changed picks on Careers without a visible response. Two independently reproduced loss of the selected pick on refresh in Players. Additional actionable issues were the mobile roster losing the player identity during horizontal scrolling, and the selected player scrolling away from the chart on desktop. The first viewport, early-pick model calibration and annualized versus rookie-year production also remained recurring concerns. The 98/100 target has not been reached.
