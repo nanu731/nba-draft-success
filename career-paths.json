@@ -1,0 +1,114 @@
+[
+  {
+    "band": "1–5",
+    "year_after_draft": 1,
+    "picks": 70,
+    "rated": 64,
+    "mean_lebron": -1.3511
+  },
+  {
+    "band": "1–5",
+    "year_after_draft": 2,
+    "picks": 70,
+    "rated": 66,
+    "mean_lebron": -0.119
+  },
+  {
+    "band": "1–5",
+    "year_after_draft": 3,
+    "picks": 70,
+    "rated": 69,
+    "mean_lebron": 0.2111
+  },
+  {
+    "band": "1–5",
+    "year_after_draft": 4,
+    "picks": 70,
+    "rated": 69,
+    "mean_lebron": 0.7153
+  },
+  {
+    "band": "6–14",
+    "year_after_draft": 1,
+    "picks": 126,
+    "rated": 123,
+    "mean_lebron": -1.5768
+  },
+  {
+    "band": "6–14",
+    "year_after_draft": 2,
+    "picks": 126,
+    "rated": 124,
+    "mean_lebron": -0.9523
+  },
+  {
+    "band": "6–14",
+    "year_after_draft": 3,
+    "picks": 126,
+    "rated": 123,
+    "mean_lebron": -0.4833
+  },
+  {
+    "band": "6–14",
+    "year_after_draft": 4,
+    "picks": 126,
+    "rated": 117,
+    "mean_lebron": -0.2427
+  },
+  {
+    "band": "15–30",
+    "year_after_draft": 1,
+    "picks": 224,
+    "rated": 204,
+    "mean_lebron": -1.4734
+  },
+  {
+    "band": "15–30",
+    "year_after_draft": 2,
+    "picks": 224,
+    "rated": 213,
+    "mean_lebron": -0.9978
+  },
+  {
+    "band": "15–30",
+    "year_after_draft": 3,
+    "picks": 224,
+    "rated": 192,
+    "mean_lebron": -0.6657
+  },
+  {
+    "band": "15–30",
+    "year_after_draft": 4,
+    "picks": 224,
+    "rated": 185,
+    "mean_lebron": -0.5308
+  },
+  {
+    "band": "31–60",
+    "year_after_draft": 1,
+    "picks": 418,
+    "rated": 271,
+    "mean_lebron": -1.1955
+  },
+  {
+    "band": "31–60",
+    "year_after_draft": 2,
+    "picks": 418,
+    "rated": 256,
+    "mean_lebron": -1.1491
+  },
+  {
+    "band": "31–60",
+    "year_after_draft": 3,
+    "picks": 418,
+    "rated": 212,
+    "mean_lebron": -0.8628
+  },
+  {
+    "band": "31–60",
+    "year_after_draft": 4,
+    "picks": 418,
+    "rated": 169,
+    "mean_lebron": -0.6986
+  }
+]
