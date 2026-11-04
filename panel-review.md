@@ -480,3 +480,66 @@ Suggested sticky player names or a stacked four-season record and swipe cue. Als
 ### Handoff
 
 The panel averaged 86.4/100. Brain and Implementations received each score and the findings. Three reviewers changed picks on Careers without a visible response. Two independently reproduced loss of the selected pick on refresh in Players. Additional actionable issues were the mobile roster losing the player identity during horizontal scrolling, and the selected player scrolling away from the chart on desktop. The first viewport, early-pick model calibration and annualized versus rookie-year production also remained recurring concerns. The 98/100 target has not been reached.
+
+## Round 8 • November 4, 2026
+
+Five fresh blind reviewers received the isolated port 4338 URL and the same two-part scorecard. The preview initially refused connections. The build owner restarted it; no reviewer graded the unavailable page. The served report matched the snapshot manifest for portfolio revision `00a77ce7470dc0546eb345d9784d423e57c2bc91`. HTML SHA-256 `5850083fefb0d2639b3b4d05c904053313e9bf3f51f5c8ea2969d0cc45dca222`; manifest SHA-256 `c2467630cb0f3c4548c450df479deee2566832b8069600add78eab2081edf913`. No prior findings, scores, target or hints about site operation were shared.
+
+| Reviewer | Basketball / 50 | Reader experience / 50 | Total / 100 |
+| --- | ---: | ---: | ---: |
+| Basketball operations strategist | 45 | 42 | 87 |
+| Basketball statistician | 46 | 44 | 90 |
+| NBA scout | 45 | 43 | 88 |
+| NBA reporter and historian | 46 | 41 | 87 |
+| Player-development coach | 46 | 41 | 87 |
+| **Round mean** | **45.6** | **42.2** | **87.8** |
+
+### Basketball operations strategist
+
+**45/50 basketball + 42/50 reader experience = 87/100.** 1280 × 720. Inspected pick 41 on Overview, expanded uncertainty and the paired correlation evidence, checked the salary ceiling at pick 30 and advanced to 31, and read the Careers opportunity and returner tables.
+
+> Moving from pick 30 to 31 preserved my $5.31 million ceiling and correctly changed the rookie-scale explanation. At pick 31, however, the first match showed a gap of **−0.00 WAR**.
+
+The 0.71 annualized target at pick 31 returned Sidy Cissoko. Requested a near-tie group or “within 0.01 WAR,” plus historical outcome spread beside ranked matches. Cited second-round individual RMSE 2.49 versus pick 41's fitted-mean interval of 1.59–2.15 as a useful visible contrast. Requested less whitespace between Overview controls, legend and readout.
+
+### Basketball statistician
+
+**46/50 basketball + 44/50 reader experience = 90/100.** 1280 × 720. Used every section, opened the WAR validation and uncertainty, selected pick 1 LEBRON, activated Bennett's chart point, switched pick-41 historical modes, tested the low incumbent ceiling at pick 1 and compared paired cohorts.
+
+> Clicking Anthony Bennett’s point opened his actual −1.73 rate, 0.67 WAR and 1,905 minutes. At pick 41, Players reported Tre Jones for the 90th percentile in same-slot mode, versus Wendell Carter Jr. in joint mode with +1.41 WAR mismatch.
+
+Praised the paired 735-player comparison and the visible top-five calibration miss. At 1280 × 720 the legend reached the bottom edge and uncertainty detail was below it. Activating a player scrolled the tab to the focused dropdown and moved most of the chart out of view. Requested a selected-player/value readout beside the plot, “four-year average annual WAR” in the annual heading, and reproducible public summaries or pseudocode within source permissions. The three-class retrospective test does not establish draft-night forecasting performance.
+
+### NBA scout
+
+**45/50 basketball + 43/50 reader experience = 88/100.** 1280 × 720. Inspected all 14 pick-3 draftees, read Careers and paired returners, switched to LEBRON and used End to reach pick 60, checked joint profiles and annual matches.
+
+> Joel Embiid recorded 0, 0, 786, and 1,912 minutes, finishing with 9.63 WAR and a +3.08 LEBRON rate. Luka Dončić debuted in year one and accumulated 33.55 WAR in 8,928 minutes.
+
+> The headline gave median example Kostas Antetokounmpo’s −0.70 rate, but I had to open the player detail to learn it came from just 87 minutes.
+
+Requested minutes on named rate examples, “First four years” in place of “Careers,” a pre-rounding note for joint-profile gaps and a debut-aligned sensitivity if pursuing performance after arrival. Observed C.J. Wilcox at 0.12 against a displayed 0.12 with a −0.01 gap. The source-precision result can be valid even though the rounded presentation appears inconsistent.
+
+### NBA reporter and historian
+
+**46/50 basketball + 41/50 reader experience = 87/100.** 1280 × 720. Visited all the sections, inspected all 14 actual selections at pick 13, clicked Isaiah Thomas at pick 60 LEBRON and changed the incumbent ceiling at pick 13. The ceiling reduced eligibility from 134 to 67 and correctly changed the rookie-scale comparison from full coverage to partial coverage.
+
+> At pick 13, I could see why Ed Davis’s 5,723 minutes counted while his WAR remained unavailable.
+
+> A fan encountering Devin Booker’s positive WAR and negative LEBRON should immediately understand how both can be true.
+
+Suggested defining the league-average and replacement baselines near first use, qualifying “deliver more wins,” labeling Jokić's dot and noting his roughly one-half share of the No. 41 total. The legend reached the bottom of the initial viewport. Requested a selected-player result beside the point. The data support all-team production, not draft-night rights or franchise-specific attribution.
+
+### Player-development coach
+
+**46/50 basketball + 41/50 reader experience = 87/100.** 390 × 844. Went to Players at pick 27 and opened 14 actual selections, switched to pick 60 LEBRON and used chart Home, inspected Careers and paired returners, then tried the annual matches.
+
+> Pick 27 → Players → All 14 displayed Bogdan Bogdanović’s debut in year 4, 2,175 minutes, 1.21 WAR versus Rudy Gobert’s 7,268 minutes and 25.62 WAR; DeMarre Carroll’s 2,304 minutes remained explicitly unresolved.
+
+> The mobile controls and tables worked. The chart packed 60 slots into 294 pixels, leaving under five pixels between adjacent picks.
+
+Requested a more prominent accessible player chooser, compact paired-correlation text with detail expandable, and a delayed-debut example alongside the opportunity counts. The returned top-five warning was appropriate at pick 1. The coach asked for the annual target's averaging horizon in the section heading and noted limits on attributing a debut delay to a particular cause.
+
+### Handoff
+
+The round mean was 87.8/100. All five reviewers tested the restored, hash-verified snapshot. Brain and Implementations received the individual scores and priority findings: remove negative-zero gaps, explain pre-rounding in joint profiles, show minutes beside rate examples, and keep a chart selection and its named details visible together. Repeated editorial requests included the difference between league-average and replacement baselines, and clearer units for the annualized pick versus one-season incumbent comparison. The 98/100 acceptance condition remains unmet.
