@@ -281,3 +281,70 @@ Requested a title/subtitle specifying the first four seasons and an individual m
 ### Handoff
 
 This panel averaged 87.2/100. Brain and Implementations received the raw scores and specific changes: repair the WAR case shortcut from a LEBRON state; distinguish the fixed case from the live pick; compute rookie scale versus the selected budget; and elevate actual player outcomes, the metric key and navigation. Review also independently confirmed the requested same-population comparison: among 735 rated draftees, the Spearman correlations were −0.4544 for pick versus WAR and −0.1298 for pick versus LEBRON. This is a coordinator check, not a reviewer score. The acceptance condition remains open.
+
+## Round 5 • November 4, 2026
+
+Five new AI reviewers independently used the frozen built page on port 4337. Portfolio revision `9904576`; HTML SHA-256 `0fd742b5a17a32410420276d712e5f9c3a8dc5fb6b51e497fc0a25acb79261ca`. The common scorecard and blind protocol were unchanged.
+
+| Reviewer | Basketball / 50 | Reader experience / 50 | Total / 100 |
+| --- | ---: | ---: | ---: |
+| Basketball operations strategist | 45 | 40 | 85 |
+| Basketball statistician | 42 | 38 | 80 |
+| Scouting director | 42 | 37 | 79 |
+| NBA reporter and historian | 44 | 35 | 79 |
+| Player-development coach | 43 | 36 | 79 |
+| **Round mean** | **43.2** | **37.2** | **80.4** |
+
+### Basketball operations strategist
+
+**45/50 basketball + 40/50 reader experience = 85/100.** Fresh 1280 × 720 tab. Switched WAR to LEBRON, changed pick 41→1→60, used the reference selector, cap ceiling, contract and holdout disclosures, section links and joint examples.
+
+> At pick 60, the page showed why a front office should care about the distribution. The median was 0.07 WAR, the mean was 1.77, and Isaiah Thomas produced 18.69. Six of 13 complete selections never appeared. Switching to LEBRON correctly reduced the sample to seven rated players.
+
+> At pick 1, reducing the ceiling from $11 million to $5.31 million changed the match from Sam Hauser to Nikola Vucevic and explicitly showed that even the bottom of the rookie scale exceeded that ceiling.
+
+Requested an explicit statement that WAR follows the player across teams, several comparably close annual matches, and four-year prediction error beside fitted four-year WAR (2.49 WAR RMSE versus 1.43 mean for second-round picks). The fixed 41 story stayed over the chart at other selections; chart legend remained below the opening desktop viewport.
+
+### Basketball statistician
+
+**42/50 basketball + 38/50 reader experience = 80/100.** 1280 × 720. Used the measure selector, Home from 41→1, model diagnostics and uncertainty disclosures, joint profiles, pick 60 and the $5,307,502 ceiling.
+
+> Pick 1 exposes the main presentation issue. Its observed LEBRON mean is **+0.93**, while the chart’s pooled line is **−0.90**. The page discloses that the model underpredicted held-out top-five players by **0.78**.
+
+> Adjacent rate comparisons 50→51 and 59→60 each use just 3 classes for a numeric 95% interval; suppress such intervals or show the three differences.
+
+Suggested class-resampled uncertainty for the difference between same-player correlations, and an optional alternative rate trend for seeing how pooling affects the top of the draft. Requested less precision around the single nearest incumbent, a less prominent fixed Jokić hook, and clearer site-wide pick selector labeling. The methods/validation and never-played versus unresolved denominators earned credit. Public summaries were insufficient for full reader-side reproduction.
+
+### Scouting director
+
+**42/50 basketball + 37/50 reader experience = 79/100.** 1280 × 720. Tested WAR and LEBRON, picks 1, 41 and 60, both example modes, career disclosures and incumbent budgets.
+
+> Pick 60 showed seven LEBRON-rated players, while the expanded table listed 13 selections. Put “7 of 13 selections had a measured rate” directly in the readout.
+
+> Switching to LEBRON left the same-slot examples matched by WAR. Changing the separate “Reference pick” menu also changed the main chart. Label those relationships where the choices happen.
+
+Praised the 41 case (Varnado 0.43, Tre Jones 8.39, Jokić 26.09), the distinction between 121 single-season and 169 cumulative 1,000-minute second-rounders, and explicit warning on Withey's 1.95-WAR mismatch in the optional joint comparison. Suggested early opportunity context, a delayed-versus-immediate-debut sensitivity with counts and no claims about causes, and less repeated methodology before player outcomes.
+
+### NBA reporter and historian
+
+**44/50 basketball + 35/50 reader experience = 79/100.** 1280 × 720. Used WAR/LEBRON, pick 1, End to 60, Players, joint examples, Annual selection and ceiling, model-method and contract-source disclosures.
+
+> Jokić produced 26.1 WAR in three NBA seasons within the four-year window. At the same pick, Jarvis Varnado’s 0.43 WAR was close to the 0.47 median, and Tre Jones’s 8.39 WAR was near the 90th percentile. Putting those three players beside the opening chart would give fans an immediate feel for a typical outcome, a strong outcome and an exceptional one.
+
+> At pick 1 and a $5.31 million ceiling, it returned 36-year-old Nikola Vucevic at 3.48 WAR against 3.67 annualized pick WAR. The page correctly disclosed that even the rookie-scale minimum was $9.83 million.
+
+The reviewer found the salary calculation defensible but disproportionately prominent. Requested a plain-English definition at the opener, selectable player names on individual outcomes, an explicit WAR-only label on examples reached from LEBRON, optional comp details, and a versioned calculation extract if permitted.
+
+### Player-development coach
+
+**43/50 basketball + 36/50 reader experience = 79/100.** 390 × 844. Switched to LEBRON, moved 41→42, followed Players, changed example mode to joint, expanded returning-player data, and changed the salary ceiling to $5,307,502. At pick 42 the joint example flagged a 1.07-WAR mismatch, and the annual display compared 0.44 fitted annualized WAR to Ben Sheppard's 0.40.
+
+> Only 143 of the 271 second-rounders rated in year one were rated again in year four. I’d bring those denominators forward, alongside the 56 delayed debuts and 91 players who never appeared during the window.
+
+> After I switched to pick 42 and LEBRON, the first example still described Jokić at pick 41 in WAR. The initial screen ended mid-chart, before its legend and result.
+
+Requested a selected-pick readout and legend first, the fixed case later, and horizontal-scroll affordance for expanded tables. The minutes threshold and elapsed clock are informative without identifying injury, coaching decisions or planned overseas development.
+
+### Handoff
+
+This round averaged 80.4, below round 4’s 87.2. The reviewers changed between rounds, so the difference does not isolate the effect of the edits. Brain and Implementations received all five scores. The most consistent requests were an immediately legible finding, named player outcomes at the point of use, participation alongside conditional rates, and a simpler path from selected slot to historical players. The annual production comparison is arithmetically transparent but should communicate ambiguity and remain secondary to the draft analysis. The low-count adjacent intervals and same-player correlation contrast were flagged for statistical follow-up. Earlier scores are preserved. The 98/100 acceptance condition remains unmet.
