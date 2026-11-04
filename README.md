@@ -13,7 +13,7 @@ Future work should consult it and update it when decisions change.
 ## Confirmed direction
 
 - Study the relationship between overall pick number and career outcomes.
-- Describe career paths, including production, impact, and longevity.
+- Use BBall Index LEBRON as the primary measure of impact while playing. Track playing opportunity separately.
 - Identify substantial differences between picks and ranges of picks.
 - Look for picks that outperform or underperform the general pattern of declining
   value as pick number increases. Treat that pattern as a hypothesis to test.
@@ -105,19 +105,48 @@ These are starting points for validation, not selected collection methods.
 | --- | --- |
 | Draft years and picks to include | `TODO_DRAFT_COVERAGE` |
 | Historical data cutoff and equal observation window | `TODO_CUTOFF_AND_CAREER_WINDOW` |
-| Primary production/impact measures and supporting measures | `TODO_OUTCOME_METRICS` |
+| Primary production/impact measures and supporting measures | `LEBRON primary; secondary measures depend on coverage` |
 | Meaning and measurement of talent | `TODO_TALENT_DEFINITION` |
 | Career-path categories and thresholds | `TODO_CAREER_CATEGORIES` |
 | Current-day valuation date, inputs, and subjective rules | `TODO_TRADE_VALUE_RULES` |
-| Final presentation: report, dashboard, or another format | `TODO_PRESENTATION_FORMAT` |
+| Final presentation: report, dashboard, or another format | `Interactive project page in the existing portfolio` |
 
 ## Current status and next step
 
-Project brief established on November 4, 2026. No data has been collected and no
-findings or valuations have been calculated.
+On November 4, 2026, research and portfolio development began. The NBA Analytics
+Obsidian vault points to an earlier salary study with season-level LEBRON records.
+Check the underlying snapshots for coverage before joining them to the draft.
+Keep private vault material and upstream raw data out of the portfolio export.
 
-Next: agree on draft coverage, the career comparison window, and the primary
-outcome measures; then validate a small data sample before building the analysis.
+The four chats have distinct responsibilities. **Brain** records decisions and
+coordinates handoffs. **Research & Data** verifies sources, collects and cleans
+records, and estimates the models. **Implementations** builds and tests the
+portfolio page. **Review** challenges the methods and inspects the resulting code.
+
+Use Occam's razor when two explanations fit the evidence comparably well.
+Compare regression candidates on held-out draft classes. Logistic regression
+is appropriate for a separate binary outcome, such as appearing in the NBA.
+Report pick-level distributions alongside the fitted trend. A smooth mean curve
+can coexist with considerable uncertainty about an individual player's career.
+
+Use Matt Pocock and ECC skills with LLM Council advice on consequential choices.
+Keep handoffs short and point to artifacts. Use Ponytail for code cleanup and
+review. Match the existing portfolio with UI UX Pro Max, Impeccable and Apple
+Design. Include model and limitations sections, and make selected underlined
+terms open a short definition with a link to the glossary.
+
+After a working draft, commission five independent basketball-informed reviews
+of the rendered page. Give reviewers the same scorecard covering basketball and
+statistical credibility (50 points) and reader experience (50 points). Withhold
+implementation details, other reviewers' comments and the acceptance target.
+Record individual scores, concrete criticisms and fixes. Reassess revised
+drafts until the five scores in a single round average at least 98/100.
+
+Prior work: Bewtra and Brill compare draft value curves and translate performance
+metrics into salary. Our question uses a different outcome and keeps the custom
+trade benchmark explicit. [Wharton Sports Analytics Journal](https://wsb.wharton.upenn.edu/exploring-various-nba-draft-value-curves/).
+The metric provider describes LEBRON as an on-court impact rate per 100
+possessions. [BBall Index methodology](https://www.bball-index.com/lebron-introduction/).
 
 Keep the initial work in the existing repository structure. Ask before adding
 dependencies, moving or reorganizing files, or deleting work. Commit each completed
