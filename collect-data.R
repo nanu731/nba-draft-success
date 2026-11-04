@@ -76,11 +76,11 @@ draft <- map_dfr(2009:2025, function(year) {
   path <- paste0(".source-draft-", year, ".html")
   page <- fetch_html(paste0("https://www.basketball-reference.com/draft/NBA_", year, ".html"), path, "draft")
   rows <- html_elements(page, "#stats tbody tr")
-  result <- map_dfr(rows, function(row) tibble(
-    draft_year = year, pick = number(cell(row, "pick_overall")),
-    team = cell(row, "team_id"), player = cell(row, "player"),
-    bref_id = player_key(row, "player"), source_career_games = number(cell(row, "g"))
-  )) |> filter(!is.na(pick), !is.na(player), nzchar(trimws(player)))
+  result <- tibble(
+    draft_year = year, pick = number(cell(rows, "pick_overall")),
+    team = cell(rows, "team_id"), player = cell(rows, "player"),
+    bref_id = player_key(rows, "player"), source_career_games = number(cell(rows, "g"))
+  ) |> filter(!is.na(pick), !is.na(player), nzchar(trimws(player)))
   if (anyDuplicated(result$pick) || nrow(result) < 58 || anyNA(result$bref_id)) {
     stop("Incomplete draft source: ", year)
   }
@@ -93,16 +93,15 @@ participation <- map_dfr(2010:2026, function(year) {
   path <- paste0(".source-totals-", year, ".html")
   page <- fetch_html(paste0("https://www.basketball-reference.com/leagues/NBA_", year, "_totals.html"), path, "season_participation")
   rows <- html_elements(page, "#totals_stats tbody tr")
-  result <- map_dfr(rows, function(row) {
     # Sports Reference changed its column names; accept the two observed schemas.
-    modern <- length(html_elements(row, "td[data-stat='name_display']")) > 0
+    modern <- length(html_elements(page, "#totals_stats td[data-stat='name_display']")) > 0
     player_field <- if (modern) "name_display" else "player"
-    tibble(season_end = year, bref_id = player_key(row, player_field),
-           player = cell(row, player_field),
-           team = cell(row, if (modern) "team_name_abbr" else "team_id"),
-           games = number(cell(row, if (modern) "games" else "g")),
-           minutes = number(cell(row, "mp")))
-  }) |> filter(!is.na(bref_id), !is.na(games))
+    result <- tibble(season_end = year, bref_id = player_key(rows, player_field),
+           player = cell(rows, player_field),
+           team = cell(rows, if (modern) "team_name_abbr" else "team_id"),
+           games = number(cell(rows, if (modern) "games" else "g")),
+           minutes = number(cell(rows, "mp"))) |>
+      filter(!is.na(bref_id), !is.na(games))
   # Traded players have an aggregate row plus team stints. Keep the aggregate.
   result <- result |> mutate(aggregate = team == "TOT" | grepl("^[2-9]TM$", team)) |>
     arrange(bref_id, desc(aggregate), desc(games)) |>
