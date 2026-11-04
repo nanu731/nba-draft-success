@@ -18,7 +18,7 @@ add_annual_alternatives <- function(trade,pool) {
   trade
 }
 
-refine_results <- function() {
+refine_results <- function(examples_only = FALSE) {
   results <- read_json("draft-results.json", simplifyVector = FALSE)
   tiers <- read_json("tier-diagnostics.json", simplifyVector = FALSE)
   windows <- read_csv(".source-player-windows.csv", show_col_types = FALSE) |>
@@ -46,10 +46,15 @@ refine_results <- function() {
     local <- players |> filter(pick == record$pick, complete_war)
     record$same_slot_examples <- map(c(.25, .5, .9), function(probability) {
       target <- as.numeric(quantile(local$war, probability))
-      matched <- local |> arrange(abs(war - target), draft_year) |> slice(1)
+      # Midpoint quantiles produce mathematically equal distances with tiny
+      # floating-point differences. Resolve the declared tie before sorting.
+      distances <- abs(local$war-target)
+      matched <- local |> filter(abs(war-target) <= min(distances)+1e-12) |>
+        arrange(draft_year) |> slice(1)
       c(list(percentile = probability, target_war = target,
              war_mismatch = matched$war - target, same_slot = TRUE,
-             match_basis = "Nearest absolute WAR distance within the selected slot; WAR weight 1, minutes/rate weight 0; ties choose earlier draft class"),
+             tie_tolerance_war = 1e-12,
+             match_basis = "Nearest absolute WAR distance within the selected slot; WAR weight 1, minutes/rate weight 0; distances within 1e-12 WAR of the minimum tie and choose the earlier draft class"),
         as.list(matched |> select(player, draft_year, draft_pick = pick, war, lebron, minutes,
                                   complete_war, first_played_year, delayed_debut, no_nba_in_window)))
     })
@@ -61,12 +66,35 @@ refine_results <- function() {
       comp$lebron_mismatch <- if (is.null(comp$lebron) || is.null(comp$target_lebron)) NA_real_ else comp$lebron - comp$target_lebron
       comp$slot_war_iqr <- slot_iqr
       comp$war_mismatch_exceeds_slot_iqr <- abs(comp$war_mismatch) > max(slot_iqr, 1e-6)
+      support <- function(minutes,rate) {
+        if (minutes == 0) "undefined_no_minutes" else if (is.null(rate) || is.na(rate)) "unresolved_rate" else if (minutes < 100) "low_exposure" else "observed"
+      }
+      comp$target_rate_support <- support(comp$target_minutes,comp$target_lebron)
+      comp$reference_rate_support <- support(comp$minutes,comp$lebron)
+      comp$rate_comparison_supported <- comp$target_rate_support == "observed" && comp$reference_rate_support == "observed"
+      comp$rate_exposure_cutoff_minutes <- 100L
       comp
     })
     results$picks[[i]] <- record
   }
   results$historical_example_default <- "same_slot_examples"
-  results$definitions$same_slot_example <- "Actual draftee from the selected slot with four-season WAR nearest the slot's 25th/50th/90th percentile. Matching uses only absolute WAR distance (weight 1); minutes and rate have weight 0 and are shown as actual facts. Ties choose the earlier draft class. A nearest example can still differ from its quantile target; the signed difference is explicit. A named nonparticipant has zero accumulated WAR/minutes and an undefined rate."
+  results$definitions$same_slot_example <- "Actual draftee from the selected slot with four-season WAR nearest the slot's 25th/50th/90th percentile. Matching uses only absolute WAR distance (weight 1); minutes and rate have weight 0 and are shown as actual facts. Distances within 1e-12 WAR of the minimum are treated as tied before choosing the earlier draft class. A nearest example can still differ from its quantile target; the signed difference is explicit. A named nonparticipant has zero accumulated WAR/minutes and an undefined rate."
+  results$definitions$global_profile_rate_support <- "Both target and reference must have at least 100 four-season minutes and a defined rate for an unflagged global profile rate illustration. This is a transparent descriptive low-exposure flag, not a validated precision threshold or eligibility rule for actual player twins. Zero-minute rates remain undefined; positive-minute missing rates remain unresolved."
+  if (file.exists("anomaly-model-sensitivity.json")) {
+    sensitivity <- read_json("anomaly-model-sensitivity.json",simplifyVector = TRUE)$by_pick
+    results$anomalies <- map(results$anomalies,function(anomaly) {
+      row <- sensitivity[sensitivity$pick == anomaly$pick, ]
+      if (is.null(anomaly$conditional_selected_model_candidate)) anomaly$conditional_selected_model_candidate <- anomaly$durable_candidate
+      anomaly$functional_form_choice_dependent <- row$model_choice_dependent
+      anomaly$eligible_models_supporting <- row$n_supporting_models
+      anomaly$functional_form_sign_stable <- row$residual_sign_stable
+      anomaly$durable_candidate <- anomaly$conditional_selected_model_candidate && row$supported_in_every_model && row$residual_sign_stable
+      anomaly
+    })
+    results$summary$n_conditional_selected_model_candidates <- sum(map_lgl(results$anomalies,~ .x$conditional_selected_model_candidate))
+    results$summary$n_durable_anomaly_candidates <- sum(map_lgl(results$anomalies,~ .x$durable_candidate))
+    results$summary$anomaly_interpretation <- "Pick 56's selected-log residual support is conditional on that curve; its sign reverses under an eligible linear trend and support changes across eligible models. It is a model-choice-dependent sample exception, not a durable slot disadvantage."
+  }
   # Avoid repeating appended wording on a second deterministic refinement.
   results$definitions$historical_comp <- sub(" Optional global joint-profile illustrations;.*$", "", results$definitions$historical_comp)
   results$definitions$historical_comp <- paste(results$definitions$historical_comp,
@@ -102,6 +130,10 @@ refine_results <- function() {
                        n_delayed_debut = "No NBA games in post-draft year one, but at least one NBA game in years two through four; no-debut players are a separate category",
                        n_no_debut_in_window = "No NBA regular-season appearance in all four elapsed seasons; debut after the window is not counted as an in-window delayed debut"))
   write_json(results, "draft-results.json", pretty = TRUE, auto_unbox = TRUE, na = "null", null = "null", digits = 6)
+  if (examples_only) {
+    message("Corrected numerical exemplar ties and both-side global rate support flags only.")
+    return(invisible(NULL))
+  }
   write_json(tiers, "tier-diagnostics.json", pretty = TRUE, auto_unbox = TRUE, na = "null", null = "null", digits = 6)
   write_json(list(schema_version = "nba-draft-actual-outcomes-v1",
                   meta = list(as_of = "2026-11-04", horizon = 4, n_drafted = nrow(players),
@@ -143,7 +175,9 @@ refine_results <- function() {
 }
 
 if (sys.nframe() == 0L) {
-  if (any(c("--disclosures-only","--alternatives-only") %in% commandArgs(trailingOnly = TRUE))) {
+  if ("--examples-only" %in% commandArgs(trailingOnly = TRUE)) {
+    refine_results(examples_only = TRUE)
+  } else if (any(c("--disclosures-only","--alternatives-only") %in% commandArgs(trailingOnly = TRUE))) {
     trade <- read_json("trade-benchmarks.json",simplifyVector = FALSE)
     pool <- read_csv(".source-current-contract-pool.csv",show_col_types = FALSE,col_types = cols(retrieved = col_character()))
     write_json(add_annual_alternatives(trade,pool),"trade-benchmarks.json",pretty = TRUE,auto_unbox = TRUE,na = "null",null = "null",digits = 6)
