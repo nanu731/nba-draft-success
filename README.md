@@ -161,12 +161,18 @@ review. Match the existing portfolio with UI UX Pro Max, Impeccable and Apple
 Design. Include model and limitations sections, and make selected underlined
 terms open a short definition with a link to the glossary.
 
-After a working draft, commission five independent basketball-informed reviews
-of the rendered page. Give reviewers the same scorecard covering basketball and
-statistical credibility (50 points) and reader experience (50 points). Withhold
-implementation details, other reviewers' comments and the acceptance target.
-Record individual scores, concrete criticisms and fixes. Reassess revised
-drafts until the five scores in a single round average at least 98/100.
+The original mixed basketball and interface panels are recorded in
+[the review log](panel-review.md). The current review proceeds in two stages.
+
+1. Five new sports analytics research reviewers independently grade the metrics,
+   model logic, validation, and fidelity of statistical comparisons. Keep their
+   original scores and specific objections. Test proposed changes, record the
+   evidence, and return revisions to the same reviewers until each approves.
+2. After technical approval, five NBA fans who have never seen the site use a
+   frozen rendered copy without a walkthrough. Each chooses a player, locates
+   a comparison, and explains the metrics in their own words. Record what each
+   person could do, what they misunderstood, and whether they were satisfied.
+   Correct observed problems and retest before declaring the page ready.
 
 Prior work: Bewtra and Brill compare draft value curves and translate performance
 metrics into salary. Our question uses a different outcome and keeps the custom
