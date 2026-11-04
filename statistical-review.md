@@ -24,3 +24,7 @@ Reviewed November 4, 2026. The four R scripts collect a draft ledger, measure im
 ### After the first panel
 
 At analysis revision `d016583`, independently refitting the selected models on 2009–2019 reproduced the counts, mean signed errors and RMSEs in all eight held-out outcome-by-tier rows. For picks 1–5, the flat rate model underpredicted measured LEBRON by 0.777 points per 100 possessions on average across 15 players from 2020–2022. This illustrates the cost of pooling the whole draft. All ten comparison profiles with no NBA minutes now explicitly carry zero minutes and an undefined rate for both target and outcome. The project validator also passed its checks of the one-standard-error selection cutoffs. These checks concern the underlying exports; later reader scores belong in the panel record.
+
+### After the second panel
+
+At analysis revision `1f5338b`, a separate calculation reproduced all 180 annual player comparisons from the eligible salary pool and all 180 same-slot examples from complete draftee windows. The annual target is fitted four-season WAR divided by four. It describes average production per season across that window, rather than predicting a particular rookie season. The 838 actual pick/year records are unique. The refinement validator passed the debut, exposure and missing-outcome checks. Comparing with the previously reviewed exports confirmed that model estimates, correlations, validation scores and uncertainty figures were preserved.
