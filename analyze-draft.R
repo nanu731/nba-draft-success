@@ -103,7 +103,14 @@ models <- models |> mutate(selected = model == selected) |>
            test_mae = mean(abs(held_out$war - prediction)),
            test_r2 = 1 - sum((held_out$war - prediction)^2) / sum((held_out$war - mean(development$war))^2))
   }), by = "model") |> arrange(complexity, cv_rmse)
-list(models = models, selected = selected, cv = cv, development = development, held_out = held_out)
+list(models = models, selected = selected, cv = cv, development = development, held_out = held_out,
+     selection = list(best_cv_model = best$model, best_cv_label = best$label,
+                      best_cv_rmse = best$cv_rmse, best_cv_se = best$cv_se,
+                      one_se_cutoff = best$cv_rmse + best$cv_se,
+                      selected_model = selected,
+                      selected_cv_rmse = models$cv_rmse[models$selected],
+                      eligible_models = models$model[models$cv_rmse <= best$cv_rmse + best$cv_se],
+                      rule = "Smallest coefficient count within best mean fold RMSE plus that candidate's fold-RMSE SE; ties use lower CV RMSE"))
 }
 war_evaluation <- evaluate_models(main)
 models <- war_evaluation$models
@@ -116,6 +123,54 @@ rate_main <- main |> filter(is.finite(lebron)) |> mutate(war = lebron)
 rate_evaluation <- evaluate_models(rate_main)
 rate_fit <- fit_model(rate_main, rate_evaluation$selected)
 fit <- fit_model(main, selected)
+
+# Tier calibration uses the training-only selected fit, never the displayed refit.
+add_tier <- function(data) data |>
+  mutate(tier = cut(pick, c(0, 5, 14, 30, 60),
+                    labels = c("1–5", "6–14", "15–30", "31–60")))
+tier_errors <- function(evaluation) {
+  training_fit <- fit_model(evaluation$development, evaluation$selected)
+  evaluation$held_out |> mutate(prediction = predict_model(training_fit, pick)) |>
+    add_tier() |> group_by(tier) |>
+    summarise(n_measured = n(), n_classes = n_distinct(draft_year),
+              observed_mean = mean(war), predicted_mean = mean(prediction),
+              mean_signed_error = mean(prediction - war),
+              rmse = sqrt(mean((prediction - war)^2)), .groups = "drop")
+}
+tier_opportunity <- function(data) {
+  data |> add_tier() |> group_by(tier) |>
+    summarise(n_drafted = n(), n_classes = n_distinct(draft_year),
+              n_nba_minutes = sum(minutes > 0), probability_nba_minutes = mean(minutes > 0),
+              n_complete_war = sum(complete), n_measured_rate = sum(is.finite(lebron)),
+              n_unresolved_war = sum(!complete),
+              mean_minutes_all = mean(minutes), median_minutes_all = median(minutes),
+              mean_minutes_participants = mean(minutes[minutes > 0]), .groups = "drop")
+}
+tier_diagnostics <- list(
+  schema_version = "nba-draft-tier-diagnostics-v1",
+  meta = list(as_of = "2026-11-04", horizon = 4,
+              development_years = sort(unique(war_evaluation$development$draft_year)),
+              test_years = sort(unique(war_evaluation$held_out$draft_year)),
+              error_convention = "Prediction minus observed outcome; positive means overprediction, negative means underprediction",
+              evaluation = "Selected model fitted only on 2009-2019; evaluate all 2020-2022 draft classes together by pick band. These test classes were excluded from model selection and fitting.",
+              units = list(war = "Four-season LEBRON wins above replacement", lebron = "Possession-weighted LEBRON points per 100 on-court possessions", minutes = "Four-season NBA regular-season minutes from independent totals"),
+              bands = tibble(tier = c("1–5", "6–14", "15–30", "31–60"), pick_min = c(1,6,15,31), pick_max = c(5,14,30,60))),
+  model_selection = list(war = war_evaluation$selection, lebron = rate_evaluation$selection),
+  held_out = list(war = tier_errors(war_evaluation), lebron = tier_errors(rate_evaluation)),
+  opportunity = list(all_eligible = tier_opportunity(main_all),
+                     test = tier_opportunity(main_all |> filter(draft_year >= 2020))),
+  historical_examples = list(pick_41 = c(
+    as.list(main |> filter(pick == 41) |> slice_max(war, n = 1, with_ties = FALSE) |>
+              select(player, draft_year, pick, war, lebron, minutes, nba_seasons)),
+    list(first_season = "2014-15", last_season = "2017-18",
+         interpretation = "Highest observed four-season WAR among the 14 pick-41 outcomes; an upside example, not a typical outcome or contract surplus. Includes a draft-to-debut waiting season."))),
+  limitations = c("Only three held-out classes; subgroup diagnostics have small samples and no claim of precisely estimated tier bias.",
+                  "Rate calibration includes only measured participants; opportunity denominators include every eligible actual selection.",
+                  "Tier means average players equally; within-player LEBRON averages weight provider possessions.",
+                  "These are retrospective frozen-source outcomes, not verified contemporaneous forecasts; class windows overlap calendar seasons.",
+                  "The displayed portfolio curve is refitted on all complete classes and is distinct from the training-only fit evaluated here.")
+)
+write_json(tier_diagnostics, "tier-diagnostics.json", pretty = TRUE, auto_unbox = TRUE, na = "null", null = "null", digits = 6)
 all_picks <- 1:60
 prediction <- predict_model(fit, all_picks)
 boot_fit <- matrix(NA_real_, bootstrap_repetitions, 60)
@@ -218,7 +273,8 @@ historical_comps <- function(pick) {
     target_minutes <- as.numeric(quantile(local$minutes, probability))
     target_lebron <- if (all(is.na(local$lebron))) NA_real_ else as.numeric(quantile(local$lebron, probability, na.rm = TRUE))
     if (target_minutes == 0) return(list(percentile = probability, label = "No NBA minutes in the four-season window",
-                                       target_war = target_war, player = NULL))
+                                       target_war = target_war, target_minutes = 0, target_lebron = NA_real_,
+                                       player = NULL, war = 0, minutes = 0, lebron = NA_real_))
     matched <- pool |> mutate(distance = sqrt(((war - target_war) / profile_scale$war)^2 +
                                                 ((minutes - target_minutes) / profile_scale$minutes)^2 +
                                                 ((lebron - target_lebron) / profile_scale$lebron)^2)) |>
@@ -329,6 +385,7 @@ results <- list(
                  test_rmse_improvement_fraction = 1 - selected_row$test_rmse / test_baseline$test_rmse,
                  test_r2 = selected_row$test_r2, final_fit_r2 = summary(fit)$r.squared,
                  coefficients = as.list(coef(fit)),
+                 model_selection = war_evaluation$selection,
                  pick_mean_pearson = cor(pick_summary$pick, pick_summary$mean_war),
                  n_simultaneous_anomaly_candidates = sum(anomalies$scan_supported),
                  n_durable_anomaly_candidates = sum(anomalies$durable_candidate),
@@ -343,6 +400,7 @@ results <- list(
                        test_rmse_improvement_fraction = 1 - rate_selected_row$test_rmse / rate_test_baseline$test_rmse,
                        test_r2 = rate_selected_row$test_r2, final_fit_r2 = summary(rate_fit)$r.squared,
                        coefficients = as.list(coef(rate_fit)),
+                       model_selection = rate_evaluation$selection,
                        pick_mean_pearson = cor(rate_picks$pick, rate_picks$mean_lebron),
                        models = rate_evaluation$models, picks = rate_picks,
                        interpretation = "Conditional on participation and complete metric measurement; players without minutes do not have a zero rate"),

@@ -35,6 +35,17 @@
       "(Intercept)": 14.695272,
       "log(pick)": -3.45591
     },
+    "model_selection": {
+      "best_cv_model": "log",
+      "best_cv_label": "Line on log pick",
+      "best_cv_rmse": 5.30074,
+      "best_cv_se": 0.32048,
+      "one_se_cutoff": 5.621221,
+      "selected_model": "log",
+      "selected_cv_rmse": 5.30074,
+      "eligible_models": ["log", "linear", "quadratic", "cubic", "spline3", "spline4"],
+      "rule": "Smallest coefficient count within best mean fold RMSE plus that candidate's fold-RMSE SE; ties use lower CV RMSE"
+    },
     "pick_mean_pearson": -0.836049,
     "n_simultaneous_anomaly_candidates": 1,
     "n_durable_anomaly_candidates": 1,
@@ -4339,7 +4350,12 @@
           "percentile": 0.25,
           "label": "No NBA minutes in the four-season window",
           "target_war": 0,
-          "player": null
+          "target_minutes": 0,
+          "target_lebron": null,
+          "player": null,
+          "war": 0,
+          "minutes": 0,
+          "lebron": null
         },
         {
           "percentile": 0.5,
@@ -4817,7 +4833,12 @@
           "percentile": 0.25,
           "label": "No NBA minutes in the four-season window",
           "target_war": 0,
-          "player": null
+          "target_minutes": 0,
+          "target_lebron": null,
+          "player": null,
+          "war": 0,
+          "minutes": 0,
+          "lebron": null
         },
         {
           "percentile": 0.5,
@@ -4907,7 +4928,12 @@
           "percentile": 0.25,
           "label": "No NBA minutes in the four-season window",
           "target_war": 0,
-          "player": null
+          "target_minutes": 0,
+          "target_lebron": null,
+          "player": null,
+          "war": 0,
+          "minutes": 0,
+          "lebron": null
         },
         {
           "percentile": 0.5,
@@ -5191,7 +5217,12 @@
           "percentile": 0.25,
           "label": "No NBA minutes in the four-season window",
           "target_war": 0,
-          "player": null
+          "target_minutes": 0,
+          "target_lebron": null,
+          "player": null,
+          "war": 0,
+          "minutes": 0,
+          "lebron": null
         },
         {
           "percentile": 0.5,
@@ -5475,13 +5506,23 @@
           "percentile": 0.25,
           "label": "No NBA minutes in the four-season window",
           "target_war": 0,
-          "player": null
+          "target_minutes": 0,
+          "target_lebron": null,
+          "player": null,
+          "war": 0,
+          "minutes": 0,
+          "lebron": null
         },
         {
           "percentile": 0.5,
           "label": "No NBA minutes in the four-season window",
           "target_war": 0,
-          "player": null
+          "target_minutes": 0,
+          "target_lebron": null,
+          "player": null,
+          "war": 0,
+          "minutes": 0,
+          "lebron": null
         },
         {
           "percentile": 0.9,
@@ -5558,7 +5599,12 @@
           "percentile": 0.25,
           "label": "No NBA minutes in the four-season window",
           "target_war": 0,
-          "player": null
+          "target_minutes": 0,
+          "target_lebron": null,
+          "player": null,
+          "war": 0,
+          "minutes": 0,
+          "lebron": null
         },
         {
           "percentile": 0.5,
@@ -5648,13 +5694,23 @@
           "percentile": 0.25,
           "label": "No NBA minutes in the four-season window",
           "target_war": 0,
-          "player": null
+          "target_minutes": 0,
+          "target_lebron": null,
+          "player": null,
+          "war": 0,
+          "minutes": 0,
+          "lebron": null
         },
         {
           "percentile": 0.5,
           "label": "No NBA minutes in the four-season window",
           "target_war": 0,
-          "player": null
+          "target_minutes": 0,
+          "target_lebron": null,
+          "player": null,
+          "war": 0,
+          "minutes": 0,
+          "lebron": null
         },
         {
           "percentile": 0.9,
@@ -5731,7 +5787,12 @@
           "percentile": 0.25,
           "label": "No NBA minutes in the four-season window",
           "target_war": 0,
-          "player": null
+          "target_minutes": 0,
+          "target_lebron": null,
+          "player": null,
+          "war": 0,
+          "minutes": 0,
+          "lebron": null
         },
         {
           "percentile": 0.5,
@@ -6083,6 +6144,17 @@
     "final_fit_r2": 0,
     "coefficients": {
       "(Intercept)": -0.896958
+    },
+    "model_selection": {
+      "best_cv_model": "log",
+      "best_cv_label": "Line on log pick",
+      "best_cv_rmse": 1.192048,
+      "best_cv_se": 0.047391,
+      "one_se_cutoff": 1.239438,
+      "selected_model": "mean",
+      "selected_cv_rmse": 1.23057,
+      "eligible_models": ["mean", "log", "linear", "quadratic", "cubic", "spline3", "spline4"],
+      "rule": "Smallest coefficient count within best mean fold RMSE plus that candidate's fold-RMSE SE; ties use lower CV RMSE"
     },
     "pick_mean_pearson": -0.466109,
     "models": [

@@ -1,0 +1,265 @@
+{
+  "schema_version": "nba-draft-tier-diagnostics-v1",
+  "meta": {
+    "as_of": "2026-11-04",
+    "horizon": 4,
+    "development_years": [2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019],
+    "test_years": [2020, 2021, 2022],
+    "error_convention": "Prediction minus observed outcome; positive means overprediction, negative means underprediction",
+    "evaluation": "Selected model fitted only on 2009-2019; evaluate all 2020-2022 draft classes together by pick band. These test classes were excluded from model selection and fitting.",
+    "units": {
+      "war": "Four-season LEBRON wins above replacement",
+      "lebron": "Possession-weighted LEBRON points per 100 on-court possessions",
+      "minutes": "Four-season NBA regular-season minutes from independent totals"
+    },
+    "bands": [
+      {
+        "tier": "1–5",
+        "pick_min": 1,
+        "pick_max": 5
+      },
+      {
+        "tier": "6–14",
+        "pick_min": 6,
+        "pick_max": 14
+      },
+      {
+        "tier": "15–30",
+        "pick_min": 15,
+        "pick_max": 30
+      },
+      {
+        "tier": "31–60",
+        "pick_min": 31,
+        "pick_max": 60
+      }
+    ]
+  },
+  "model_selection": {
+    "war": {
+      "best_cv_model": "log",
+      "best_cv_label": "Line on log pick",
+      "best_cv_rmse": 5.30074,
+      "best_cv_se": 0.32048,
+      "one_se_cutoff": 5.621221,
+      "selected_model": "log",
+      "selected_cv_rmse": 5.30074,
+      "eligible_models": ["log", "linear", "quadratic", "cubic", "spline3", "spline4"],
+      "rule": "Smallest coefficient count within best mean fold RMSE plus that candidate's fold-RMSE SE; ties use lower CV RMSE"
+    },
+    "lebron": {
+      "best_cv_model": "log",
+      "best_cv_label": "Line on log pick",
+      "best_cv_rmse": 1.192048,
+      "best_cv_se": 0.047391,
+      "one_se_cutoff": 1.239438,
+      "selected_model": "mean",
+      "selected_cv_rmse": 1.23057,
+      "eligible_models": ["mean", "log", "linear", "quadratic", "cubic", "spline3", "spline4"],
+      "rule": "Smallest coefficient count within best mean fold RMSE plus that candidate's fold-RMSE SE; ties use lower CV RMSE"
+    }
+  },
+  "held_out": {
+    "war": [
+      {
+        "tier": "1–5",
+        "n_measured": 15,
+        "n_classes": 3,
+        "observed_mean": 11.511579,
+        "predicted_mean": 11.392793,
+        "mean_signed_error": -0.118785,
+        "rmse": 7.576647
+      },
+      {
+        "tier": "6–14",
+        "n_measured": 27,
+        "n_classes": 3,
+        "observed_mean": 6.65022,
+        "predicted_mean": 6.869,
+        "mean_signed_error": 0.21878,
+        "rmse": 7.02343
+      },
+      {
+        "tier": "15–30",
+        "n_measured": 48,
+        "n_classes": 3,
+        "observed_mean": 4.24489,
+        "predicted_mean": 4.020494,
+        "mean_signed_error": -0.224396,
+        "rmse": 4.645856
+      },
+      {
+        "tier": "31–60",
+        "n_measured": 88,
+        "n_classes": 3,
+        "observed_mean": 1.43109,
+        "predicted_mean": 1.599708,
+        "mean_signed_error": 0.168618,
+        "rmse": 2.488618
+      }
+    ],
+    "lebron": [
+      {
+        "tier": "1–5",
+        "n_measured": 15,
+        "n_classes": 3,
+        "observed_mean": -0.109455,
+        "predicted_mean": -0.886894,
+        "mean_signed_error": -0.777439,
+        "rmse": 1.817118
+      },
+      {
+        "tier": "6–14",
+        "n_measured": 27,
+        "n_classes": 3,
+        "observed_mean": -0.836371,
+        "predicted_mean": -0.886894,
+        "mean_signed_error": -0.050522,
+        "rmse": 1.345849
+      },
+      {
+        "tier": "15–30",
+        "n_measured": 48,
+        "n_classes": 3,
+        "observed_mean": -1.023172,
+        "predicted_mean": -0.886894,
+        "mean_signed_error": 0.136278,
+        "rmse": 1.155301
+      },
+      {
+        "tier": "31–60",
+        "n_measured": 76,
+        "n_classes": 3,
+        "observed_mean": -1.069547,
+        "predicted_mean": -0.886894,
+        "mean_signed_error": 0.182653,
+        "rmse": 0.921976
+      }
+    ]
+  },
+  "opportunity": {
+    "all_eligible": [
+      {
+        "tier": "1–5",
+        "n_drafted": 70,
+        "n_classes": 14,
+        "n_nba_minutes": 70,
+        "probability_nba_minutes": 1,
+        "n_complete_war": 70,
+        "n_measured_rate": 70,
+        "n_unresolved_war": 0,
+        "mean_minutes_all": 6927.457143,
+        "median_minutes_all": 6994.5,
+        "mean_minutes_participants": 6927.457143
+      },
+      {
+        "tier": "6–14",
+        "n_drafted": 126,
+        "n_classes": 14,
+        "n_nba_minutes": 126,
+        "probability_nba_minutes": 1,
+        "n_complete_war": 124,
+        "n_measured_rate": 124,
+        "n_unresolved_war": 2,
+        "mean_minutes_all": 5803.611111,
+        "median_minutes_all": 5697.5,
+        "mean_minutes_participants": 5803.611111
+      },
+      {
+        "tier": "15–30",
+        "n_drafted": 224,
+        "n_classes": 14,
+        "n_nba_minutes": 222,
+        "probability_nba_minutes": 0.991071,
+        "n_complete_war": 219,
+        "n_measured_rate": 217,
+        "n_unresolved_war": 5,
+        "mean_minutes_all": 3694.433036,
+        "median_minutes_all": 3584,
+        "mean_minutes_participants": 3727.716216
+      },
+      {
+        "tier": "31–60",
+        "n_drafted": 418,
+        "n_classes": 14,
+        "n_nba_minutes": 327,
+        "probability_nba_minutes": 0.782297,
+        "n_complete_war": 415,
+        "n_measured_rate": 324,
+        "n_unresolved_war": 3,
+        "mean_minutes_all": 1504.832536,
+        "median_minutes_all": 445.5,
+        "mean_minutes_participants": 1923.608563
+      }
+    ],
+    "test": [
+      {
+        "tier": "1–5",
+        "n_drafted": 15,
+        "n_classes": 3,
+        "n_nba_minutes": 15,
+        "probability_nba_minutes": 1,
+        "n_complete_war": 15,
+        "n_measured_rate": 15,
+        "n_unresolved_war": 0,
+        "mean_minutes_all": 7460.6,
+        "median_minutes_all": 7693,
+        "mean_minutes_participants": 7460.6
+      },
+      {
+        "tier": "6–14",
+        "n_drafted": 27,
+        "n_classes": 3,
+        "n_nba_minutes": 27,
+        "probability_nba_minutes": 1,
+        "n_complete_war": 27,
+        "n_measured_rate": 27,
+        "n_unresolved_war": 0,
+        "mean_minutes_all": 5296.740741,
+        "median_minutes_all": 5484,
+        "mean_minutes_participants": 5296.740741
+      },
+      {
+        "tier": "15–30",
+        "n_drafted": 48,
+        "n_classes": 3,
+        "n_nba_minutes": 48,
+        "probability_nba_minutes": 1,
+        "n_complete_war": 48,
+        "n_measured_rate": 48,
+        "n_unresolved_war": 0,
+        "mean_minutes_all": 4056.5,
+        "median_minutes_all": 3851,
+        "mean_minutes_participants": 4056.5
+      },
+      {
+        "tier": "31–60",
+        "n_drafted": 88,
+        "n_classes": 3,
+        "n_nba_minutes": 76,
+        "probability_nba_minutes": 0.863636,
+        "n_complete_war": 88,
+        "n_measured_rate": 76,
+        "n_unresolved_war": 0,
+        "mean_minutes_all": 1648.545455,
+        "median_minutes_all": 873,
+        "mean_minutes_participants": 1908.842105
+      }
+    ]
+  },
+  "historical_examples": {
+    "pick_41": {
+      "player": "Nikola Jokić",
+      "draft_year": 2014,
+      "pick": 41,
+      "war": 26.089492,
+      "lebron": 4.058398,
+      "minutes": 6214,
+      "nba_seasons": 3,
+      "first_season": "2014-15",
+      "last_season": "2017-18",
+      "interpretation": "Highest observed four-season WAR among the 14 pick-41 outcomes; an upside example, not a typical outcome or contract surplus. Includes a draft-to-debut waiting season."
+    }
+  },
+  "limitations": ["Only three held-out classes; subgroup diagnostics have small samples and no claim of precisely estimated tier bias.", "Rate calibration includes only measured participants; opportunity denominators include every eligible actual selection.", "Tier means average players equally; within-player LEBRON averages weight provider possessions.", "These are retrospective frozen-source outcomes, not verified contemporaneous forecasts; class windows overlap calendar seasons.", "The displayed portfolio curve is refitted on all complete classes and is distinct from the training-only fit evaluated here."]
+}
