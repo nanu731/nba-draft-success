@@ -1,0 +1,218 @@
+{
+  "season": "2026–27",
+  "unit": "USD at 100% of rookie scale",
+  "source": "https://basketball.realgm.com/nba/info/rookie_scale/2027",
+  "cross_check": "https://www.salaryswish.com/rookie-scale/2027",
+  "picks": [
+    {
+      "pick": 1,
+      "base_y1": 12290000,
+      "base_y2": 12904800,
+      "option_y3": 13519200,
+      "option_y4_raise_pct": 26.1
+    },
+    {
+      "pick": 2,
+      "base_y1": 10996100,
+      "base_y2": 11546100,
+      "option_y3": 12096100,
+      "option_y4_raise_pct": 26.2
+    },
+    {
+      "pick": 3,
+      "base_y1": 9874800,
+      "base_y2": 10368200,
+      "option_y3": 10862400,
+      "option_y4_raise_pct": 26.4
+    },
+    {
+      "pick": 4,
+      "base_y1": 8903100,
+      "base_y2": 9348300,
+      "option_y3": 9793600,
+      "option_y4_raise_pct": 26.5
+    },
+    {
+      "pick": 5,
+      "base_y1": 8062300,
+      "base_y2": 8465200,
+      "option_y3": 8868300,
+      "option_y4_raise_pct": 26.7
+    },
+    {
+      "pick": 6,
+      "base_y1": 7322500,
+      "base_y2": 7688700,
+      "option_y3": 8055000,
+      "option_y4_raise_pct": 26.8
+    },
+    {
+      "pick": 7,
+      "base_y1": 6684700,
+      "base_y2": 7019100,
+      "option_y3": 7353000,
+      "option_y4_raise_pct": 27
+    },
+    {
+      "pick": 8,
+      "base_y1": 6123900,
+      "base_y2": 6430100,
+      "option_y3": 6736400,
+      "option_y4_raise_pct": 27.2
+    },
+    {
+      "pick": 9,
+      "base_y1": 5629000,
+      "base_y2": 5910900,
+      "option_y3": 6192200,
+      "option_y4_raise_pct": 27.4
+    },
+    {
+      "pick": 10,
+      "base_y1": 5347800,
+      "base_y2": 5615000,
+      "option_y3": 5882100,
+      "option_y4_raise_pct": 27.5
+    },
+    {
+      "pick": 11,
+      "base_y1": 5080200,
+      "base_y2": 5334400,
+      "option_y3": 5588500,
+      "option_y4_raise_pct": 32.7
+    },
+    {
+      "pick": 12,
+      "base_y1": 4826400,
+      "base_y2": 5067900,
+      "option_y3": 5309300,
+      "option_y4_raise_pct": 37.8
+    },
+    {
+      "pick": 13,
+      "base_y1": 4585000,
+      "base_y2": 4814400,
+      "option_y3": 5043500,
+      "option_y4_raise_pct": 42.9
+    },
+    {
+      "pick": 14,
+      "base_y1": 4356000,
+      "base_y2": 4573800,
+      "option_y3": 4791800,
+      "option_y4_raise_pct": 48.1
+    },
+    {
+      "pick": 15,
+      "base_y1": 4137900,
+      "base_y2": 4344800,
+      "option_y3": 4551600,
+      "option_y4_raise_pct": 53.3
+    },
+    {
+      "pick": 16,
+      "base_y1": 3931100,
+      "base_y2": 4127700,
+      "option_y3": 4324500,
+      "option_y4_raise_pct": 53.4
+    },
+    {
+      "pick": 17,
+      "base_y1": 3734400,
+      "base_y2": 3921200,
+      "option_y3": 4107800,
+      "option_y4_raise_pct": 53.6
+    },
+    {
+      "pick": 18,
+      "base_y1": 3547900,
+      "base_y2": 3725000,
+      "option_y3": 3902600,
+      "option_y4_raise_pct": 53.8
+    },
+    {
+      "pick": 19,
+      "base_y1": 3388100,
+      "base_y2": 3557400,
+      "option_y3": 3727200,
+      "option_y4_raise_pct": 54
+    },
+    {
+      "pick": 20,
+      "base_y1": 3252300,
+      "base_y2": 3414900,
+      "option_y3": 3577400,
+      "option_y4_raise_pct": 54.2
+    },
+    {
+      "pick": 21,
+      "base_y1": 3122300,
+      "base_y2": 3278600,
+      "option_y3": 3434800,
+      "option_y4_raise_pct": 59.3
+    },
+    {
+      "pick": 22,
+      "base_y1": 2997600,
+      "base_y2": 3147300,
+      "option_y3": 3297300,
+      "option_y4_raise_pct": 64.5
+    },
+    {
+      "pick": 23,
+      "base_y1": 2877800,
+      "base_y2": 3021800,
+      "option_y3": 3165300,
+      "option_y4_raise_pct": 69.7
+    },
+    {
+      "pick": 24,
+      "base_y1": 2762800,
+      "base_y2": 2900900,
+      "option_y3": 3039000,
+      "option_y4_raise_pct": 74.9
+    },
+    {
+      "pick": 25,
+      "base_y1": 2651900,
+      "base_y2": 2784400,
+      "option_y3": 2917400,
+      "option_y4_raise_pct": 80.1
+    },
+    {
+      "pick": 26,
+      "base_y1": 2564100,
+      "base_y2": 2692100,
+      "option_y3": 2820400,
+      "option_y4_raise_pct": 80.3
+    },
+    {
+      "pick": 27,
+      "base_y1": 2490100,
+      "base_y2": 2614700,
+      "option_y3": 2739500,
+      "option_y4_raise_pct": 80.4
+    },
+    {
+      "pick": 28,
+      "base_y1": 2474600,
+      "base_y2": 2598800,
+      "option_y3": 2722400,
+      "option_y4_raise_pct": 80.5
+    },
+    {
+      "pick": 29,
+      "base_y1": 2456900,
+      "base_y2": 2579700,
+      "option_y3": 2702600,
+      "option_y4_raise_pct": 80.5
+    },
+    {
+      "pick": 30,
+      "base_y1": 2439000,
+      "base_y2": 2560900,
+      "option_y3": 2683200,
+      "option_y4_raise_pct": 80.5
+    }
+  ]
+}
