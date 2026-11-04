@@ -604,3 +604,66 @@ Requested a direct selected-player timeline link, games/MPG beside minutes, and 
 ### Handoff
 
 The panel averaged 84.8/100. Brain and Implementations received all five scores and concrete findings, including the model comparison disclosure mismatch, player identity lost on reload, and the missing direct path from the selected player to their actual four seasons. Readers also requested earlier named results, an unambiguous pooled rate label, and exposure beside annual WAR references. Round scores remain unadjusted. The 98/100 target is still open.
+
+## Round 10 • November 4, 2026
+
+Five fresh blind basketball reviewers operated the rendered report on port 4340. Frozen portfolio revision `f82cdcb61df86918b555287ea111447c72e3815d`. The served page matched its manifest entry: HTML SHA-256 `2900ff5b8466ac236b5361852b72a4c737674789e93f0a2ac52561709d6ea8bc`; manifest SHA-256 `42fe29b53120fbfd5e1e9e7e8f042d5e3acc52449b7d68874b45ca0d68550b23`. No target, past scores, or operating instructions were disclosed.
+
+| Reviewer | Basketball / 50 | Reader experience / 50 | Total / 100 |
+| --- | ---: | ---: | ---: |
+| Basketball operations strategist | 43 | 41 | 84 |
+| Basketball statistician | 45 | 42 | 87 |
+| NBA scout | 44 | 40 | 84 |
+| NBA reporter and historian | 45 | 41 | 86 |
+| Player-development coach | 45 | 42 | 87 |
+| **Round mean** | **44.4** | **41.2** | **85.6** |
+
+### Basketball operations strategist
+
+**43/50 basketball + 41/50 reader experience = 84/100.** 1280 × 720. Used all five views. Selected Jokić at pick 41, opened his four-year record, inspected pick 1 LEBRON and its evidence, selected the low ceiling at pick 1, and compared the two 1,000-minute thresholds on Careers.
+
+> At pick 1 and a $5.31 million ceiling, Nikola Vučević and Kel’el Ware both displayed 3.48 WAR, yet appeared first and second based on a 0.003 WAR difference in their gaps.
+
+> At desktop size, the Annual WAR opening screen ended with “Change project pick,” directly below an existing pick selector. The salary ceiling and all results fell below the fold.
+
+Praised the 735-player correlation test and class-held-out error. Requested the headline evidence on arrival, visually equal treatment for near matches, clearer scope around acquisition price/role/control, observed by-year production timing, and results before long explanatory copy.
+
+### Basketball statistician
+
+**45/50 basketball + 42/50 reader experience = 87/100.** 1280 × 720. Opened all five sections, both held-out tables and candidate-model comparison, switched to pick 60 LEBRON, inspected its selected player's detailed record and changed incumbent ceiling.
+
+> Pick 60 → LEBRON → *Open this player’s four-year record* showed Kostas Antetokounmpo at 0.09 WAR and −0.70 LEBRON over 87 minutes. His four season rows showed 11, 20, 56 and 0 minutes.
+
+Requested annual WAR, rate and possession weights to make a worked example auditable, within publication rights. The top-five held-out rate miss was −0.78 across 15 players; expose it beside the flat benchmark for early picks. The 735-player correlation contrast and WAR holdout RMSE 4.60 against 5.55 were strengths. Requested coarser annual matching or unordered examples and a chart key/evidence visible in the opening viewport. A prospective draft-night evaluation would be a different study.
+
+### NBA scout
+
+**44/50 basketball + 40/50 reader experience = 84/100.** 1280 × 720. Opened the Jokić timeline, selected Micić at pick 52, moved to Overview LEBRON, checked playing-time outcomes, debut sensitivity and the annual reference at pick 52. Independently read zero appearances and an undefined rate as applying to the four-season window.
+
+> The clearest defect appeared after selecting Micić at pick 52 and switching Overview to LEBRON. His name disappeared, the selector reverted to “Choose a player and value,” and the link still offered to open “this player’s” record.
+
+Suggested keeping the name and explaining the missing rate, adding low-minute context beside individual ratings (Vince Edwards had 16 minutes), and noting shortened schedules near the 1,000-minute threshold. Requested optional cross-slot player search and annual measurements alongside annual minutes where feasible.
+
+### NBA reporter and historian
+
+**45/50 basketball + 41/50 reader experience = 86/100.** 1280 × 720. Tested all five views, expanded Jokić’s record and all-14 roster, compared both model tables, changed the reference cap and checked pick 60’s nonparticipants.
+
+> Pick 41’s observed four-season median and fitted annual WAR round to the same number. Put “1.86 fitted WAR over four seasons ÷ 4” directly in the Annual WAR heading.
+
+> Say “up to 14 selections per slot.” The pick-60 view itself shows 13 selections, of whom seven had a measured rate.
+
+Also requested measured annual WAR and rate in the player record, and the top-five held-out miss/sample size beside the rate benchmark. At pick 60 Dozier was shown with zero WAR and an undefined rate. The cap ceiling correctly changed 134 eligible incumbents to 67.
+
+### Player-development coach
+
+**45/50 basketball + 42/50 reader experience = 87/100.** 390 × 844. Tested all five sections, reset, measure/pick/player selectors, two chart marks, both example modes and the lower incumbent ceiling. Selecting Jokić and opening his four-year record worked; pick 60 showed 7/13 rated. The paired second-round change used 143/271 returning players.
+
+> At pick 60, the joint 90th-percentile example names Jeff Withey despite his 3.640 WAR against a 1.691 target. The warning describes the gap clearly. “No close joint match” would better reflect the result.
+
+> Tapping Jokić’s isolated mark selected him. Tapping Jamaal Franklin’s mark returned a message directing me to the player selector because several outcomes overlapped. Offering the nearby names at the point of contact would save a second search.
+
+Requested annual rate/WAR alongside the minutes timeline, minutes/rate for the veteran comparators, and a more conspicuous selected-player marker. Careers tables fit the phone width; the 67-player low-budget pool produced Raynaud, Collier and Sheppard for the pick-60 annual target.
+
+### Handoff
+
+Round 10 averaged 85.6/100. Brain and Implementations received the five individual scores and test cases, including the selected player losing their name when the rate is missing, the 14-class wording, ambiguous stacked-point interaction, indistinguishable annual-reference ranks, lack of annual contribution detail in the four-season player record, and model/coverage facts hidden by multiple disclosures. Earlier grades remain unchanged. The 98/100 acceptance condition remains unmet.
