@@ -1,0 +1,676 @@
+{
+  "primary_method": "war_caliper_then_expected_exposure",
+  "gates": {
+    "war_rmse_within_locked_margin": true,
+    "pooled_minutes_improved": true,
+    "two_of_three_classes_minutes_improved": true,
+    "fitted_minutes_beats_training_mean": true,
+    "full_display_joint_targets_feasible": true
+  },
+  "evaluation": {
+    "metrics": {
+      "n": 178,
+      "n_classes": 3,
+      "library_n": 650,
+      "baseline_supported_n": 178,
+      "emitted_supported_n": 178,
+      "baseline_war_rmse": 4.606672,
+      "emitted_war_rmse": 4.602375,
+      "fitted_war_rmse": 4.604583,
+      "training_mean_war_rmse": 5.545303,
+      "baseline_minutes_rmse": 2874.035697,
+      "emitted_minutes_rmse": 2145.208638,
+      "fitted_minutes_rmse": 2098.817756,
+      "training_mean_minutes_rmse": 2847.614124,
+      "joint_supported_n": 178,
+      "fallback_n": 0
+    },
+    "by_class": [
+      {
+        "draft_year": 2020,
+        "n": 60,
+        "joint_supported": 60,
+        "baseline_war_rmse": 4.487324,
+        "emitted_war_rmse": 4.486623,
+        "baseline_minutes_rmse": 2749.359137,
+        "emitted_minutes_rmse": 2326.908819,
+        "minutes_mse_difference": -2144471.016667
+      },
+      {
+        "draft_year": 2021,
+        "n": 60,
+        "joint_supported": 60,
+        "baseline_war_rmse": 4.902934,
+        "emitted_war_rmse": 4.893357,
+        "baseline_minutes_rmse": 2946.011332,
+        "emitted_minutes_rmse": 2199.026114,
+        "minutes_mse_difference": -3843266.916667
+      },
+      {
+        "draft_year": 2022,
+        "n": 58,
+        "joint_supported": 58,
+        "baseline_war_rmse": 4.407915,
+        "emitted_war_rmse": 4.405887,
+        "baseline_minutes_rmse": 2924.383062,
+        "emitted_minutes_rmse": 1876.021781,
+        "minutes_mse_difference": -5032558.568966
+      }
+    ],
+    "supported_subset": {
+      "n": 178,
+      "baseline_war_rmse": 4.606672,
+      "emitted_war_rmse": 4.602375,
+      "baseline_minutes_rmse": 2874.035697,
+      "emitted_minutes_rmse": 2145.208638,
+      "definition": "Same supported-joint target subset for both policies; not the primary all-178 score"
+    },
+    "slot_means": [
+      {
+        "pick": 1,
+        "n": 3,
+        "observed_war": 15.674752,
+        "observed_minutes": 8906.333333,
+        "baseline_war": 14.789873,
+        "baseline_minutes": 6562,
+        "emitted_war": 14.54,
+        "emitted_minutes": 10068
+      },
+      {
+        "pick": 2,
+        "n": 3,
+        "observed_war": 7.958204,
+        "observed_minutes": 6039.666667,
+        "baseline_war": 12.249642,
+        "baseline_minutes": 5764,
+        "emitted_war": 12.449352,
+        "emitted_minutes": 6975
+      },
+      {
+        "pick": 3,
+        "n": 3,
+        "observed_war": 15.901237,
+        "observed_minutes": 7970.333333,
+        "baseline_war": 10.809661,
+        "baseline_minutes": 3650,
+        "emitted_war": 11.080246,
+        "emitted_minutes": 7884
+      },
+      {
+        "pick": 4,
+        "n": 3,
+        "observed_war": 12.991648,
+        "observed_minutes": 7932.666667,
+        "baseline_war": 9.909261,
+        "baseline_minutes": 5129,
+        "emitted_war": 9.853708,
+        "emitted_minutes": 8137
+      },
+      {
+        "pick": 5,
+        "n": 3,
+        "observed_war": 5.032052,
+        "observed_minutes": 6454,
+        "baseline_war": 9.129797,
+        "baseline_minutes": 7040,
+        "emitted_war": 9.239885,
+        "emitted_minutes": 6511
+      },
+      {
+        "pick": 6,
+        "n": 3,
+        "observed_war": 7.501588,
+        "observed_minutes": 6857,
+        "baseline_war": 8.507993,
+        "baseline_minutes": 8122,
+        "emitted_war": 8.570875,
+        "emitted_minutes": 5794
+      },
+      {
+        "pick": 7,
+        "n": 3,
+        "observed_war": 2.747602,
+        "observed_minutes": 5904,
+        "baseline_war": 8.05,
+        "baseline_minutes": 4592,
+        "emitted_war": 7.89,
+        "emitted_minutes": 6088
+      },
+      {
+        "pick": 8,
+        "n": 3,
+        "observed_war": 16.031033,
+        "observed_minutes": 7194,
+        "baseline_war": 7.473583,
+        "baseline_minutes": 6332,
+        "emitted_war": 7.39,
+        "emitted_minutes": 5442
+      },
+      {
+        "pick": 9,
+        "n": 3,
+        "observed_war": 5.03971,
+        "observed_minutes": 6551,
+        "baseline_war": 7.157973,
+        "baseline_minutes": 3512,
+        "emitted_war": 7.020423,
+        "emitted_minutes": 5494
+      },
+      {
+        "pick": 10,
+        "n": 3,
+        "observed_war": 2.193278,
+        "observed_minutes": 3057,
+        "baseline_war": 6.760579,
+        "baseline_minutes": 5756,
+        "emitted_war": 6.760579,
+        "emitted_minutes": 5756
+      },
+      {
+        "pick": 11,
+        "n": 3,
+        "observed_war": 2.758941,
+        "observed_minutes": 3252.333333,
+        "baseline_war": 6.422279,
+        "baseline_minutes": 3080,
+        "emitted_war": 6.339196,
+        "emitted_minutes": 4965
+      },
+      {
+        "pick": 12,
+        "n": 3,
+        "observed_war": 13.306164,
+        "observed_minutes": 5762.666667,
+        "baseline_war": 6.154705,
+        "baseline_minutes": 4052,
+        "emitted_war": 6.154705,
+        "emitted_minutes": 4052
+      },
+      {
+        "pick": 13,
+        "n": 3,
+        "observed_war": 6.894858,
+        "observed_minutes": 4144.333333,
+        "baseline_war": 5.848228,
+        "baseline_minutes": 3752,
+        "emitted_war": 5.848228,
+        "emitted_minutes": 3752
+      },
+      {
+        "pick": 14,
+        "n": 3,
+        "observed_war": 3.378805,
+        "observed_minutes": 4948.333333,
+        "baseline_war": 5.54,
+        "baseline_minutes": 5003,
+        "emitted_war": 5.449585,
+        "emitted_minutes": 4193
+      },
+      {
+        "pick": 15,
+        "n": 3,
+        "observed_war": 4.922075,
+        "observed_minutes": 6062.333333,
+        "baseline_war": 5.316942,
+        "baseline_minutes": 4083,
+        "emitted_war": 5.316942,
+        "emitted_minutes": 4083
+      },
+      {
+        "pick": 16,
+        "n": 3,
+        "observed_war": 7.7862,
+        "observed_minutes": 5260.333333,
+        "baseline_war": 5.148302,
+        "baseline_minutes": 3034,
+        "emitted_war": 5.18,
+        "emitted_minutes": 3506
+      },
+      {
+        "pick": 17,
+        "n": 3,
+        "observed_war": 7.244921,
+        "observed_minutes": 5167,
+        "baseline_war": 4.922269,
+        "baseline_minutes": 5044,
+        "emitted_war": 4.845937,
+        "emitted_minutes": 4198
+      },
+      {
+        "pick": 18,
+        "n": 3,
+        "observed_war": 2.08933,
+        "observed_minutes": 3605.666667,
+        "baseline_war": 4.629118,
+        "baseline_minutes": 3825,
+        "emitted_war": 4.629118,
+        "emitted_minutes": 3825
+      },
+      {
+        "pick": 19,
+        "n": 3,
+        "observed_war": 3.307968,
+        "observed_minutes": 4838.333333,
+        "baseline_war": 4.550017,
+        "baseline_minutes": 5874,
+        "emitted_war": 4.629118,
+        "emitted_minutes": 3825
+      },
+      {
+        "pick": 20,
+        "n": 3,
+        "observed_war": 3.23859,
+        "observed_minutes": 4469,
+        "baseline_war": 4.36,
+        "baseline_minutes": 2896,
+        "emitted_war": 4.280132,
+        "emitted_minutes": 3414
+      },
+      {
+        "pick": 21,
+        "n": 3,
+        "observed_war": 7.717697,
+        "observed_minutes": 6078.666667,
+        "baseline_war": 4.177172,
+        "baseline_minutes": 4918,
+        "emitted_war": 4.280132,
+        "emitted_minutes": 3414
+      },
+      {
+        "pick": 22,
+        "n": 3,
+        "observed_war": 5.334402,
+        "observed_minutes": 3309,
+        "baseline_war": 4.001598,
+        "baseline_minutes": 7237,
+        "emitted_war": 3.93087,
+        "emitted_minutes": 4166
+      },
+      {
+        "pick": 23,
+        "n": 3,
+        "observed_war": 0.249581,
+        "observed_minutes": 1485,
+        "baseline_war": 3.905412,
+        "baseline_minutes": 6621,
+        "emitted_war": 3.93087,
+        "emitted_minutes": 4166
+      },
+      {
+        "pick": 24,
+        "n": 3,
+        "observed_war": -0.338244,
+        "observed_minutes": 2322,
+        "baseline_war": 3.724299,
+        "baseline_minutes": 4435,
+        "emitted_war": 3.643581,
+        "emitted_minutes": 2963
+      },
+      {
+        "pick": 25,
+        "n": 3,
+        "observed_war": 6.993829,
+        "observed_minutes": 5302.666667,
+        "baseline_war": 3.63,
+        "baseline_minutes": 4854,
+        "emitted_war": 3.643581,
+        "emitted_minutes": 2963
+      },
+      {
+        "pick": 26,
+        "n": 3,
+        "observed_war": 3.767915,
+        "observed_minutes": 2899.333333,
+        "baseline_war": 3.447588,
+        "baseline_minutes": 8859,
+        "emitted_war": 3.35227,
+        "emitted_minutes": 3125
+      },
+      {
+        "pick": 27,
+        "n": 3,
+        "observed_war": 2.407933,
+        "observed_minutes": 2922.666667,
+        "baseline_war": 3.308757,
+        "baseline_minutes": 3713,
+        "emitted_war": 3.340775,
+        "emitted_minutes": 2631
+      },
+      {
+        "pick": 28,
+        "n": 3,
+        "observed_war": 2.504843,
+        "observed_minutes": 3243.333333,
+        "baseline_war": 3.194218,
+        "baseline_minutes": 8313,
+        "emitted_war": 3.158139,
+        "emitted_minutes": 3096
+      },
+      {
+        "pick": 29,
+        "n": 3,
+        "observed_war": 2.60753,
+        "observed_minutes": 2166.333333,
+        "baseline_war": 3.063342,
+        "baseline_minutes": 4820,
+        "emitted_war": 3.034752,
+        "emitted_minutes": 2519
+      },
+      {
+        "pick": 30,
+        "n": 3,
+        "observed_war": 8.083675,
+        "observed_minutes": 5772.333333,
+        "baseline_war": 2.950853,
+        "baseline_minutes": 2987,
+        "emitted_war": 3.034752,
+        "emitted_minutes": 2519
+      },
+      {
+        "pick": 31,
+        "n": 3,
+        "observed_war": 2.56296,
+        "observed_minutes": 2543.666667,
+        "baseline_war": 2.848611,
+        "baseline_minutes": 2891,
+        "emitted_war": 2.848611,
+        "emitted_minutes": 2891
+      },
+      {
+        "pick": 32,
+        "n": 3,
+        "observed_war": 0.549641,
+        "observed_minutes": 2050.333333,
+        "baseline_war": 2.725097,
+        "baseline_minutes": 4617,
+        "emitted_war": 2.775156,
+        "emitted_minutes": 3208
+      },
+      {
+        "pick": 33,
+        "n": 3,
+        "observed_war": 0.731515,
+        "observed_minutes": 628,
+        "baseline_war": 2.61,
+        "baseline_minutes": 2165,
+        "emitted_war": 2.61,
+        "emitted_minutes": 2165
+      },
+      {
+        "pick": 34,
+        "n": 3,
+        "observed_war": 2.320794,
+        "observed_minutes": 2541.666667,
+        "baseline_war": 2.521339,
+        "baseline_minutes": 3948,
+        "emitted_war": 2.61,
+        "emitted_minutes": 2165
+      },
+      {
+        "pick": 35,
+        "n": 3,
+        "observed_war": 7.564696,
+        "observed_minutes": 5674,
+        "baseline_war": 2.370649,
+        "baseline_minutes": 1556,
+        "emitted_war": 2.4756,
+        "emitted_minutes": 1871
+      },
+      {
+        "pick": 36,
+        "n": 3,
+        "observed_war": 1.993639,
+        "observed_minutes": 1374.666667,
+        "baseline_war": 2.312947,
+        "baseline_minutes": 5261,
+        "emitted_war": 2.269716,
+        "emitted_minutes": 2394
+      },
+      {
+        "pick": 37,
+        "n": 3,
+        "observed_war": 0.088272,
+        "observed_minutes": 2386.333333,
+        "baseline_war": 2.201366,
+        "baseline_minutes": 1412,
+        "emitted_war": 2.19736,
+        "emitted_minutes": 2017
+      },
+      {
+        "pick": 38,
+        "n": 3,
+        "observed_war": 1.598758,
+        "observed_minutes": 3464.333333,
+        "baseline_war": 2.136041,
+        "baseline_minutes": 3644,
+        "emitted_war": 2.19736,
+        "emitted_minutes": 2017
+      },
+      {
+        "pick": 39,
+        "n": 3,
+        "observed_war": 0.733043,
+        "observed_minutes": 614.333333,
+        "baseline_war": 2.055387,
+        "baseline_minutes": 2605,
+        "emitted_war": 2.064447,
+        "emitted_minutes": 2454
+      },
+      {
+        "pick": 40,
+        "n": 3,
+        "observed_war": 0.794457,
+        "observed_minutes": 1571.666667,
+        "baseline_war": 1.958818,
+        "baseline_minutes": 2733,
+        "emitted_war": 2.055387,
+        "emitted_minutes": 2605
+      },
+      {
+        "pick": 41,
+        "n": 3,
+        "observed_war": 2.951919,
+        "observed_minutes": 2073,
+        "baseline_war": 1.876605,
+        "baseline_minutes": 5928,
+        "emitted_war": 1.778431,
+        "emitted_minutes": 2155
+      },
+      {
+        "pick": 42,
+        "n": 3,
+        "observed_war": 0.292525,
+        "observed_minutes": 1826.666667,
+        "baseline_war": 1.778431,
+        "baseline_minutes": 2155,
+        "emitted_war": 1.715475,
+        "emitted_minutes": 1877
+      },
+      {
+        "pick": 43,
+        "n": 3,
+        "observed_war": 2.768796,
+        "observed_minutes": 1507,
+        "baseline_war": 1.715475,
+        "baseline_minutes": 1877,
+        "emitted_war": 1.64808,
+        "emitted_minutes": 1833
+      },
+      {
+        "pick": 44,
+        "n": 3,
+        "observed_war": 1.567834,
+        "observed_minutes": 1882,
+        "baseline_war": 1.64808,
+        "baseline_minutes": 1833,
+        "emitted_war": 1.576121,
+        "emitted_minutes": 1796
+      },
+      {
+        "pick": 45,
+        "n": 3,
+        "observed_war": 0.708347,
+        "observed_minutes": 1552,
+        "baseline_war": 1.537396,
+        "baseline_minutes": 2691,
+        "emitted_war": 1.576121,
+        "emitted_minutes": 1796
+      },
+      {
+        "pick": 46,
+        "n": 3,
+        "observed_war": 0.755137,
+        "observed_minutes": 1502.666667,
+        "baseline_war": 1.477534,
+        "baseline_minutes": 6348,
+        "emitted_war": 1.463825,
+        "emitted_minutes": 1616
+      },
+      {
+        "pick": 47,
+        "n": 3,
+        "observed_war": 0.921915,
+        "observed_minutes": 954,
+        "baseline_war": 1.385333,
+        "baseline_minutes": 3806,
+        "emitted_war": 1.463825,
+        "emitted_minutes": 1616
+      },
+      {
+        "pick": 48,
+        "n": 3,
+        "observed_war": 0.084496,
+        "observed_minutes": 168.666667,
+        "baseline_war": 1.331956,
+        "baseline_minutes": 1564,
+        "emitted_war": 1.331956,
+        "emitted_minutes": 1564
+      },
+      {
+        "pick": 49,
+        "n": 3,
+        "observed_war": 1.680537,
+        "observed_minutes": 1335,
+        "baseline_war": 1.253303,
+        "baseline_minutes": 2000,
+        "emitted_war": 1.331956,
+        "emitted_minutes": 1564
+      },
+      {
+        "pick": 50,
+        "n": 3,
+        "observed_war": 0.422194,
+        "observed_minutes": 373.666667,
+        "baseline_war": 1.203477,
+        "baseline_minutes": 1033,
+        "emitted_war": 1.288933,
+        "emitted_minutes": 1517
+      },
+      {
+        "pick": 51,
+        "n": 3,
+        "observed_war": 0.767581,
+        "observed_minutes": 1501.333333,
+        "baseline_war": 1.127616,
+        "baseline_minutes": 4159,
+        "emitted_war": 1.04,
+        "emitted_minutes": 1570
+      },
+      {
+        "pick": 52,
+        "n": 3,
+        "observed_war": 1.364192,
+        "observed_minutes": 2812.666667,
+        "baseline_war": 1.04,
+        "baseline_minutes": 1570,
+        "emitted_war": 0.963777,
+        "emitted_minutes": 1460
+      },
+      {
+        "pick": 53,
+        "n": 3,
+        "observed_war": 0.781525,
+        "observed_minutes": 603.333333,
+        "baseline_war": 1.001452,
+        "baseline_minutes": 2449,
+        "emitted_war": 0.963777,
+        "emitted_minutes": 1460
+      },
+      {
+        "pick": 54,
+        "n": 3,
+        "observed_war": 1.206168,
+        "observed_minutes": 815.666667,
+        "baseline_war": 0.950711,
+        "baseline_minutes": 2927,
+        "emitted_war": 0.857632,
+        "emitted_minutes": 1237
+      },
+      {
+        "pick": 55,
+        "n": 3,
+        "observed_war": 3.107599,
+        "observed_minutes": 2687.333333,
+        "baseline_war": 0.857632,
+        "baseline_minutes": 1237,
+        "emitted_war": 0.857632,
+        "emitted_minutes": 1237
+      },
+      {
+        "pick": 56,
+        "n": 3,
+        "observed_war": 0.071084,
+        "observed_minutes": 75,
+        "baseline_war": 0.798424,
+        "baseline_minutes": 1691,
+        "emitted_war": 0.857632,
+        "emitted_minutes": 1237
+      },
+      {
+        "pick": 57,
+        "n": 3,
+        "observed_war": 0.765227,
+        "observed_minutes": 1409.333333,
+        "baseline_war": 0.739529,
+        "baseline_minutes": 3086,
+        "emitted_war": 0.752306,
+        "emitted_minutes": 1055
+      },
+      {
+        "pick": 58,
+        "n": 3,
+        "observed_war": 2.132846,
+        "observed_minutes": 1802.666667,
+        "baseline_war": 0.669743,
+        "baseline_minutes": 1905,
+        "emitted_war": 0.613041,
+        "emitted_minutes": 1112
+      },
+      {
+        "pick": 59,
+        "n": 2,
+        "observed_war": 0.098875,
+        "observed_minutes": 123,
+        "baseline_war": 0.613041,
+        "baseline_minutes": 1112,
+        "emitted_war": 0.613041,
+        "emitted_minutes": 1112
+      },
+      {
+        "pick": 60,
+        "n": 2,
+        "observed_war": 0.937535,
+        "observed_minutes": 816.5,
+        "baseline_war": 0.548677,
+        "baseline_minutes": 532,
+        "emitted_war": 0.613041,
+        "emitted_minutes": 1112
+      }
+    ],
+    "training_calibration": {
+      "war_gap_ceiling": 0.25,
+      "minutes_gap_ceiling": 1977
+    },
+    "caution": "These are the same three already-used 2020-2022 test classes, not a new untouched test. Squared error assesses an expected mean on equal denominators; the named person is an illustration, not a forecast of a particular draftee. Three classes do not establish precise population noninferiority or superiority."
+  }
+}

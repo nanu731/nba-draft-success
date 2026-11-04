@@ -1,0 +1,14 @@
+{
+  "status": "technical-review-candidate",
+  "public_release": false,
+  "files": {
+    "expected-pick-protocol.md": "d1efce9ead3e8f6409ba5bf45c23fa58b38b6b67593a53116336758b4bd47928",
+    "expected-pick-references.R": "ffd16e3864deed8b1554295d3a84a198577050d4e2ab1924b277a0b877b6febf",
+    "expected-pick-references.json": "1c410d4433f3df0d2e999a4fa5bc153ebf165d377e20d3ffe3f12c53a42a47e2",
+    "expected-pick-reference-diagnostics.json": "e54ab5ec95f41ff50a1f181b2a00cdd2b5f1d9a14029264f0cfac707e6d37cd0",
+    "validate-expected-pick-references.R": "b221ef1635f939ce8d3bb99b22bb22e4cb4da4715bef2f7776236d6d770cb729",
+    "expected-pick-reference-validation.json": "99a37d695f89e1082191f16e413a907ce583cde766bb572f129523f5e7fdf9e8",
+    "expected-pick-reference-report.md": "a131082d88fc02dafbf37346503212f2d0fc554200ea3d2a738c922ddb26cc3e"
+  },
+  "unchanged_production_checks": "All 60 identities/rankings/targets and original178-row metrics/class results/gates unchanged by support-edge repair"
+}

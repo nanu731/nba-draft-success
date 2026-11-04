@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "schema_version": "nba-draft-expected-pick-reference-v1",
+  "slots": 60,
+  "complete_library": 828,
+  "held_out_selections": 178,
+  "training_library": 650,
+  "zero_minute_outcomes_in_library": 93,
+  "actual_exposure_policy_gates": {
+    "war_rmse_within_locked_margin": true,
+    "pooled_minutes_improved": true,
+    "two_of_three_classes_minutes_improved": true,
+    "fitted_minutes_beats_training_mean": true,
+    "full_display_joint_targets_feasible": true
+  },
+  "technical_approval": "Pending the retained five reviewers; executable tests do not grant approval"
+}
