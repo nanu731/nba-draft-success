@@ -667,3 +667,64 @@ Requested annual rate/WAR alongside the minutes timeline, minutes/rate for the v
 ### Handoff
 
 Round 10 averaged 85.6/100. Brain and Implementations received the five individual scores and test cases, including the selected player losing their name when the rate is missing, the 14-class wording, ambiguous stacked-point interaction, indistinguishable annual-reference ranks, lack of annual contribution detail in the four-season player record, and model/coverage facts hidden by multiple disclosures. Earlier grades remain unchanged. The 98/100 acceptance condition remains unmet.
+
+## Round 11 • November 4, 2026
+
+Five scoring basketball reviewers received the port 4341 URL and common scorecard without prior scores, target or coaching. Before commissioning the panel, Review checked all 2,573 snapshot files against the manifest and confirmed the served report matched its entry. Portfolio revision `acec1b63158d5227d0458af34b56508c263952f0`; HTML SHA-256 `d6f5eca729fd30dba150476d2ce0c6bb0f5a1ec492cbfd544484420f5fd1eae6`; manifest SHA-256 `ae573695fa947ed507f22c0a50db821707280362e6d5982fa243c64917a7a5fc`.
+
+One additional fresh statistician could not open a rendered browser tab and explicitly assigned no grade. A fresh replacement statistician used the same frozen page and rubric. The unavailable-browser attempt is excluded; all five submitted scores are preserved below.
+
+| Reviewer | Basketball / 50 | Reader experience / 50 | Total / 100 |
+| --- | ---: | ---: | ---: |
+| Basketball operations director | 47 | 44 | 91 |
+| Basketball statistician | 46 | 45 | 91 |
+| NBA scout | 46 | 43 | 89 |
+| NBA reporter and historian | 43 | 40 | 83 |
+| Player-development coach | 44 | 41 | 85 |
+| **Round mean** | **45.2** | **42.6** | **87.8** |
+
+### Basketball operations director
+
+**47/50 basketball + 44/50 reader experience = 91/100.** 1280 × 720. Used all five sections, both measures, picks 41, 1 and 13, low/median cap ceilings, contract disclosures and the actual-player record. Ed Davis at pick 13 retained 5,723 minutes while his 1,631-minute unresolved season correctly prevented a four-year impact estimate.
+
+> At pick 1, a $5.31 million ceiling returned three veterans near the 3.67 annual WAR target. I had to expand the assumptions to discover that the displayed rookie range starts at $9.83 million.
+
+Requested rookie-scale context and contract term beside the incumbent examples, role/workload information, and season WAR/rate/weighting alongside the player's actual season rows if publishable. The opening x-axis, legend and common-sample evidence fell below the fold despite unused space to the right. The page measures all-team historical contributions and cannot establish a trade price.
+
+### Basketball statistician
+
+**46/50 basketball + 45/50 reader experience = 91/100.** Fresh 1280 × 720 in-app tab. Used all five views; switched WAR to LEBRON; selected pick 60 and Dozier (zero minutes, undefined rate); used Home to select pick 1; opened John Wall’s record (19.83 WAR, 0.76 rate and 9,574 minutes). Visited the error, methods, career, annual and contract disclosures. Inspected pick 41’s fitted-mean interval (1.59–2.15) and individual second-round held-out RMSE (2.49, n=88).
+
+> Pick 1’s prediction-error detail calls −0.95 to −0.84 the 'selected pick’s final fitted-mean 95% interval' although it is the pooled interval shared by every rated pick.
+
+The claim is ambiguous for an intercept-only fit. Name the pooled population beside both the benchmark and its interval and contrast with the observed slot mean: at pick 1, +0.93 observed versus −0.90 pooled. The reviewer also requested annual measured WAR/rate in player records, an earlier chart key and population comparison, and more direct access to the candidate-model table. Praised the retrospective scope, class-level resampling, zero-versus-undefined distinction and paired-returner analysis.
+
+### NBA scout
+
+**46/50 basketball + 43/50 reader experience = 89/100.** 1280 × 720. Used all five views, both measures, pick/player selectors, named-player link and delayed-debut disclosure. Checked Jokić's one waiting season, Embiid's two, the single-season versus cumulative minutes thresholds, and annual references for pick 41.
+
+> The current table gives minutes, games and rating status, so a scout can see when a player earned playing time but cannot tell whether his estimated impact per possession improved.
+
+Requested annual WAR/rate, weights and a player selector nearer the name. The flat rate benchmark at pick 3 was −0.90 against +0.63 observed; keep the top-five test warning and avoid implying a distinct lottery-pick forecast. Annual comparators O'Neale, Christie and Mykhailiuk had similar totals but no immediate workload or role explanation.
+
+### NBA reporter and historian
+
+**43/50 basketball + 40/50 reader experience = 83/100.** 1280 × 720. Selected a player on Overview, opened his four-year record, switched picks and measures, tried Annual WAR, salary assumptions, Careers and Methods. Verified Jokić's zero-minute year followed by 80/73/75 games and Embiid's two zero-minute seasons followed by 31/63 games.
+
+> 'deliver more wins' can read like actual team wins, though metric estimates WAR for any team; qualify the headline.
+
+Suggested a compact Jokić/Varnado story and link near the chart title, early-pick calibration near the opening, sourced exposure and team/role by incumbent, and player-name lookup. The historical record shows season games/minutes/status but does not expose the impact estimates from which the four-year result is assembled.
+
+### Player-development coach
+
+**44/50 basketball + 41/50 reader experience = 85/100.** 390 × 844. Chose Jokić at pick 41 and Embiid at pick 3, opened named records, used ArrowRight on the chart and inspected Careers, Methods and annual matches. ArrowRight moved 3→4 and changed observed mean rate +0.63→−0.65. Jokić's record had 0/1,733/2,038/2,443 minutes; Embiid had two zero-minute seasons, followed by 786 and 1,912 minutes. The 652 immediate versus 83 delayed debuts disclosure avoided attributing causes to the delay.
+
+> In Careers, changing from pick 41 to pick 3 updated the selected-band summary, but the next paragraph still illustrated second-round outcomes. Matching that example to the selected band would make the comparison easier to follow.
+
+Reported roughly 5 CSS pixels per slot, an approximately 8 × 13 pixel marked point, and breaking season labels in the mobile record table. Requested a nearer precise player selector, nowrap season labels, and annual measured impact or at least minutes per game alongside yearly minutes.
+
+### Consolidated handoff for Brain
+
+Round 11 averaged 87.8/100. All five scoring reviewers asked for a way to trace four-year impact into individual seasons. If the project can publish those provider fields, put annual WAR, rate and the relevant weighting denominator beside minutes/games; keep nonappearance distinct from missing ratings. Otherwise show a permitted worked example or say which components cannot be displayed. Minutes per game from observed minutes and games is an available exposure measure, but it does not explain the impact estimate itself.
+
+Clarify “estimated wins above replacement” in the opening and make the shared benchmark/interval unmistakable in the LEBRON view. Place first-round rookie salary range and its relation to the ceiling beside veteran results. Give the selected player, chart legend and numerical finding priority over introductions and nested disclosures. On Careers make both the lead and example follow the selected band, or label the fixed second-round example. These are suggestions from readers; the panel did not independently revalidate provider data or market prices. The 98/100 acceptance condition remains unmet.
