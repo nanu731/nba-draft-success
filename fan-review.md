@@ -17,3 +17,16 @@ After all five technical reviewers approved the pick-reference model, five new A
 **Result.** All five operated the integrated site, chose their own pick and separately found a draftee without entering his slot. All five explained the production illustration without treating the comparable as a forecast. All returned to their original comparison and reported satisfaction. Three needed to retry with the full name. One saw stale search confirmation on browser Back. Two returned via Overview and then reselected their prior slot. These are first-exposure observations from simulated fan personas, not evidence from recruited human participants.
 
 **Follow-up requested.** Accept unique partial search terms and offer a choice when several names match. Clear or update the search confirmation when browser history restores a different record. Preserve the first-exposure outcomes above and record any retest against its own frozen revision.
+
+## Focused follow-up • November 4, 2026
+
+The four fans who had reported search or history friction retried their original tasks on private portfolio revision `ea41a601c148c527a93554b1a9fbec4214081d81` at port 4347. This was a returning-reader retest. The five original first-impression verdicts above are unchanged. Served HTML matched its manifest: SHA-256 `b7d65c476ffda41de7aeb37b9d9c3dbaa88dfb8833b0d3566fdb035828bef7f6`; manifest SHA-256 `b713e9250a512dbc80e15ed472c27921645baded6f9e34546e9928e11b6cf93a`. The manifest still identifies approved analytical export `1c410d4433f3df0d2e999a4fa5bc153ebf165d377e20d3ffe3f12c53a42a47e2`.
+
+| Returning fan | Observed result on the revised page |
+| --- | --- |
+| Hometown-team follower | Opened Marcus Smart from pick 3. One Back restored Jaylen Brown at pick 3 and cleared the old “Opened Marcus Smart” confirmation. The search box retained the typed query as input. A second Back restored Trey Murphy III and 10.93 four-season WAR. |
+| Playoff viewer | Submitted **Siakam** once. The page opened Pascal Siakam (2016, pick 27) without a first name or suggestion choice. Back restored Jaylen Brown at pick 3; Overview restored Murphy. |
+| Highlights viewer | Retried **Giannis** at a verified 390 × 844 lookup viewport. One submission opened Giannis Antetokounmpo (2013, pick 15) at 28.05 WAR. Two browser Back actions restored first the pick-7 player view and then Jodie Meeks and the 7.97 fitted WAR target. |
+| Occasional family viewer | Submitted **Lillard** once and opened Damian Lillard (2012, pick 6, 30.85 WAR). Back restored the pick-7 Players view; Overview restored Meeks and the 7.97 target. |
+
+The coordinator separately submitted **Brown** in a fresh rendered tab. The page presented 11 distinct year-and-pick-labeled choices and left the choice unselected. All three reported partial-name retries and the stale history confirmation are resolved. No new score or satisfaction vote was requested or substituted for the cold study. The focused follow-up is complete.
