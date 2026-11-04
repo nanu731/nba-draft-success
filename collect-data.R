@@ -22,20 +22,25 @@ register_source <- function(path, url, kind, retrieved = NULL) {
     } else retrieved
   )
 }
-fetch_html <- function(url, path, kind) {
-  if (!file.exists(path)) {
+fetch_table <- function(url, path, kind, parse_table) {
+  if (file.exists(path)) {
+    result <- parse_table(read_html(path))
+  } else {
     if (offline) stop("Offline source missing: ", path)
     message("Downloading ", url)
     response <- GET(url, user_agent("NBA draft academic portfolio research"), timeout(45))
     stop_for_status(response)
-    writeBin(content(response, "raw"), path)
-    # Sports Reference's documented ceiling is 20 requests/minute.
+    # Validate the actual table before a response becomes a reusable snapshot.
+    bytes <- content(response, "raw")
+    result <- parse_table(read_html(bytes))
+    staged <- tempfile(tmpdir = dirname(path))
+    on.exit(unlink(staged), add = TRUE)
+    writeBin(bytes, staged)
+    stopifnot(file.rename(staged, path))
     Sys.sleep(3.2)
   }
-  page <- read_html(path)
-  if (!length(html_elements(page, "table"))) stop("No source table: ", path)
   register_source(path, url, kind)
-  page
+  result
 }
 cell <- function(row, field) html_text2(html_element(row, paste0("td[data-stat='", field, "']")))
 number <- function(x) suppressWarnings(as.numeric(gsub(",", "", x)))
@@ -45,21 +50,22 @@ player_key <- function(row, field) {
 }
 
 # Retain the exact previously collected response; verify before normalizing.
-metric_dir <- Sys.getenv("NBA_LEBRON_CACHE", "/Users/narayanlekhi/Documents/ChatGPT/Basketball Economics/cache/metrics")
-if (file.exists(".source-lebron.json") && file.exists(".source-lebron.manifest.json")) {
-  manifest <- fromJSON(".source-lebron.manifest.json")
-  metric_raw <- ".source-lebron.json"
-} else {
-  metric_manifest <- list.files(metric_dir, "^lebron-2009.*manifest[.]json$", full.names = TRUE)
-  if (length(metric_manifest) != 1L) stop("Set NBA_LEBRON_CACHE to the verified historical metric cache")
-  manifest <- fromJSON(metric_manifest)
-  metric_raw <- file.path(metric_dir, manifest$response_file)
-  stopifnot(identical(sha256(metric_raw), manifest$response_sha256))
-  stopifnot(file.copy(metric_raw, ".source-lebron.json"),
-            file.copy(metric_manifest, ".source-lebron.manifest.json"))
-  metric_raw <- ".source-lebron.json"
+metric_dir <- Sys.getenv("NBA_LEBRON_CACHE", file.path(path.expand("~"),
+  "Documents/ChatGPT/Basketball Economics/cache/metrics"))
+metric_raw <- ".source-lebron.json"
+local_manifest <- ".source-lebron.manifest.json"
+manifest_path <- local_manifest
+if (!file.exists(local_manifest)) {
+  manifest_path <- list.files(metric_dir, "^lebron-2009.*manifest[.]json$", full.names = TRUE)
+  if (length(manifest_path) != 1L) stop("Set NBA_LEBRON_CACHE to the verified historical metric cache")
+}
+manifest <- fromJSON(manifest_path)
+if (!file.exists(metric_raw)) {
+  original <- file.path(metric_dir, manifest$response_file)
+  stopifnot(identical(sha256(original), manifest$response_sha256), file.copy(original, metric_raw))
 }
 stopifnot(identical(sha256(metric_raw), manifest$response_sha256))
+if (!file.exists(local_manifest)) stopifnot(file.copy(manifest_path, local_manifest))
 metric <- fromJSON(metric_raw)$players
 stopifnot(!anyDuplicated(paste(metric$Season, metric$nba_id)),
           setequal(unique(metric$Season), manifest$requested_seasons),
@@ -81,9 +87,7 @@ stopifnot(!anyDuplicated(paste(metric$season_end, metric$bref_id)))
 write_csv(metric, ".source-lebron-seasons.csv")
 register_source(metric_raw, manifest$source_url, "lebron_provider_snapshot", manifest$retrieved_utc)
 
-draft <- map_dfr(2009:2025, function(year) {
-  path <- paste0(".source-draft-", year, ".html")
-  page <- fetch_html(paste0("https://www.basketball-reference.com/draft/NBA_", year, ".html"), path, "draft")
+parse_draft <- function(page, year) {
   rows <- html_elements(page, "#stats tbody tr")
   result <- tibble(
     draft_year = year, pick = number(cell(rows, "pick_overall")),
@@ -94,29 +98,36 @@ draft <- map_dfr(2009:2025, function(year) {
     stop("Incomplete draft source: ", year)
   }
   result
+}
+draft <- map_dfr(2009:2025, function(year) {
+  fetch_table(paste0("https://www.basketball-reference.com/draft/NBA_", year, ".html"),
+              paste0(".source-draft-", year, ".html"), "draft", function(page) parse_draft(page, year))
 })
 stopifnot(!anyDuplicated(draft$bref_id))
 write_csv(draft, ".source-draft-selections.csv")
 
-participation <- map_dfr(2010:2026, function(year) {
-  path <- paste0(".source-totals-", year, ".html")
-  page <- fetch_html(paste0("https://www.basketball-reference.com/leagues/NBA_", year, "_totals.html"), path, "season_participation")
+parse_participation <- function(page, year) {
   rows <- html_elements(page, "#totals_stats tbody tr")
-    # Sports Reference changed its column names; accept the two observed schemas.
-    modern <- length(html_elements(page, "#totals_stats td[data-stat='name_display']")) > 0
-    player_field <- if (modern) "name_display" else "player"
-    result <- tibble(season_end = year, bref_id = player_key(rows, player_field),
-           player = cell(rows, player_field),
-           team = cell(rows, if (modern) "team_name_abbr" else "team_id"),
-           games = number(cell(rows, if (modern) "games" else "g")),
-           minutes = number(cell(rows, "mp"))) |>
-      filter(!is.na(bref_id), !is.na(games))
+  # Sports Reference changed its column names; accept the two observed schemas.
+  modern <- length(html_elements(page, "#totals_stats td[data-stat='name_display']")) > 0
+  player_field <- if (modern) "name_display" else "player"
+  result <- tibble(season_end = year, bref_id = player_key(rows, player_field),
+         player = cell(rows, player_field),
+         team = cell(rows, if (modern) "team_name_abbr" else "team_id"),
+         games = number(cell(rows, if (modern) "games" else "g")),
+         minutes = number(cell(rows, "mp"))) |>
+    filter(!is.na(bref_id), !is.na(games))
   # Traded players have an aggregate row plus team stints. Keep the aggregate.
   result <- result |> mutate(aggregate = team == "TOT" | grepl("^[2-9]TM$", team)) |>
     arrange(bref_id, desc(aggregate), desc(games)) |>
     distinct(bref_id, .keep_all = TRUE) |> select(-aggregate)
   if (nrow(result) < 400 || anyNA(result$minutes)) stop("Incomplete season source: ", year)
   result
+}
+participation <- map_dfr(2010:2026, function(year) {
+  fetch_table(paste0("https://www.basketball-reference.com/leagues/NBA_", year, "_totals.html"),
+              paste0(".source-totals-", year, ".html"), "season_participation",
+              function(page) parse_participation(page, year))
 })
 write_csv(participation, ".source-participation.csv")
 provenance <- list(
