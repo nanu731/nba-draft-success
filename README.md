@@ -26,6 +26,25 @@ line was +0.41. The apparent shortfall depends on the choice of curve. See the
 [Model results](draft-results.json) · [Sources and methodology](research.md) ·
 [Career paths](career-paths.json) · [Contract scenarios](trade-benchmarks.json)
 
+## Expected-pick player references and private website draft
+
+[All 60 references](expected-pick-references.json) pair the fitted four-season
+WAR and playing time for each slot with an actual historical draftee. The
+candidate can come from a different draft slot. The comparison shows the
+player's own pick and year, observed totals, and signed gaps from the modeled
+outcome. The [method and validation](expected-pick-reference-report.md) and
+[five technical approvals](technical-panel.md) document its scope.
+
+The private repository includes the portfolio source changes and data needed to
+reconstruct the working website in [portfolio-draft.patch](portfolio-draft.patch).
+The base is commit `63520a139dd93ca1f287a5e010cc08784cc3317c` of
+`nanu731/portfolio`. In a clean checkout of that commit, apply the patch with
+`git apply /path/to/portfolio-draft.patch` and use the portfolio's local development
+preview at `/projects/nba-draft-success/`. The page has `draft: true`. A normal
+production build omits its route, homepage entry, project listing and sitemap entry.
+Raw upstream source caches stay local. See [research.md](research.md) for the
+inputs needed to regenerate the analytical results.
+
 ## Project purpose
 
 Analyze how NBA draft position relates to a player's career path, estimate the
