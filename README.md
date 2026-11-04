@@ -18,10 +18,10 @@ The one-standard-error selection rule retained a constant prediction for
 individual LEBRON rate. A line on log pick performed best in development among
 the rate candidates but offered only a small improvement. For total WAR the rule
 retained a line on log pick. In the held-out 2020–2022 drafts its prediction
-error was 4.60 wins against 5.55 for the mean-only baseline. Pick 56 was the
-only slot to clear the simultaneous residual screen and both stability checks.
-Its measured four-year average was 0.11 WAR, about 0.68 below the curve. This
-is a historical observation over 14 classes.
+error was 4.60 wins against 5.55 for the mean-only baseline. Pick 56 averaged 0.11 WAR across 14 classes. Its difference from the
+selected log curve was −0.68 wins, but the difference from an eligible straight
+line was +0.41. The apparent shortfall depends on the choice of curve. See the
+[independent technical review](technical-panel.md) for interval estimates.
 
 [Model results](draft-results.json) · [Sources and methodology](research.md) ·
 [Career paths](career-paths.json) · [Contract scenarios](trade-benchmarks.json)
