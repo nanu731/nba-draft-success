@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "method_version": "production-od-workload-v1",
+  "profiles": 838,
+  "independently_ranked_default_queries": 529,
+  "independent_higher_exposure_queries": 454,
+  "benchmark_queries": 352,
+  "held_out_queries": 121,
+  "checks": ["Frozen-source O/D/trait aggregation", "Both-side exposure and material-disagreement policy", "Stable-ID self-exclusion before scale and calibration", "All ranked alternatives and native-unit signs", "Threshold and weight/near-tie states", "Observed nonparticipant/low/unresolved/empty cases", "Same-pool WAR baseline and every per-trait/class fidelity delta"],
+  "technical_approval": "Not granted by executable tests; pending the same five reviewers"
+}

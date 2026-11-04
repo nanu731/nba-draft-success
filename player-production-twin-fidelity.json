@@ -1,0 +1,381 @@
+{
+  "summary": [
+    {
+      "split": "development",
+      "n": 231,
+      "n_classes": 6,
+      "accepted_primary_error": 0.873093,
+      "accepted_baseline_error": 1.057797,
+      "primary_error": 0.893909,
+      "baseline_error": 1.072511,
+      "paired_difference": -0.178602,
+      "within_support": 222,
+      "primary_reference_identities": 159,
+      "maximum_reference_reuse": 5,
+      "total_workload_error": 0.999819,
+      "legacy_correlated_error": 0.996031,
+      "omit_offense_error": 0.961352,
+      "omit_defense_error": 1.014354,
+      "omit_workload_error": 0.95523
+    },
+    {
+      "split": "final_diagnostic",
+      "n": 121,
+      "n_classes": 3,
+      "accepted_primary_error": 0.895081,
+      "accepted_baseline_error": 1.06448,
+      "primary_error": 0.894466,
+      "baseline_error": 1.062569,
+      "paired_difference": -0.168102,
+      "within_support": 120,
+      "primary_reference_identities": 101,
+      "maximum_reference_reuse": 3,
+      "total_workload_error": 0.968514,
+      "legacy_correlated_error": 0.990257,
+      "omit_offense_error": 0.938805,
+      "omit_defense_error": 0.942798,
+      "omit_workload_error": 0.897145
+    }
+  ],
+  "by_class": [
+    {
+      "split": "development",
+      "draft_year": 2014,
+      "n": 35,
+      "primary_error": 0.960983,
+      "baseline_error": 1.106886,
+      "paired_difference": -0.145903,
+      "within_support": 33,
+      "primary_reference_identities": 29,
+      "pts_raw_difference": -1.260097,
+      "ast_raw_difference": 0.278818,
+      "trb_raw_difference": -0.879417,
+      "tov_raw_difference": -0.095332,
+      "three_share_raw_difference": -0.006696,
+      "ft_ratio_raw_difference": -0.015263
+    },
+    {
+      "split": "development",
+      "draft_year": 2015,
+      "n": 36,
+      "primary_error": 0.825711,
+      "baseline_error": 1.048036,
+      "paired_difference": -0.222325,
+      "within_support": 36,
+      "primary_reference_identities": 31,
+      "pts_raw_difference": -0.798639,
+      "ast_raw_difference": -0.244133,
+      "trb_raw_difference": -0.623209,
+      "tov_raw_difference": -0.171483,
+      "three_share_raw_difference": -0.048596,
+      "ft_ratio_raw_difference": -0.023452
+    },
+    {
+      "split": "development",
+      "draft_year": 2016,
+      "n": 36,
+      "primary_error": 0.919808,
+      "baseline_error": 1.049789,
+      "paired_difference": -0.129982,
+      "within_support": 35,
+      "primary_reference_identities": 32,
+      "pts_raw_difference": -0.776116,
+      "ast_raw_difference": -0.396311,
+      "trb_raw_difference": -0.477937,
+      "tov_raw_difference": 0.011129,
+      "three_share_raw_difference": -0.011312,
+      "ft_ratio_raw_difference": -0.01142
+    },
+    {
+      "split": "development",
+      "draft_year": 2017,
+      "n": 42,
+      "primary_error": 0.887767,
+      "baseline_error": 1.052792,
+      "paired_difference": -0.165024,
+      "within_support": 42,
+      "primary_reference_identities": 39,
+      "pts_raw_difference": 0.120414,
+      "ast_raw_difference": -0.095363,
+      "trb_raw_difference": -0.838489,
+      "tov_raw_difference": -0.100356,
+      "three_share_raw_difference": -0.037174,
+      "ft_ratio_raw_difference": -0.034252
+    },
+    {
+      "split": "development",
+      "draft_year": 2018,
+      "n": 43,
+      "primary_error": 0.99973,
+      "baseline_error": 1.093382,
+      "paired_difference": -0.093652,
+      "within_support": 38,
+      "primary_reference_identities": 40,
+      "pts_raw_difference": -0.955329,
+      "ast_raw_difference": -0.20654,
+      "trb_raw_difference": -0.224032,
+      "tov_raw_difference": -0.098014,
+      "three_share_raw_difference": -0.002124,
+      "ft_ratio_raw_difference": 0.009537
+    },
+    {
+      "split": "development",
+      "draft_year": 2019,
+      "n": 39,
+      "primary_error": 0.762698,
+      "baseline_error": 1.083451,
+      "paired_difference": -0.320753,
+      "within_support": 38,
+      "primary_reference_identities": 37,
+      "pts_raw_difference": -0.703679,
+      "ast_raw_difference": -0.500721,
+      "trb_raw_difference": -1.06631,
+      "tov_raw_difference": -0.214267,
+      "three_share_raw_difference": -0.088552,
+      "ft_ratio_raw_difference": -0.025868
+    },
+    {
+      "split": "final_diagnostic",
+      "draft_year": 2020,
+      "n": 40,
+      "primary_error": 0.877441,
+      "baseline_error": 0.980829,
+      "paired_difference": -0.103388,
+      "within_support": 40,
+      "primary_reference_identities": 36,
+      "pts_raw_difference": -0.134521,
+      "ast_raw_difference": -0.068431,
+      "trb_raw_difference": 0.137667,
+      "tov_raw_difference": -0.067489,
+      "three_share_raw_difference": -0.045666,
+      "ft_ratio_raw_difference": -0.025768
+    },
+    {
+      "split": "final_diagnostic",
+      "draft_year": 2021,
+      "n": 40,
+      "primary_error": 0.883394,
+      "baseline_error": 1.054527,
+      "paired_difference": -0.171133,
+      "within_support": 40,
+      "primary_reference_identities": 39,
+      "pts_raw_difference": -1.426608,
+      "ast_raw_difference": -0.135645,
+      "trb_raw_difference": -0.377846,
+      "tov_raw_difference": -0.118381,
+      "three_share_raw_difference": -0.037126,
+      "ft_ratio_raw_difference": -0.002515
+    },
+    {
+      "split": "final_diagnostic",
+      "draft_year": 2022,
+      "n": 41,
+      "primary_error": 0.921879,
+      "baseline_error": 1.150161,
+      "paired_difference": -0.228282,
+      "within_support": 40,
+      "primary_reference_identities": 39,
+      "pts_raw_difference": -1.388574,
+      "ast_raw_difference": -0.120344,
+      "trb_raw_difference": -1.010482,
+      "tov_raw_difference": -0.02386,
+      "three_share_raw_difference": -0.047837,
+      "ft_ratio_raw_difference": -0.025103
+    }
+  ],
+  "by_trait": [
+    {
+      "split": "development",
+      "trait": "pts_per36",
+      "n": 231,
+      "primary_mae": 2.876087,
+      "baseline_mae": 3.587168,
+      "raw_paired_difference": -0.711081,
+      "standardized_paired_difference": -0.216575
+    },
+    {
+      "split": "development",
+      "trait": "ast_per36",
+      "n": 231,
+      "primary_mae": 1.618953,
+      "baseline_mae": 1.81684,
+      "raw_paired_difference": -0.197887,
+      "standardized_paired_difference": -0.11399
+    },
+    {
+      "split": "development",
+      "trait": "trb_per36",
+      "n": 231,
+      "primary_mae": 2.281595,
+      "baseline_mae": 2.960629,
+      "raw_paired_difference": -0.679034,
+      "standardized_paired_difference": -0.24456
+    },
+    {
+      "split": "development",
+      "trait": "tov_per36",
+      "n": 231,
+      "primary_mae": 0.61357,
+      "baseline_mae": 0.725671,
+      "raw_paired_difference": -0.112101,
+      "standardized_paired_difference": -0.170192
+    },
+    {
+      "split": "development",
+      "trait": "three_attempt_share",
+      "n": 231,
+      "primary_mae": 0.178307,
+      "baseline_mae": 0.210762,
+      "raw_paired_difference": -0.032455,
+      "standardized_paired_difference": -0.179934
+    },
+    {
+      "split": "development",
+      "trait": "free_throw_ratio",
+      "n": 231,
+      "primary_mae": 0.092103,
+      "baseline_mae": 0.108671,
+      "raw_paired_difference": -0.016567,
+      "standardized_paired_difference": -0.14636
+    },
+    {
+      "split": "final_diagnostic",
+      "trait": "pts_per36",
+      "n": 121,
+      "primary_mae": 2.867628,
+      "baseline_mae": 3.854212,
+      "raw_paired_difference": -0.986584,
+      "standardized_paired_difference": -0.279049
+    },
+    {
+      "split": "final_diagnostic",
+      "trait": "ast_per36",
+      "n": 121,
+      "primary_mae": 1.566125,
+      "baseline_mae": 1.674366,
+      "raw_paired_difference": -0.108241,
+      "standardized_paired_difference": -0.062621
+    },
+    {
+      "split": "final_diagnostic",
+      "trait": "trb_per36",
+      "n": 121,
+      "primary_mae": 2.176358,
+      "baseline_mae": 2.59815,
+      "raw_paired_difference": -0.421792,
+      "standardized_paired_difference": -0.156053
+    },
+    {
+      "split": "final_diagnostic",
+      "trait": "tov_per36",
+      "n": 121,
+      "primary_mae": 0.677905,
+      "baseline_mae": 0.747435,
+      "raw_paired_difference": -0.069529,
+      "standardized_paired_difference": -0.104826
+    },
+    {
+      "split": "final_diagnostic",
+      "trait": "three_attempt_share",
+      "n": 121,
+      "primary_mae": 0.175117,
+      "baseline_mae": 0.218695,
+      "raw_paired_difference": -0.043579,
+      "standardized_paired_difference": -0.238149
+    },
+    {
+      "split": "final_diagnostic",
+      "trait": "free_throw_ratio",
+      "n": 121,
+      "primary_mae": 0.092028,
+      "baseline_mae": 0.109884,
+      "raw_paired_difference": -0.017856,
+      "standardized_paired_difference": -0.167916
+    }
+  ],
+  "eligibility_flow": [
+    {
+      "draft_year": 2014,
+      "n_drafted": 60,
+      "n_complete_impact": 60,
+      "n_rate": 53,
+      "n_1000_minutes_complete": 35,
+      "n_source_disagreements_above_1000": 0,
+      "n_entered_benchmark": 35
+    },
+    {
+      "draft_year": 2015,
+      "n_drafted": 60,
+      "n_complete_impact": 60,
+      "n_rate": 44,
+      "n_1000_minutes_complete": 36,
+      "n_source_disagreements_above_1000": 0,
+      "n_entered_benchmark": 36
+    },
+    {
+      "draft_year": 2016,
+      "n_drafted": 60,
+      "n_complete_impact": 60,
+      "n_rate": 54,
+      "n_1000_minutes_complete": 36,
+      "n_source_disagreements_above_1000": 0,
+      "n_entered_benchmark": 36
+    },
+    {
+      "draft_year": 2017,
+      "n_drafted": 60,
+      "n_complete_impact": 60,
+      "n_rate": 56,
+      "n_1000_minutes_complete": 42,
+      "n_source_disagreements_above_1000": 0,
+      "n_entered_benchmark": 42
+    },
+    {
+      "draft_year": 2018,
+      "n_drafted": 60,
+      "n_complete_impact": 60,
+      "n_rate": 57,
+      "n_1000_minutes_complete": 43,
+      "n_source_disagreements_above_1000": 0,
+      "n_entered_benchmark": 43
+    },
+    {
+      "draft_year": 2019,
+      "n_drafted": 60,
+      "n_complete_impact": 60,
+      "n_rate": 58,
+      "n_1000_minutes_complete": 39,
+      "n_source_disagreements_above_1000": 0,
+      "n_entered_benchmark": 39
+    },
+    {
+      "draft_year": 2020,
+      "n_drafted": 60,
+      "n_complete_impact": 60,
+      "n_rate": 58,
+      "n_1000_minutes_complete": 41,
+      "n_source_disagreements_above_1000": 1,
+      "n_entered_benchmark": 40
+    },
+    {
+      "draft_year": 2021,
+      "n_drafted": 60,
+      "n_complete_impact": 60,
+      "n_rate": 56,
+      "n_1000_minutes_complete": 43,
+      "n_source_disagreements_above_1000": 3,
+      "n_entered_benchmark": 40
+    },
+    {
+      "draft_year": 2022,
+      "n_drafted": 58,
+      "n_complete_impact": 58,
+      "n_rate": 52,
+      "n_1000_minutes_complete": 42,
+      "n_source_disagreements_above_1000": 1,
+      "n_entered_benchmark": 41
+    }
+  ],
+  "endpoint": "Top-one mean absolute candidate-minus-query error across six unused retrieval traits, each scaled by the SAME candidate-only SD; average six dimensions equally. Negative paired difference means lower observed mismatch than WAR-only.",
+  "uncertainty": "Only three final target classes; show their actual paired results. No stable final-test population interval or significance claim. Candidate reuse adds dependence. Validation traits overlap information in the metric's box-score prior and do not establish broad style equivalence."
+}
