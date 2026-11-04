@@ -145,3 +145,72 @@ Requested previous/next thumb controls, the selected mean and median immediately
 ### Handoff
 
 The revised built draft averaged 82.8, compared with 76.6 in the first independent panel. All five reviewers used the rendered page. Brain and Implementations received the individual scores and the recurring concerns: move the explorer into the first viewport, label the selected slot and its denominators, default to comparable time horizons, show contractual term and total cap cost by the name, and flag distant historical matches. Additional requests covered actual selected-slot players, participation thresholds, the retrospective timing of the class test and preservation of the open contract details on budget changes. The next build will receive a fresh panel.
+
+## Round 3 • November 4, 2026
+
+Five fresh basketball reviewers received the built page URL and two-part scorecard. They used the page independently without previous scores, implementation details or the acceptance target. Portfolio revision `1293b75`; HTML SHA-256 `77a19b28a00eb7e792dbc1962e507b24470eb6b170b3070e43d4c59164511ebe`.
+
+| Reviewer | Basketball / 50 | Reader experience / 50 | Total / 100 |
+| --- | ---: | ---: | ---: |
+| Draft and contracts strategist | 44 | 42 | 86 |
+| Quantitative analyst | 43 | 39 | 82 |
+| Scouting director | 43 | 42 | 85 |
+| NBA reporter and historian | 43 | 39 | 82 |
+| Coach and rotation analyst | 46 | 40 | 86 |
+| **Round mean** | **43.8** | **40.4** | **84.2** |
+
+### Draft and contracts strategist
+
+**44/50 basketball + 42/50 reader experience = 86/100.** Fresh 1280 × 720 tab. Opened pick 41, its selected-slot player history, the rate validation, the pick 41 Contract view at $11m and $5,307,502, stepped between 30 and 31, and used End to select 60. Confirmed the lower budget reduced 134 candidates to 67 while retaining the same comparison.
+
+> At pick 41, the contract view matched Ryan Kalkbrenner’s 1.81 WAR over one counted season to 1.86 fitted WAR over four pick seasons. The three blank years are disclosed, but the headline difference of 0.05 WAR still rewards unequal terms.
+
+> Moving from pick 30 to 31 changed observed mean WAR from 5.09 to 1.28, while the fitted means went from 2.94 to 2.83.
+
+Requested a paired, same-class adjacent-pick difference with uncertainty, a pick-41 action in the lead, a synchronized pick control in the contract section and a clearer separation of selected slot from incumbent team and age. Strongest evidence cited was the distinction between 121/418 second-rounders with one 1,000-minute season and 169/418 with that many total minutes.
+
+### Quantitative analyst
+
+**43/50 basketball + 39/50 reader experience = 82/100.** 1280 × 720. Tested the pick-41 shortcut and Jokić disclosure, both validation tables, rate versus WAR, joint profiles at 56, the $5,307,502 Contract view and End/Home. Pick 41’s measured rate of −0.80 was compared with the −0.90 pool.
+
+> The expanded table gave a −0.68 residual and simultaneous band of −1.26 to −0.09. The limitations mention period and star checks, but the table does not show how those checks affect this slot.
+
+> At pick 56 under the $5,307,502 ceiling, the model matched Caldwell-Pope’s 0.76 WAR over one counted season to the pick’s 0.78 over four.
+
+Praised the honest denominator, class holdout and refit. Requested errors by each held-out draft class, an inline pick-41 action showing Jokić's influence (approximately 49% of the slot's WAR from rounded figures), a zero-WAR reference and a ribbon labeled as the interval for the fitted mean. The joint profile heading continued to imply all examples were drafted at the selected slot.
+
+### Scouting director
+
+**43/50 basketball + 42/50 reader experience = 85/100.** 1280 × 720. Selected pick 41 and expanded Jokić and the 14 actual draftees, switched to LEBRON, selected pick 60 via End, changed comparison periods and ceiling, and inspected the 13 actual pick-60 selections.
+
+> Second-round mean LEBRON rises from −1.20 in year one to −0.70 in year four, while the rated group shrinks from 271 to 169. The page flags attrition correctly, but a scout still cannot see how returning players developed.
+
+> The study distinguishes 1,000 minutes in one season from 1,000 across four. Individual histories show only the total. Sam Merrill’s 1,419 minutes at pick 60 leave the single-season question open.
+
+> “Joint profiles from other slots” returned pick 60’s own Kostas Antetokounmpo. The heading still asks who was actually drafted at the slot.
+
+Suggested a paired year-1/year-4 comparison with sample size, annual minutes or seasons above 1,000 in player rows, an any-slot heading for joint profiles, and a visible action at the Jokić lead. Also flagged singular grammar in “1 counted contract seasons” and the one-versus-four-season Clarkson comparison.
+
+### NBA reporter and historian
+
+**43/50 basketball + 39/50 reader experience = 82/100.** 1280 × 720. Clicked Inspect pick 41, opened Jokić's explanation, expanded all 14 actual draftees, switched the rate chart, followed the current-player link and switched Annual to Contract.
+
+> The lead names Jokić and pick 41, but the first chart shows pick 1 and a mean of 17.60. Move “Inspect pick 41” beside the lead so readers can follow the story in one click.
+
+> Switching from Annual to Contract replaced Royce O’Neale with Ryan Kalkbrenner. The 0.05-WAR gap compares one counted incumbent season with four pick seasons. Put those durations and annual paths ahead of the player name.
+
+Suggested presenting Varnado (0.43), Tre Jones (8.39) and Jokić (26.09) together, labeling the selector “Chart measure,” and identifying WAR-only sections. Requested a separate incumbent-team label and removal of near-duplicate interval descriptions.
+
+### Coach and rotation analyst
+
+**46/50 basketball + 40/50 reader experience = 86/100.** 390 × 844. Pressed Inspect pick 41, opened Jokić and same-slot outcomes, switched to LEBRON, read opportunity and career-year tables, used Annual at $11m then Contract at $5,307,502.
+
+> Of 418 second-rounders, 327 appeared, 169 accumulated 1,000 minutes, and only 121 reached 1,000 in one season. Those are three different levels of opportunity. Put **29% (121/418)** beside the selected pick’s result as a labeled second-round benchmark.
+
+> At the selected-slot anchor, the picker clipped “Actual selected-slot WAR examp…”. A paragraph occupied roughly a third of the screen. The first visible columns showed percentile, name and **target** WAR, with **actual** WAR, minutes and rate offscreen.
+
+Annual at pick 41 showed Royce O’Neale 0.48 against 0.47 annualized pick WAR. Contract showed one season of Kalkbrenner against four pick seasons under prose still describing the annual comparison. Asked to clarify scope, add paired development/retention counts, shorten mobile labels and place the actual player values first.
+
+### Handoff
+
+This round averaged 84.2. The annual default and same-slot examples addressed the first two rounds’ concerns, but every reviewer still encountered an unequal-horizon match in Contract mode. Brain and Implementations received the five scores and the requests for equal-horizon ranking in every mode, an actionable pick-41 lead, clear mode-specific headings and mobile player values, and focused development/validation diagnostics. Changes and future rounds do not alter earlier panel scores.
