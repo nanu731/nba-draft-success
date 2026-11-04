@@ -28,7 +28,19 @@ read_contract <- function(nba_id, file, hash, source, retrieved) {
   if (!isTRUE(player$isActive)) return(NULL)
   contracts <- map(player$contracts, function(link) state[[link[["__ref"]]]])
   years <- keep(contracts, function(x) x$contractType %in% c("current", "upcoming")) |>
-    map("years") |> list_flatten()
+    map(function(contract) {
+      map(contract$years, function(y) {
+        label <- sprintf("%d-%02d:", y$fromYear, y$toYear %% 100)
+        notes <- unlist(contract$notes, use.names = FALSE)
+        notes <- notes[startsWith(as.character(notes), label)]
+        # Require a recorded decision date for this exact season.
+        dates <- str_match(notes, ", exercised ([0-9]{1,2}/[0-9]{1,2}/[0-9]{2})[),]")[, 2]
+        dates <- as.Date(dates, "%m/%d/%y")
+        y$exercised <- any(dates >= as.Date(paste0(contract$startYear, "-01-01")) &
+                             dates <= as.Date(retrieved), na.rm = TRUE)
+        y
+      })
+    }) |> list_flatten()
   rows <- keep(years, function(y) identical(y$fromYear, 2026L) && identical(y$toYear, 2027L) &&
     isFALSE(y$deadYear) && isFALSE(y$qualifyingOffer) && is.numeric(y$capHit) && y$capHit > 0)
   if (length(rows) != 1L) return(NULL)
@@ -40,7 +52,8 @@ read_contract <- function(nba_id, file, hash, source, retrieved) {
     future <- keep(years, function(z) identical(z$fromYear, start))
     if (length(future) != 1L) break
     z <- future[[1]]
-    if (!isFALSE(z$deadYear) || !isFALSE(z$playerOption) || !isFALSE(z$teamOption) ||
+    pending_option <- (!isFALSE(z$playerOption) || !isFALSE(z$teamOption)) && !z$exercised
+    if (!isFALSE(z$deadYear) || pending_option ||
         !isFALSE(z$qualifyingOffer) || !isFALSE(z$partiallyGuaranteed) ||
         !isFALSE(z$nonGuaranteed) || !is.numeric(z$capHit) || z$capHit <= 0) break
     seasons <- seasons + 1L
@@ -66,5 +79,5 @@ stopifnot(nrow(matches) == 180, all(matches$cap_hit <= matches$budget))
 jsonlite::write_json(list(as_of = "2026-11-04", source_dates = range(as.Date(pool$retrieved)),
   performance_season = "2025–26", contract_season = "2026–27", performance_pool = nrow(ratings),
   matched_contracts = nrow(pool), default_budget_percentile = 50,
-  method = "Match fitted four-season pick WAR to last-season WAR repeated over continuous contract seasons, capped at four. Count the current season and subsequent fully guaranteed, option-free years listed in current or upcoming deals. Apply the salary budget only to the 2026–27 cap hit. No growth, re-signing, change in role, discounting or salary-matching assumption.", matches = matches),
+  method = "Match fitted four-season pick WAR to last-season WAR repeated over continuous contract seasons, capped at four. Count the current season and subsequent fully guaranteed years (including explicitly exercised options) listed in current or upcoming deals. Apply the salary budget only to the 2026–27 cap hit. No growth, re-signing, change in role, discounting or salary-matching assumption.", matches = matches),
   "trade-benchmarks.json", auto_unbox = TRUE, digits = 5, pretty = TRUE)
