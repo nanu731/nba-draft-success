@@ -1,5 +1,5 @@
 {
-  "status": "technical-review-candidate",
+  "status": "technically-approved-private",
   "public_release": false,
   "files": {
     "expected-pick-protocol.md": "d1efce9ead3e8f6409ba5bf45c23fa58b38b6b67593a53116336758b4bd47928",
@@ -8,7 +8,9 @@
     "expected-pick-reference-diagnostics.json": "e54ab5ec95f41ff50a1f181b2a00cdd2b5f1d9a14029264f0cfac707e6d37cd0",
     "validate-expected-pick-references.R": "b221ef1635f939ce8d3bb99b22bb22e4cb4da4715bef2f7776236d6d770cb729",
     "expected-pick-reference-validation.json": "99a37d695f89e1082191f16e413a907ce583cde766bb572f129523f5e7fdf9e8",
-    "expected-pick-reference-report.md": "a131082d88fc02dafbf37346503212f2d0fc554200ea3d2a738c922ddb26cc3e"
+    "expected-pick-reference-report.md": "89a9a6f50cbd78b3156970bb7a24e007098313acc58c610a9d9f612b7d46b35b",
+    "expected-pick-approval.json": "ab9439cd23b5924f96f2c7373a1e608f290fd3eedbb79bf9c1c82d4af2b2b83f"
   },
-  "unchanged_production_checks": "All 60 identities/rankings/targets and original178-row metrics/class results/gates unchanged by support-edge repair"
+  "approval_record": "expected-pick-approval.json",
+  "unchanged_production_checks": "All60 identities/rankings/targets and original178-row metrics/class results/gates unchanged by support-edge repair. No approved analytical bytes changed when recording approval."
 }

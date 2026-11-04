@@ -1,0 +1,64 @@
+{
+  "schema_version": "nba-draft-expected-pick-approval-v1",
+  "status": "approved",
+  "as_of": "2026-11-04",
+  "approved": 5,
+  "required": 5,
+  "mean_score": 96.4,
+  "reviewers": [
+    {
+      "id": "T1",
+      "specialty": "draft econometrics",
+      "score": 96,
+      "decision": "approve"
+    },
+    {
+      "id": "T2",
+      "specialty": "impact measurement",
+      "score": 96,
+      "decision": "approve"
+    },
+    {
+      "id": "T3",
+      "specialty": "similarity methods",
+      "score": 93,
+      "decision": "approve"
+    },
+    {
+      "id": "T4",
+      "specialty": "validation and uncertainty",
+      "score": 99,
+      "decision": "approve"
+    },
+    {
+      "id": "T5",
+      "specialty": "longitudinal coverage",
+      "score": 98,
+      "decision": "approve"
+    }
+  ],
+  "scope": "Historical real-player illustrations of a draft slot's fitted expected four-season unconditional WAR and workload, with explicit support, fallbacks, alternatives, native gaps and uncertainty. No style, individual-player forecast or market-price approval.",
+  "analytical_files": {
+    "expected-pick-references.R": "ffd16e3864deed8b1554295d3a84a198577050d4e2ab1924b277a0b877b6febf",
+    "expected-pick-references.json": "1c410d4433f3df0d2e999a4fa5bc153ebf165d377e20d3ffe3f12c53a42a47e2",
+    "expected-pick-reference-diagnostics.json": "e54ab5ec95f41ff50a1f181b2a00cdd2b5f1d9a14029264f0cfac707e6d37cd0"
+  },
+  "validation": {
+    "current_file": "validate-expected-pick-references.R",
+    "current_sha256": "b221ef1635f939ce8d3bb99b22bb22e4cb4da4715bef2f7776236d6d770cb729",
+    "reviewed_pre_strengthening_sha256": "989e5ec48bafbf4a6d5d74d1e33c4c5a694ca92be4af559892fed4445a2a0902",
+    "reconciliation_record": "4be0816",
+    "change": "Only the interior-gap fixture now uses a convex midpoint of two real profiles and asserts hull feasibility. Review reran it; no analytical changes or rescoring.",
+    "result_file": "expected-pick-reference-validation.json",
+    "result_sha256": "99a37d695f89e1082191f16e413a907ce583cde766bb572f129523f5e7fdf9e8"
+  },
+  "authority": {
+    "document": "technical-panel.md",
+    "document_sha256": "3ee60f88b793572cce270c3851b8943185052dc0ed1d53e78178299fad4069ae",
+    "decision": "Technical decision on the corrected version, plus append-only validator reconciliation"
+  },
+  "generation_time_pending_labels": "The analytical export and validation file were generated before reviewer approval and remain immutable. This hash-bound record and the actual technical-panel decisions supersede those historical pending labels for private integration only.",
+  "public_release": false,
+  "delivery_stage": "private draft integration; cold-reader test remains separate",
+  "commits_and_push_owner": "Brain"
+}
