@@ -47,6 +47,7 @@ read_contract <- function(nba_id, file, hash, source, retrieved) {
   y <- rows[[1]]
   # Count continuous signed seasons. A future player option or unguaranteed
   # season ends this conservative commitment scenario.
+  caps <- c(y$capHit, rep(NA_real_, 3))
   seasons <- 1L
   for (start in 2027:2029) {
     future <- keep(years, function(z) identical(z$fromYear, start))
@@ -57,8 +58,10 @@ read_contract <- function(nba_id, file, hash, source, retrieved) {
         !isFALSE(z$qualifyingOffer) || !isFALSE(z$partiallyGuaranteed) ||
         !isFALSE(z$nonGuaranteed) || !is.numeric(z$capHit) || z$capHit <= 0) break
     seasons <- seasons + 1L
+    caps[seasons] <- z$capHit
   }
-  tibble(nba_id, seasons, cap_hit = y$capHit, age = as.integer(y$age), team = y$teamName, source, retrieved)
+  tibble(nba_id, seasons, cap_hit = y$capHit, cap_hit_y2 = caps[2], cap_hit_y3 = caps[3],
+         cap_hit_y4 = caps[4], counted_cap_total = sum(caps, na.rm = TRUE), age = as.integer(y$age), team = y$teamName, source, retrieved)
 }
 pool <- pmap_dfr(sources, read_contract) |> inner_join(ratings |> select(nba_id, player, war), by = "nba_id")
 stopifnot(nrow(pool) > 100, !anyDuplicated(pool$nba_id))
@@ -67,7 +70,6 @@ fits <- jsonlite::read_json("draft-results.json", simplifyVector = TRUE)$picks |
 stopifnot(setequal(fits$pick, 1:60), all(is.finite(fits$expected_war)))
 cuts <- quantile(pool$cap_hit, c(.25, .50, .75), names = FALSE)
 matches <- crossing(fits |> select(pick, expected_war), tibble(budget_percentile = c(25,50,75), budget = cuts)) |>
-  mutate(target_annual_war = expected_war / 4) |>
   group_by(pick, budget_percentile) |>
   group_modify(function(x, key) {
     available <- pool |> filter(cap_hit <= x$budget)
@@ -76,8 +78,18 @@ matches <- crossing(fits |> select(pick, expected_war), tibble(budget_percentile
     bind_cols(x |> select(budget, expected_war), tibble(candidates = nrow(available)), best)
   }) |> ungroup()
 stopifnot(nrow(matches) == 180, all(matches$cap_hit <= matches$budget))
-jsonlite::write_json(list(as_of = "2026-11-04", source_dates = range(as.Date(pool$retrieved)),
+# The fitted pick model estimates one four-year total. The observed yearly
+# averages show how contributions actually arrived for the same complete picks.
+complete <- read_csv(".source-player-windows.csv", show_col_types = FALSE) |>
+  filter(horizon == 4, complete) |> select(bref_id)
+yearly <- read_csv(".source-draft-season-ledger.csv", show_col_types = FALSE) |>
+  filter(since_draft <= 4) |> semi_join(complete, by = "bref_id") |>
+  group_by(pick, since_draft) |> summarise(n = n(), mean_war = mean(observed_war), .groups = "drop")
+check <- yearly |> group_by(pick) |> summarise(total = sum(mean_war)) |>
+  left_join(fits |> select(pick, mean_war), by = "pick")
+stopifnot(nrow(yearly) == 240L, max(abs(check$total - check$mean_war)) < 1e-5)
+jsonlite::write_json(list(pick_years = yearly, as_of = "2026-11-04", source_dates = range(as.Date(pool$retrieved)),
   performance_season = "2025–26", contract_season = "2026–27", performance_pool = nrow(ratings),
   matched_contracts = nrow(pool), default_budget_percentile = 50,
   method = "Match fitted four-season pick WAR to last-season WAR repeated over continuous contract seasons, capped at four. Count the current season and subsequent fully guaranteed years (including explicitly exercised options) listed in current or upcoming deals. Apply the salary budget only to the 2026–27 cap hit. No growth, re-signing, change in role, discounting or salary-matching assumption.", matches = matches),
-  "trade-benchmarks.json", auto_unbox = TRUE, digits = 5, pretty = TRUE)
+  "trade-benchmarks.json", auto_unbox = TRUE, digits = 5, na = "null", pretty = TRUE)
