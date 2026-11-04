@@ -54,6 +54,21 @@ production build omits its route, homepage entry, project listing and sitemap en
 Raw upstream source caches stay local. See [research.md](research.md) for the
 inputs needed to regenerate the analytical results.
 
+## Where to work
+
+Run the R scripts from the repository root so their relative data paths resolve.
+
+| Task | Start here | Result or check |
+| --- | --- | --- |
+| Collect draft picks, participation and LEBRON | [Collector](collect-data.R) | [Source dates and hashes](provenance.json) |
+| Rebuild the pick curves and compare held-out errors | [Draft analysis](analyze-draft.R) | [Model checks](validate-results.R) |
+| Find the historical player for each expected pick | [Approved matching method](expected-pick-references.R) | [Independent validation](validate-expected-pick-references.R) |
+| Compare annual production at a salary ceiling | [Contract comparison](trade-benchmarks.R) | [Equal-budget check](validate-rookie-budget-comparison.R) |
+| Inspect the separate player-to-player experiment | [Research protocol](player-production-twins-protocol.md) | [Experiment report](player-production-twin-report.md) |
+
+<details>
+<summary>Original project brief, interpretation rules and working agreements</summary>
+
 ## Project purpose
 
 Analyze how NBA draft position relates to a player's career path, estimate the
@@ -165,7 +180,7 @@ See [research.md](research.md) and [provenance.json](provenance.json) for the so
 | Current-day valuation date, inputs, and subjective rules | November 4, 2026 scenario using October 23 contract snapshots, prior-season WAR, a cap-hit budget and continuous contract years. |
 | Final presentation: report, dashboard, or another format | `Interactive project page in the existing portfolio` |
 
-## Current status and next step
+## Project history and working agreements
 
 On November 4, 2026, research and portfolio development began. The NBA Analytics
 Obsidian vault points to an earlier salary study with season-level LEBRON records.
@@ -221,3 +236,5 @@ possessions. [BBall Index methodology](https://www.bball-index.com/lebron-introd
 Keep the initial work in the existing repository structure. Ask before adding
 dependencies, moving or reorganizing files, or deleting work. Commit each completed
 step with a clear description of what changed.
+
+</details>
