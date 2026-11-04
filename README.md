@@ -144,6 +144,16 @@ Obsidian vault points to an earlier salary study with season-level LEBRON record
 Check the underlying snapshots for coverage before joining them to the draft.
 Keep private vault material and upstream raw data out of the portfolio export.
 
+The requested statistical twin starts from a **draft pick**. Use a real
+historical player's first four post-draft seasons to illustrate the expected
+outcome at that slot. Show the model target, the actual player's record and
+their difference. The typical observed player at the slot and a present-day
+salary comparison answer separate questions.
+
+Deliver the approved working version to the private NBA draft GitHub repository,
+including the portfolio changes needed to rebuild the draft. Keep the portfolio
+page in draft status. The public portfolio repository is connected to hosting.
+
 The four chats have distinct responsibilities. **Brain** records decisions and
 coordinates handoffs. **Research & Data** verifies sources, collects and cleans
 records, and estimates the models. **Implementations** builds and tests the
