@@ -63,3 +63,16 @@ The same five independently reviewed `expected-pick-references.R` (`d92aaf45…`
 The archived name for pick 1 changes from Jae Crowder (nearest by WAR, gap +0.095 WAR and −3,358 minutes) to Brandon Jennings (−0.155 WAR and +148 minutes). This reflects the predeclared workload choice within the WAR caliper, not a play-style claim. On the three reused test classes the emitted method produced WAR RMSE 4.6024 versus 4.6067 for nearest WAR and minutes RMSE 2,145 versus 2,874. All three classes improved on workload; none of the 178 required fallback. These figures do not establish predictive superiority on a new population. Some matches still have substantial workload gaps (e.g. 1,459 minutes at pick 2), and names vary under target uncertainty.
 
 **Last blocking case.** A WAR target of 36.57202 exceeds the library maximum 36.56202, yet the proximity-only alternative label could still call Towns supported. T4 requested shared range-and-gap checks across the proposal, evaluation and alternatives; tests just outside both ends and at an isolated interior target; and a check that supported WAR with poor workload still emits a valid WAR-only fallback. No current displayed or held-out selection should change.
+
+### Technical decision on the corrected version • 5 of 5 approve
+
+| Retained reviewer | Final score | Decision | Recheck |
+| --- | ---: | --- | --- |
+| T1, draft econometrics | 96 | **Approve** | Reproduced all 60 ordered shortlists from 828 complete selections and checked that rare interior gaps and out-of-range targets abstain. |
+| T2, impact measurement | 96 | **Approve** | Reproduced all 60 primary identities, unsupported endpoints and an interior target of 35.057 WAR with no adequately close record. |
+| T3, similarity methods | 93 | **Approve** | Reproduced all 179 displayed alternatives, including ten with insufficient workload support. Forced workload failure returned the valid WAR-only fallback. |
+| T4, validation and uncertainty | 99 | **Approve** | Reran both previously failing boundary cases and the isolated interior case. No name emitted when WAR is unsupported; all nearby alternatives fail support. Verified 178/178 held-out decisions. |
+| T5, longitudinal coverage | 98 | **Approve** | Verified zero-inclusive population, consistent support/abstention, intact held-out coverage, and unchanged estimates under the corrected implementation. |
+| **Mean** | **96.4** | **5/5 approve** | The gate requires unanimous approval, not a numeric threshold. |
+
+The reviewers approved these exact private analysis files: `expected-pick-references.R` SHA-256 `ffd16e3864deed8b1554295d3a84a198577050d4e2ab1924b277a0b877b6febf`; `expected-pick-references.json` `1c410d4433f3df0d2e999a4fa5bc153ebf165d377e20d3ffe3f12c53a42a47e2`; `expected-pick-reference-diagnostics.json` `e54ab5ec95f41ff50a1f181b2a00cdd2b5f1d9a14029264f0cfac707e6d37cd0`; `validate-expected-pick-references.R` `989e5ec48bafbf4a6d5d74d1e33c4c5a694ca92be4af559892fed4445a2a0902`. The support-edge fix changed no selected name or held-out estimate in this sample. Public-facing language must retain the observed horizon and units, visible gaps, different denominators and the uncertainty of any particular name. The three previously used assessment classes limit external generalization. Fan comprehension is assessed separately on the integrated rendered draft.
