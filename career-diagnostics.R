@@ -1,6 +1,19 @@
 # Add targeted career diagnostics using the existing frozen outcomes and original
 # class-resampling schedule. No candidate selection or bootstrap model refits.
 suppressPackageStartupMessages({library(tidyverse); library(jsonlite)})
+equal_population_correlations <- function(windows) {
+  complete <- windows |> filter(horizon == 4,eligible,complete)
+  rated <- complete |> filter(is.finite(lebron))
+  list(method = "spearman",horizon = 4,first_draft = min(complete$draft_year),last_draft = max(complete$draft_year),
+       same_rated_participants = list(n = nrow(rated),
+         sample_definition = "Same players with complete four-season WAR and a finite possession-weighted four-season LEBRON rate; excludes no NBA minutes and unresolved impact records",
+         pick_war = cor(rated$pick,rated$war,method = "spearman"),
+         pick_lebron = cor(rated$pick,rated$lebron,method = "spearman")),
+       all_complete_war = list(n = nrow(complete),n_no_nba = sum(complete$no_nba_appearance),
+         sample_definition = "All complete four-season WAR outcomes, including confirmed no-NBA-appearance outcomes at zero accumulated WAR; unresolved WAR records excluded",
+         pick_war = cor(complete$pick,complete$war,method = "spearman")),
+       uncertainty = "Point estimates only for this population comparison; no new models, bootstrap fits or confidence intervals estimated")
+}
 build_career_diagnostics <- function() {
   results <- read_json("draft-results.json", simplifyVector = FALSE)
   ledger <- read_csv(".source-draft-season-ledger.csv", show_col_types = FALSE) |>
@@ -106,6 +119,7 @@ build_career_diagnostics <- function() {
     paired_change = paired_change,annual_opportunity = annual,
     adjacent_slots = list(war = adjacent("war"),lebron = adjacent("lebron")),
     held_out_classes = list(war = class_errors("war"),lebron = class_errors("lebron")),
+    equal_population_correlations = equal_population_correlations(windows),
     limitations = c("Paired change describes returning measured players and is subject to survival/selection bias; it is not a causal development effect for all draftees.",
                     "Retention means rated in year four among those rated in year one. No NBA appearance and played-but-missing rating are reported separately.",
                     "Annual minutes and 1000-minute counts use independent NBA regular-season participation totals, with all actual selections as denominators; the threshold does not prove role or quality.",
@@ -133,4 +147,12 @@ build_career_diagnostics <- function() {
   write_json(actual,"actual-outcomes.json",pretty = TRUE,auto_unbox = TRUE,na = "null",null = "null",digits = 6)
   message("Built paired career/adjacent contrasts, annual exposure and per-class held-out errors without broad model/bootstrap refits.")
 }
-if (sys.nframe() == 0L) build_career_diagnostics()
+if (sys.nframe() == 0L) {
+  if ("--correlations-only" %in% commandArgs(trailingOnly = TRUE)) {
+    diagnostics <- read_json("career-diagnostics.json",simplifyVector = FALSE)
+    windows <- read_csv(".source-player-windows.csv",show_col_types = FALSE)
+    diagnostics$equal_population_correlations <- equal_population_correlations(windows)
+    write_json(diagnostics,"career-diagnostics.json",pretty = TRUE,auto_unbox = TRUE,na = "null",null = "null",digits = 6)
+    message("Added equal-population correlation point estimates only; all existing diagnostics unchanged.")
+  } else build_career_diagnostics()
+}

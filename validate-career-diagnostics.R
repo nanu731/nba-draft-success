@@ -1,5 +1,19 @@
 # Validate only the new paired, annual and per-test-class diagnostics.
 suppressPackageStartupMessages({library(tidyverse); library(jsonlite)})
+validate_equal_population_correlations <- function() {
+  output <- fromJSON("career-diagnostics.json")$equal_population_correlations
+  windows <- read_csv(".source-player-windows.csv",show_col_types = FALSE) |>
+    filter(horizon == 4,eligible,complete)
+  rated <- windows |> filter(is.finite(lebron))
+  # Spearman is Pearson correlation of average ranks; verify independently.
+  rank_correlation <- function(x,y) cor(rank(x,ties.method = "average"),rank(y,ties.method = "average"))
+  stopifnot(output$method == "spearman",output$same_rated_participants$n == nrow(rated),
+            output$all_complete_war$n == nrow(windows),output$all_complete_war$n_no_nba == sum(windows$no_nba_appearance),
+            abs(output$same_rated_participants$pick_war-rank_correlation(rated$pick,rated$war)) < 1e-6,
+            abs(output$same_rated_participants$pick_lebron-rank_correlation(rated$pick,rated$lebron)) < 1e-6,
+            abs(output$all_complete_war$pick_war-rank_correlation(windows$pick,windows$war)) < 1e-6)
+  message("Validated equal-population correlation ranks and all three sample definitions/counts; no fits or resampling.")
+}
 validate_career_diagnostics <- function() {
   output <- fromJSON("career-diagnostics.json")
   actual <- read_json("actual-outcomes.json",simplifyVector = FALSE)
@@ -83,5 +97,8 @@ validate_career_diagnostics <- function() {
     }
   }
   message("Validated paired-player changes/retention, 16 annual bands, 118 matched-slot contrasts, six held-out class errors and 3352 actual annual exposure records.")
+  validate_equal_population_correlations()
 }
-if (sys.nframe() == 0L) validate_career_diagnostics()
+if (sys.nframe() == 0L) {
+  if ("--correlations-only" %in% commandArgs(trailingOnly = TRUE)) validate_equal_population_correlations() else validate_career_diagnostics()
+}

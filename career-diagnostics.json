@@ -3,7 +3,22 @@
   "meta": {
     "as_of": "2026-11-04",
     "horizon": 4,
-    "eligible_draft_years": [2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022],
+    "eligible_draft_years": [
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
     "n_drafted": 838,
     "bootstrap_seed": 20261104,
     "class_resamples": 2000,
@@ -12,8 +27,24 @@
     "paired_change_sign": "Year-four minus year-one LEBRON for the SAME players rated in both seasons",
     "adjacent_sign": "Later-numbered slot minus earlier-numbered slot, within the SAME draft classes; primary windows complete for both, and both rates observed for the rate contrast",
     "error_convention": "Prediction minus observed; positive means overprediction",
-    "training_years": [2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019],
-    "test_years": [2020, 2021, 2022],
+    "training_years": [
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+    ],
+    "test_years": [
+      2020,
+      2021,
+      2022
+    ],
     "training_coefficients": {
       "war": {
         "model": "log",
@@ -1849,5 +1880,31 @@
       }
     ]
   },
-  "limitations": ["Paired change describes returning measured players and is subject to survival/selection bias; it is not a causal development effect for all draftees.", "Retention means rated in year four among those rated in year one. No NBA appearance and played-but-missing rating are reported separately.", "Annual minutes and 1000-minute counts use independent NBA regular-season participation totals, with all actual selections as denominators; the threshold does not prove role or quality.", "An adjacent contrast can use fewer draft classes than a separate-slot mean; it is not the earlier unpaired difference of slot averages.", "Adjacent pointwise intervals do not establish a durable slot advantage after scanning many pairs. Only 14 classes are available.", "Held-out errors from three test classes can vary substantially and do not verify future forecasting accuracy."]
+  "limitations": [
+    "Paired change describes returning measured players and is subject to survival/selection bias; it is not a causal development effect for all draftees.",
+    "Retention means rated in year four among those rated in year one. No NBA appearance and played-but-missing rating are reported separately.",
+    "Annual minutes and 1000-minute counts use independent NBA regular-season participation totals, with all actual selections as denominators; the threshold does not prove role or quality.",
+    "An adjacent contrast can use fewer draft classes than a separate-slot mean; it is not the earlier unpaired difference of slot averages.",
+    "Adjacent pointwise intervals do not establish a durable slot advantage after scanning many pairs. Only 14 classes are available.",
+    "Held-out errors from three test classes can vary substantially and do not verify future forecasting accuracy."
+  ],
+  "equal_population_correlations": {
+    "method": "spearman",
+    "horizon": 4,
+    "first_draft": 2009,
+    "last_draft": 2022,
+    "same_rated_participants": {
+      "n": 735,
+      "sample_definition": "Same players with complete four-season WAR and a finite possession-weighted four-season LEBRON rate; excludes no NBA minutes and unresolved impact records",
+      "pick_war": -0.454404,
+      "pick_lebron": -0.129822
+    },
+    "all_complete_war": {
+      "n": 828,
+      "n_no_nba": 93,
+      "sample_definition": "All complete four-season WAR outcomes, including confirmed no-NBA-appearance outcomes at zero accumulated WAR; unresolved WAR records excluded",
+      "pick_war": -0.515538
+    },
+    "uncertainty": "Point estimates only for this population comparison; no new models, bootstrap fits or confidence intervals estimated"
+  }
 }
