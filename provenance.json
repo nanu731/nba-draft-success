@@ -7,7 +7,7 @@
   "sources": [
     {
       "kind": "lebron_provider_snapshot",
-      "file": "lebron-2009-10__2010-11__2011-12__2012-13__2013-14__2014-15__2015-16__2016-17__2017-18__2018-19__2019-20__2020-21__2021-22__2022-23__2023-24__2024-25__2025-26-090be5120f63630d0888bb165045009e51b4a3ee976c6ef843398d3759f43068.json",
+      "file": ".source-lebron.json",
       "url": "https://fanspo.com/bbi-role-explorer/api/lebron_dashboard_data",
       "sha256": "090be5120f63630d0888bb165045009e51b4a3ee976c6ef843398d3759f43068",
       "retrieved_utc": "2026-10-23T05:48:39Z"

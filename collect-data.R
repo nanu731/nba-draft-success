@@ -46,10 +46,19 @@ player_key <- function(row, field) {
 
 # Retain the exact previously collected response; verify before normalizing.
 metric_dir <- Sys.getenv("NBA_LEBRON_CACHE", "/Users/narayanlekhi/Documents/ChatGPT/Basketball Economics/cache/metrics")
-metric_manifest <- list.files(metric_dir, "^lebron-2009.*manifest[.]json$", full.names = TRUE)
-if (length(metric_manifest) != 1L) stop("Set NBA_LEBRON_CACHE to the verified historical metric cache")
-manifest <- fromJSON(metric_manifest)
-metric_raw <- file.path(metric_dir, manifest$response_file)
+if (file.exists(".source-lebron.json") && file.exists(".source-lebron.manifest.json")) {
+  manifest <- fromJSON(".source-lebron.manifest.json")
+  metric_raw <- ".source-lebron.json"
+} else {
+  metric_manifest <- list.files(metric_dir, "^lebron-2009.*manifest[.]json$", full.names = TRUE)
+  if (length(metric_manifest) != 1L) stop("Set NBA_LEBRON_CACHE to the verified historical metric cache")
+  manifest <- fromJSON(metric_manifest)
+  metric_raw <- file.path(metric_dir, manifest$response_file)
+  stopifnot(identical(sha256(metric_raw), manifest$response_sha256))
+  stopifnot(file.copy(metric_raw, ".source-lebron.json"),
+            file.copy(metric_manifest, ".source-lebron.manifest.json"))
+  metric_raw <- ".source-lebron.json"
+}
 stopifnot(identical(sha256(metric_raw), manifest$response_sha256))
 metric <- fromJSON(metric_raw)$players
 stopifnot(!anyDuplicated(paste(metric$Season, metric$nba_id)),
