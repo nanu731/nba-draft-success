@@ -758,3 +758,18 @@ Five fresh blind reviewers operated the rendered page on port 4343. The page has
 | **Round mean** | **45.8** | **43.6** | **89.4** | Five independently submitted scores. |
 
 **Disposition.** No reviewer reported a broken interaction or contradictory calculation. Prioritize explicit WAR language and visible held-out error, readable per-season workloads with available impact values, and a same-first-year-budget option in the incumbent comparison if matching cost is intended. Four elapsed seasons capture timing and opportunity; they cannot identify the cause of a delayed debut, a causal effect of playing time, or an acquisition price. The 98/100 target remains open.
+
+## Round 14 • November 4, 2026
+
+Five fresh reviewers tested the page at port 4344. Served HTML matched the named manifest for revision `57efdda9170c57251d5f792cfad871c0fdd2eef3`: page SHA-256 `b922bab6fa73da1299044200c67390d35c1fac6626e492a6579671aa76b7c13f`; manifest SHA-256 `1a6a748b2918dc65ed7099a67b9dd936060547bcdd203ae555da3f47f0676dbe`. One additional operations reviewer could not render the site and returned no score. A fresh operations reviewer completed the hands-on assessment. Nobody received prior grades or the target.
+
+| Reviewer | Basketball / 50 | UI / 50 | Total / 100 | Interaction and material observation |
+| --- | ---: | ---: | ---: | --- |
+| Basketball operations strategist | 47 | 44 | 91 | 1280 × 720. At pick 10, expanded Bagley’s contract and the 120% rookie-scale comparison. Annualized 6.74 WAR is 1.68; Bagley had 1.68 observed WAR but only one counted contract year. “Set the incumbent ceiling” displayed a separate $6,417,360 scenario while the main selector stayed at $11m. Rename the action to reflect that behavior. |
+| Basketball statistician | 46 | 43 | 89 | 1280 × 720. Switched WAR→LEBRON, expanded validation and viewed Methods. The paired 735-player analysis supports the overall result. For 15 held-out top-five picks, pooled predicted rate was −0.89 versus −0.11 observed. Put this qualification beside the flat line; currently two disclosures deep. |
+| NBA scout | 46 | 42 | 88 | 1280 × 720. Traced Jokić’s 26.09 WAR across three NBA seasons and Rubio’s two waiting years. Changing from Jokić at 41 to pick 5 selected 2011’s Valančiūnas although 2014’s Exum was available. Offer a keep-draft-class selection behavior when crossing slots if supporting within-class scouting. |
+| Reporter and historian | 46 | 44 | 90 | 1280 × 720. Opened Jokić’s record, then switched to Tre Jones without losing the slot. Jones’s annual minutes were visible, but 8.39 WAR was only a total. Requested the annual sources where available so readers can see which seasons drove a comparison. |
+| Player-development coach | 46 | 44 | 90 | 390 × 844. Chose Jokić, opened his record and read all season columns without horizontal scrolling; minutes per game rose from 21.7 to 32.6 across his NBA seasons. Methods appropriately left reasons for delayed debut unknown. Other players lack the comparable annual impact arithmetic. |
+| **Round mean** | **46.2** | **43.4** | **89.6** | Five supported scores. |
+
+**Handoff.** Correct the misleading ceiling-action label, expose the small-sample top-five rate residual near the selected benchmark, and distinguish the one published worked record from the broader season ledgers (or extend annual metrics where permissible). Keeping draft class when changing slots is a workflow preference, not an incorrect selection record. No reviewer found a numerical contradiction. A matched one-year WAR and first-year cap ceiling do not establish future production, equal contract control, or player availability. The 98/100 target remains unmet.
