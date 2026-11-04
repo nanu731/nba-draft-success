@@ -543,3 +543,64 @@ Requested a more prominent accessible player chooser, compact paired-correlation
 ### Handoff
 
 The round mean was 87.8/100. All five reviewers tested the restored, hash-verified snapshot. Brain and Implementations received the individual scores and priority findings: remove negative-zero gaps, explain pre-rounding in joint profiles, show minutes beside rate examples, and keep a chart selection and its named details visible together. Repeated editorial requests included the difference between league-average and replacement baselines, and clearer units for the annualized pick versus one-season incumbent comparison. The 98/100 acceptance condition remains unmet.
+
+## Round 9 • November 4, 2026
+
+Five fresh blind reviewers independently operated the frozen port 4339 build. Portfolio revision `8b6cd7673c7e0689374d1321bc6c12b78ced0b5f`. Served HTML matched the snapshot manifest entry exactly: SHA-256 `97ff385c6d5a6c40c813d224f821773254c1390df2a2e740a3bfd96c77fcf6b3`; manifest SHA-256 `47d2ac249dae456457ccf008fa73aada2774bfa13e0dff2c1258e68f1658c91f`. The panel received no prior scores, acceptance target or implementation coaching.
+
+| Reviewer | Basketball / 50 | Reader experience / 50 | Total / 100 |
+| --- | ---: | ---: | ---: |
+| Basketball operations strategist | 43 | 41 | 84 |
+| Basketball statistician | 46 | 43 | 89 |
+| NBA scout | 43 | 40 | 83 |
+| NBA reporter and historian | 44 | 38 | 82 |
+| Player-development coach | 45 | 41 | 86 |
+| **Round mean** | **44.2** | **40.6** | **84.8** |
+
+### Basketball operations strategist
+
+**43/50 basketball + 41/50 reader experience = 84/100.** Fresh 1280 × 720 desktop tab. Used all five sections, picked 30, advanced to 31, changed the salary ceiling, tried both example modes and pick 60 LEBRON, and expanded evidence, error and cost disclosures.
+
+> Pick 30’s cap change narrowed eligible pool 134→67 and changed Coulibaly to Sensabaugh, keeping Caldwell-Pope/Cissoko. Crossing to 31 removed the fixed rookie scale.
+
+Praised the observed/fitted/median/maximum distinctions at 41 and the rated denominator at 60. Requested more context for the incumbent references: annualized four-year WAR and one previous veteran season answer a narrower question than next-year production or four years of control. Suggested observed year-one contribution or a reference band, player minutes/role, and less prominent thousandth-of-a-win rankings. Put the chart key and units earlier and show selected-band minutes/debut percentages near the opening. No hard interaction failure observed.
+
+### Basketball statistician
+
+**46/50 basketball + 43/50 reader experience = 89/100.** 1280 × 720. Used all five sections, changed WAR/41 to LEBRON/1, opened uncertainty, models, equations and debut checks, and tried both example modes.
+
+> The clearest interface fix is the **“Compare models and all held-out errors”** button. It opened the pick-band error table while leaving the model comparison collapsed.
+
+Cited the same-player paired difference of −0.325 [−0.36, −0.29], held-out WAR RMSE 4.60 versus 5.55, and the flat rate model’s top-five underprediction of 0.78. Asked for a clearer plot key on initial desktop view and an explanation of the overlapping dimensions in joint matching near the examples. The retrospective, three-class test was properly disclosed; a maturity-gated rolling test would be a separate requirement for draft-night forecasting.
+
+### NBA scout
+
+**43/50 basketball + 40/50 reader experience = 83/100.** 1280 × 720. Used every section, both measures, the slot dropdown and chart End key, and opened prediction error, validation, evidence and delayed-debut details. At 60 the rate view showed seven of 13 rated and six nonparticipants; Careers distinguished a 1,000-minute season from cumulative minutes.
+
+> On the Players page at 60, the entire first 720px ended at the long explanation, before even one named player. Put the 3 names/targets before the matching-method paragraph and reduce vertical space.
+
+Requested clearer adjacent labels for observed +0.93 versus pooled −0.90 at pick 1, exposure beside Hauser/Black/Podziemski in the annual comparisons, and a more immediate chart axis/key. The controls worked and the transparent four-season scope was a strength.
+
+### NBA reporter and historian
+
+**44/50 basketball + 38/50 reader experience = 82/100.** 1280 × 720. Opened all five sections, selected Jokić, inspected all 14 pick-41 selections, changed incumbent budget, visited other sections and reloaded Overview, then compared pick 1 rates and players.
+
+> Selected Jokić survived switching sections but reloading the same URL silently switched back to Varnado. Include a player id in shared URLs.
+
+> Williamson rated higher per possession (+2.22 versus +0.57), while Banchero played many more minutes (9,313 versus 3,650) and accumulated more WAR (17.70 versus 10.81).
+
+Suggested moving that comparison into the story and explicitly naming the single −0.90 LEBRON benchmark shared by all rated slots. Requested an earlier legend, fewer unnecessary decimals, and exposure/role information for annual references. The $11m→$5,307,502 switch reduced the pool from 134 to 67.
+
+### Player-development coach
+
+**45/50 basketball + 41/50 reader experience = 86/100.** 390 × 844. Selected Jokić at 41, switched from WAR to LEBRON, tapped pick 20 to select Josh Okogie, then expanded Players → All 14 → Jokić → Four actual years. Visited Careers, paired returners and Methods.
+
+> His season detail showed 0, 1,733, 2,038 and 2,443 minutes. That makes the draft-year clock clear for a delayed debut.
+
+> Switching to Players showed three different percentile examples. Finding him took two more disclosures.
+
+Requested a direct selected-player timeline link, games/MPG beside minutes, and seasonal WAR/rate where supported. At phone width, 60 slots occupied about 290 pixels, chart interaction selected pick 20 correctly, and a closed player option truncated the unit after “6214.” Suggested a clearer selected marker and fully readable readout.
+
+### Handoff
+
+The panel averaged 84.8/100. Brain and Implementations received all five scores and concrete findings, including the model comparison disclosure mismatch, player identity lost on reload, and the missing direct path from the selected player to their actual four seasons. Readers also requested earlier named results, an unambiguous pooled rate label, and exposure beside annual WAR references. Round scores remain unadjusted. The 98/100 target is still open.
