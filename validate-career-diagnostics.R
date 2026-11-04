@@ -14,6 +14,68 @@ validate_equal_population_correlations <- function() {
             abs(output$all_complete_war$pick_war-rank_correlation(windows$pick,windows$war)) < 1e-6)
   message("Validated equal-population correlation ranks and all three sample definitions/counts; no fits or resampling.")
 }
+validate_disclosure_diagnostics <- function() {
+  output <- read_json("career-diagnostics.json",simplifyVector = FALSE)
+  windows <- read_csv(".source-player-windows.csv",show_col_types = FALSE) |>
+    filter(horizon == 4,eligible,complete,is.finite(lebron))
+  ledger <- read_csv(".source-draft-season-ledger.csv",show_col_types = FALSE) |>
+    filter(draft_year <= 2022,since_draft <= 4)
+  close <- function(a,b) stopifnot(all(abs(a-b) < 3e-6))
+  set.seed(output$meta$bootstrap_seed)
+  classes <- unlist(output$meta$eligible_draft_years)
+  draws <- replicate(output$meta$class_resamples,sample(classes,length(classes),replace = TRUE),simplify = FALSE)
+  rank_rho <- function(x,y) cor(rank(x,ties.method = "average"),rank(y,ties.method = "average"))
+  verify_difference <- function(data,result) {
+    stopifnot(result$n == nrow(data),result$n_classes == n_distinct(data$draft_year))
+    rho <- c(rank_rho(data$pick,data$war),rank_rho(data$pick,data$lebron))
+    close(result$estimate,rho[1]-rho[2])
+    indices <- split(seq_len(nrow(data)),data$draft_year)
+    boot <- vapply(draws,function(ids) {
+      sample <- data[unlist(indices[as.character(ids)],use.names = FALSE), ]
+      values <- c(rank_rho(sample$pick,sample$war),rank_rho(sample$pick,sample$lebron))
+      c(values[1]-values[2],abs(values[1])-abs(values[2]))
+    },numeric(2))
+    close(c(result$low,result$high),quantile(boot[1, ],c(.025,.975),names = FALSE))
+    close(c(result$absolute_difference_low,result$absolute_difference_high),quantile(boot[2, ],c(.025,.975),names = FALSE))
+    stopifnot(result$valid_class_resamples == ncol(boot))
+  }
+  verify_difference(windows,output$equal_population_correlations$paired_difference)
+  immediate <- ledger |> filter(since_draft == 1,observed_games > 0) |> pull(bref_id)
+  groups <- output$debut_timing_sensitivity$groups
+  stopifnot(!output$debut_timing_sensitivity$reasons_measured,groups[[1]]$n+groups[[2]]$n == nrow(windows))
+  verify_difference(windows |> filter(bref_id %in% immediate),groups[[1]]$paired_difference)
+  verify_difference(windows |> filter(!bref_id %in% immediate),groups[[2]]$paired_difference)
+  sparse <- keep(output$adjacent_slots$lebron,~ .x$n_matched_classes <= 3)
+  stopifnot(length(sparse) == 2)
+  for (row in sparse) {
+    stopifnot(is.null(row$low),is.null(row$high),row$interval_support == "insufficient_for_stable_interval")
+    expected <- merge(windows |> filter(pick == row$pick),windows |> filter(pick == row$next_pick),by = "draft_year") |>
+      arrange(draft_year)
+    stopifnot(length(row$observed_class_differences) == nrow(expected))
+    for (i in seq_len(nrow(expected))) {
+      actual <- row$observed_class_differences[[i]]
+      stopifnot(actual$draft_year == expected$draft_year[i])
+      close(actual$difference,expected$lebron.y[i]-expected$lebron.x[i])
+    }
+  }
+  trade <- read_json("trade-benchmarks.json",simplifyVector = FALSE)
+  pool <- read_csv(".source-current-contract-pool.csv",show_col_types = FALSE)
+  stopifnot(trade$annual_alternatives_count == 5,length(trade$annual_matches) == 180)
+  for (row in trade$annual_matches) {
+    target <- row$expected_war/4
+    expected <- pool |> filter(cap_hit <= row$budget) |> arrange(abs(war-target),cap_hit,nba_id) |> slice_head(n = 5)
+    stopifnot(length(row$nearest_matches) == 5,row$nearest_matches[[1]]$nba_id == row$nba_id)
+    for (i in 1:5) {
+      actual <- row$nearest_matches[[i]]
+      stopifnot(actual$rank == i,actual$nba_id == expected$nba_id[i],actual$cap_hit <= row$budget,
+                actual$counted_term_seasons == expected$seasons[i])
+      close(actual$war,expected$war[i])
+      close(actual$annual_difference,expected$war[i]-target)
+      close(actual$absolute_distance,abs(expected$war[i]-target))
+    }
+  }
+  message("Validated 900 annual alternatives, both sparse three-class observations, paired rank-difference intervals and observed-debut sensitivity; no model fits.")
+}
 validate_career_diagnostics <- function() {
   output <- fromJSON("career-diagnostics.json")
   actual <- read_json("actual-outcomes.json",simplifyVector = FALSE)
@@ -63,7 +125,9 @@ validate_career_diagnostics <- function() {
       stopifnot(table$n_matched_classes[slot] == nrow(paired),
                 table$n_missing_pair_classes[slot]+nrow(paired) == 14)
       close(table$mean_difference[slot],mean(expected))
-      stopifnot(table$low[slot] <= table$high[slot],table$valid_class_resamples[slot] >= 1900)
+      if (outcome == "lebron" && table$n_matched_classes[slot] <= 3) {
+        stopifnot(is.na(table$low[slot]),is.na(table$high[slot]))
+      } else stopifnot(table$low[slot] <= table$high[slot],table$valid_class_resamples[slot] >= 1900)
     }
     rows <- output$held_out_classes[[outcome]]
     original_summary <- if (outcome == "war") original$summary else original$rate_analysis
@@ -98,7 +162,8 @@ validate_career_diagnostics <- function() {
   }
   message("Validated paired-player changes/retention, 16 annual bands, 118 matched-slot contrasts, six held-out class errors and 3352 actual annual exposure records.")
   validate_equal_population_correlations()
+  validate_disclosure_diagnostics()
 }
 if (sys.nframe() == 0L) {
-  if ("--correlations-only" %in% commandArgs(trailingOnly = TRUE)) validate_equal_population_correlations() else validate_career_diagnostics()
+  if ("--disclosures-only" %in% commandArgs(trailingOnly = TRUE)) validate_disclosure_diagnostics() else if ("--correlations-only" %in% commandArgs(trailingOnly = TRUE)) validate_equal_population_correlations() else validate_career_diagnostics()
 }

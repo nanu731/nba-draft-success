@@ -23,7 +23,7 @@
     "bootstrap_seed": 20261104,
     "class_resamples": 2000,
     "uncertainty": "Pointwise percentile 95% intervals using the original whole-class resampling schedule. Only the new paired summaries are evaluated; no original models or bootstrap fits are rerun. Adjacent intervals are exploratory and are not simultaneous across slots/outcomes.",
-    "minimum_interval_support": "At least three observed paired classes and 95% finite class-resample summaries",
+    "minimum_interval_support": "Adjacent LEBRON pairs with at most three classes have stable low/high withheld and actual class observations exposed. Other paired intervals require at least three classes and 95% finite resample summaries; all remain exploratory.",
     "paired_change_sign": "Year-four minus year-one LEBRON for the SAME players rated in both seasons",
     "adjacent_sign": "Later-numbered slot minus earlier-numbered slot, within the SAME draft classes; primary windows complete for both, and both rates observed for the rate contrast",
     "error_convention": "Prediction minus observed; positive means overprediction",
@@ -1706,9 +1706,33 @@
         "earlier_mean_matched": -0.819523,
         "later_mean_matched": -1.232908,
         "mean_difference": -0.413385,
-        "low": -1.408222,
-        "high": 0.534981,
-        "valid_class_resamples": 1935
+        "low": null,
+        "high": null,
+        "valid_class_resamples": 1935,
+        "observed_class_differences": [
+          {
+            "draft_year": 2016,
+            "earlier": -1.063954,
+            "later": -0.528973,
+            "difference": 0.534981
+          },
+          {
+            "draft_year": 2019,
+            "earlier": -0.947705,
+            "later": -1.314619,
+            "difference": -0.366914
+          },
+          {
+            "draft_year": 2021,
+            "earlier": -0.446909,
+            "later": -1.855131,
+            "difference": -1.408222
+          }
+        ],
+        "interval_support": "insufficient_for_stable_interval",
+        "interval_note": "Only three matched draft classes; show the three observed differences. The resample bounds are exploratory and insufficient for a stable interval.",
+        "exploratory_low": -1.408222,
+        "exploratory_high": 0.534981
       },
       {
         "pick": 51,
@@ -1814,9 +1838,33 @@
         "earlier_mean_matched": -0.897223,
         "later_mean_matched": -1.008944,
         "mean_difference": -0.111721,
-        "low": -1.348608,
-        "high": 0.973558,
-        "valid_class_resamples": 1933
+        "low": null,
+        "high": null,
+        "valid_class_resamples": 1933,
+        "observed_class_differences": [
+          {
+            "draft_year": 2018,
+            "earlier": -0.741811,
+            "later": -0.701925,
+            "difference": 0.039886
+          },
+          {
+            "draft_year": 2020,
+            "earlier": -1.417395,
+            "later": -0.443836,
+            "difference": 0.973558
+          },
+          {
+            "draft_year": 2021,
+            "earlier": -0.532463,
+            "later": -1.881071,
+            "difference": -1.348608
+          }
+        ],
+        "interval_support": "insufficient_for_stable_interval",
+        "interval_note": "Only three matched draft classes; show the three observed differences. The resample bounds are exploratory and insufficient for a stable interval.",
+        "exploratory_low": -1.348608,
+        "exploratory_high": 0.973558
       }
     ]
   },
@@ -1905,6 +1953,66 @@
       "sample_definition": "All complete four-season WAR outcomes, including confirmed no-NBA-appearance outcomes at zero accumulated WAR; unresolved WAR records excluded",
       "pick_war": -0.515538
     },
-    "uncertainty": "Point estimates only for this population comparison; no new models, bootstrap fits or confidence intervals estimated"
+    "uncertainty": "Paired percentile 95% intervals for correlation differences use the original whole-draft-class resampling schedule on the same rated participants. No model refits; provider-estimation uncertainty is omitted.",
+    "paired_difference": {
+      "n": 735,
+      "n_classes": 14,
+      "estimate": -0.324582,
+      "low": -0.356891,
+      "high": -0.288833,
+      "absolute_difference": 0.324582,
+      "absolute_difference_low": 0.288833,
+      "absolute_difference_high": 0.356891,
+      "valid_class_resamples": 2000,
+      "definition": "Signed: Spearman(pick,WAR) minus Spearman(pick,LEBRON); magnitude: abs(WAR correlation) minus abs(LEBRON correlation). Both use the same players in every paired whole-class resample."
+    }
+  },
+  "debut_timing_sensitivity": {
+    "n_total_rated": 735,
+    "reasons_measured": false,
+    "definition": "Within the same completely measured rated population, compare first NBA game in post-draft year one with first NBA game in years two through four. No causes such as injury or draft stash are inferred. The draft-based four-year outcome window is unchanged.",
+    "uncertainty": "Each group uses the same original whole-class draw schedule; intervals compare its two rank correlations on the same players within each draw. Groups are descriptive selected subsets, not causal or randomized comparisons.",
+    "groups": [
+      {
+        "group": "immediate",
+        "sample_definition": "First observed NBA regular-season game in post-draft year one",
+        "n": 652,
+        "n_classes": 14,
+        "pick_war": -0.426179,
+        "pick_lebron": -0.116498,
+        "paired_difference": {
+          "n": 652,
+          "n_classes": 14,
+          "estimate": -0.309681,
+          "low": -0.345967,
+          "high": -0.272618,
+          "absolute_difference": 0.309681,
+          "absolute_difference_low": 0.272618,
+          "absolute_difference_high": 0.345967,
+          "valid_class_resamples": 2000,
+          "definition": "Signed: Spearman(pick,WAR) minus Spearman(pick,LEBRON); magnitude: abs(WAR correlation) minus abs(LEBRON correlation). Both use the same players in every paired whole-class resample."
+        }
+      },
+      {
+        "group": "delayed",
+        "sample_definition": "First observed NBA regular-season game in post-draft years two through four",
+        "n": 83,
+        "n_classes": 14,
+        "pick_war": -0.440265,
+        "pick_lebron": -0.164648,
+        "paired_difference": {
+          "n": 83,
+          "n_classes": 14,
+          "estimate": -0.275617,
+          "low": -0.500337,
+          "high": -0.009765,
+          "absolute_difference": 0.275617,
+          "absolute_difference_low": 0.009744,
+          "absolute_difference_high": 0.474513,
+          "valid_class_resamples": 2000,
+          "definition": "Signed: Spearman(pick,WAR) minus Spearman(pick,LEBRON); magnitude: abs(WAR correlation) minus abs(LEBRON correlation). Both use the same players in every paired whole-class resample."
+        }
+      }
+    ]
   }
 }

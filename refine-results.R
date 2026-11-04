@@ -1,6 +1,22 @@
 # Rebuild display diagnostics and examples without rerunning unchanged models
 # or bootstrap draws: Rscript refine-results.R
 suppressPackageStartupMessages({library(tidyverse); library(jsonlite)})
+add_annual_alternatives <- function(trade,pool) {
+  if (is.data.frame(trade$annual_matches)) trade$annual_matches <- transpose(trade$annual_matches)
+  trade$annual_matches <- map(trade$annual_matches,function(row) {
+    target <- row$expected_war/4
+    row$absolute_distance <- abs(row$annual_difference)
+    row$nearest_matches <- pool |> filter(cap_hit <= row$budget) |>
+      mutate(annual_difference = war-target,absolute_distance = abs(annual_difference)) |>
+      arrange(absolute_distance,cap_hit,nba_id) |> slice_head(n = 5) |>
+      mutate(rank = row_number(),counted_term_seasons = seasons) |>
+      select(rank,player,nba_id,war,cap_hit,annual_difference,absolute_distance,age,team,counted_term_seasons,source,retrieved)
+    row
+  })
+  trade$annual_alternatives_count <- 5L
+  trade$annual_alternatives_method <- "Five nearest observed single-season WAR values under the same cap-hit ceiling, ranked by absolute annual WAR distance; ties use lower cap hit then NBA ID. Counted term is contract context only, not a multiplier for annual WAR. Alternatives illustrate nearby production matches, not precise trade prices."
+  trade
+}
 
 refine_results <- function() {
   results <- read_json("draft-results.json", simplifyVector = FALSE)
@@ -118,6 +134,7 @@ refine_results <- function() {
     trade$annual_cap_ceilings <- tibble(budget_percentile = c(25,50,75), budget = ceilings)
     trade$multi_year_optional <- TRUE
     trade$annual_source_pool_sha256 <- strsplit(system2("shasum", c("-a", "256", ".source-current-contract-pool.csv"), stdout = TRUE), " ")[[1]][1]
+    trade <- add_annual_alternatives(trade,pool)
     write_json(trade, "trade-benchmarks.json", pretty = TRUE, auto_unbox = TRUE, na = "null", null = "null", digits = 6)
   }
   source("career-diagnostics.R")
@@ -125,4 +142,15 @@ refine_results <- function() {
   message("Refined same-slot examples, actual outcomes, playing-time/debut denominators and annual signed-pool comparisons; bootstrap unchanged.")
 }
 
-if (sys.nframe() == 0L) refine_results()
+if (sys.nframe() == 0L) {
+  if (any(c("--disclosures-only","--alternatives-only") %in% commandArgs(trailingOnly = TRUE))) {
+    trade <- read_json("trade-benchmarks.json",simplifyVector = FALSE)
+    pool <- read_csv(".source-current-contract-pool.csv",show_col_types = FALSE,col_types = cols(retrieved = col_character()))
+    write_json(add_annual_alternatives(trade,pool),"trade-benchmarks.json",pretty = TRUE,auto_unbox = TRUE,na = "null",null = "null",digits = 6)
+    if (!"--alternatives-only" %in% commandArgs(trailingOnly = TRUE)) {
+      source("career-diagnostics.R")
+      update_career_disclosures()
+    }
+    message("Added annual alternatives, sparse class observations and paired rank/timing disclosures; no model refits.")
+  } else refine_results()
+}

@@ -14,6 +14,69 @@ equal_population_correlations <- function(windows) {
          pick_war = cor(complete$pick,complete$war,method = "spearman")),
        uncertainty = "Point estimates only for this population comparison; no new models, bootstrap fits or confidence intervals estimated")
 }
+add_career_disclosures <- function(diagnostics,windows,ledger) {
+  if (is.data.frame(diagnostics$adjacent_slots$lebron)) diagnostics$adjacent_slots$lebron <- transpose(diagnostics$adjacent_slots$lebron)
+  rated <- windows |> filter(horizon == 4,eligible,complete,is.finite(lebron))
+  classes <- diagnostics$meta$eligible_draft_years |> unlist() |> as.integer()
+  repetitions <- diagnostics$meta$class_resamples
+  set.seed(diagnostics$meta$bootstrap_seed)
+  draws <- replicate(repetitions,sample(classes,length(classes),replace = TRUE),simplify = FALSE)
+  summarize_ranks <- function(data) {
+    by_class <- split(data,data$draft_year)
+    estimate <- c(cor(data$pick,data$war,method = "spearman"),cor(data$pick,data$lebron,method = "spearman"))
+    boot <- vapply(draws,function(ids) {
+      sampled <- bind_rows(by_class[as.character(ids)])
+      rho <- c(cor(sampled$pick,sampled$war,method = "spearman"),cor(sampled$pick,sampled$lebron,method = "spearman"))
+      c(rho[1]-rho[2],abs(rho[1])-abs(rho[2]))
+    },numeric(2))
+    valid <- apply(boot,2,function(x) all(is.finite(x)))
+    signed_ci <- quantile(boot[1,valid],c(.025,.975),names = FALSE)
+    magnitude_ci <- quantile(boot[2,valid],c(.025,.975),names = FALSE)
+    list(n = nrow(data),n_classes = n_distinct(data$draft_year),pick_war = estimate[1],pick_lebron = estimate[2],
+         paired_difference = list(n = nrow(data),n_classes = n_distinct(data$draft_year),
+           estimate = estimate[1]-estimate[2],low = signed_ci[1],high = signed_ci[2],
+           absolute_difference = abs(estimate[1])-abs(estimate[2]),
+           absolute_difference_low = magnitude_ci[1],absolute_difference_high = magnitude_ci[2],
+           valid_class_resamples = sum(valid),
+           definition = "Signed: Spearman(pick,WAR) minus Spearman(pick,LEBRON); magnitude: abs(WAR correlation) minus abs(LEBRON correlation). Both use the same players in every paired whole-class resample."))
+  }
+  comparison <- summarize_ranks(rated)
+  diagnostics$equal_population_correlations$paired_difference <- comparison$paired_difference
+  diagnostics$equal_population_correlations$uncertainty <- "Paired percentile 95% intervals for correlation differences use the original whole-draft-class resampling schedule on the same rated participants. No model refits; provider-estimation uncertainty is omitted."
+  timing <- ledger |> group_by(bref_id) |>
+    summarise(first_played_year = if (any(observed_games > 0,na.rm = TRUE)) min(since_draft[observed_games > 0 & !is.na(observed_games)]) else NA_integer_,.groups = "drop")
+  rated <- rated |> left_join(timing,by = "bref_id")
+  diagnostics$debut_timing_sensitivity <- list(
+    n_total_rated = nrow(rated),reasons_measured = FALSE,
+    definition = "Within the same completely measured rated population, compare first NBA game in post-draft year one with first NBA game in years two through four. No causes such as injury or draft stash are inferred. The draft-based four-year outcome window is unchanged.",
+    uncertainty = "Each group uses the same original whole-class draw schedule; intervals compare its two rank correlations on the same players within each draw. Groups are descriptive selected subsets, not causal or randomized comparisons.",
+    groups = list(c(list(group = "immediate",sample_definition = "First observed NBA regular-season game in post-draft year one"),summarize_ranks(rated |> filter(first_played_year == 1))),
+                  c(list(group = "delayed",sample_definition = "First observed NBA regular-season game in post-draft years two through four"),summarize_ranks(rated |> filter(first_played_year > 1)))))
+  diagnostics$adjacent_slots$lebron <- map(diagnostics$adjacent_slots$lebron,function(row) {
+    if (row$n_matched_classes <= 3) {
+      earlier <- rated |> filter(pick == row$pick) |> select(draft_year,earlier = lebron)
+      later <- rated |> filter(pick == row$next_pick) |> select(draft_year,later = lebron)
+      row$observed_class_differences <- inner_join(earlier,later,by = "draft_year") |>
+        arrange(draft_year) |> mutate(difference = later-earlier)
+      row$interval_support <- "insufficient_for_stable_interval"
+      row$interval_note <- "Only three matched draft classes; show the three observed differences. The resample bounds are exploratory and insufficient for a stable interval."
+      if (is.null(row$exploratory_low)) row$exploratory_low <- row$low
+      if (is.null(row$exploratory_high)) row$exploratory_high <- row$high
+      row$low <- NA_real_
+      row$high <- NA_real_
+    }
+    row
+  })
+  diagnostics$meta$minimum_interval_support <- "Adjacent LEBRON pairs with at most three classes have stable low/high withheld and actual class observations exposed. Other paired intervals require at least three classes and 95% finite resample summaries; all remain exploratory."
+  diagnostics
+}
+update_career_disclosures <- function() {
+  diagnostics <- read_json("career-diagnostics.json",simplifyVector = FALSE)
+  windows <- read_csv(".source-player-windows.csv",show_col_types = FALSE)
+  ledger <- read_csv(".source-draft-season-ledger.csv",show_col_types = FALSE) |> filter(draft_year <= 2022,since_draft <= 4)
+  diagnostics <- add_career_disclosures(diagnostics,windows,ledger)
+  write_json(diagnostics,"career-diagnostics.json",pretty = TRUE,auto_unbox = TRUE,na = "null",null = "null",digits = 6)
+}
 build_career_diagnostics <- function() {
   results <- read_json("draft-results.json", simplifyVector = FALSE)
   ledger <- read_csv(".source-draft-season-ledger.csv", show_col_types = FALSE) |>
@@ -127,6 +190,8 @@ build_career_diagnostics <- function() {
                     "Adjacent pointwise intervals do not establish a durable slot advantage after scanning many pairs. Only 14 classes are available.",
                     "Held-out errors from three test classes can vary substantially and do not verify future forecasting accuracy.")
   )
+  # The narrow updater and full workflow share the same disclosure calculation.
+  diagnostics <- add_career_disclosures(diagnostics,windows,ledger)
   write_json(diagnostics,"career-diagnostics.json",pretty = TRUE,auto_unbox = TRUE,na = "null",null = "null",digits = 6)
   actual <- read_json("actual-outcomes.json",simplifyVector = FALSE)
   by_player <- split(ledger,paste(ledger$draft_year,ledger$pick))
@@ -148,7 +213,9 @@ build_career_diagnostics <- function() {
   message("Built paired career/adjacent contrasts, annual exposure and per-class held-out errors without broad model/bootstrap refits.")
 }
 if (sys.nframe() == 0L) {
-  if ("--correlations-only" %in% commandArgs(trailingOnly = TRUE)) {
+  if ("--disclosures-only" %in% commandArgs(trailingOnly = TRUE)) {
+    update_career_disclosures()
+  } else if ("--correlations-only" %in% commandArgs(trailingOnly = TRUE)) {
     diagnostics <- read_json("career-diagnostics.json",simplifyVector = FALSE)
     windows <- read_csv(".source-player-windows.csv",show_col_types = FALSE)
     diagnostics$equal_population_correlations <- equal_population_correlations(windows)
