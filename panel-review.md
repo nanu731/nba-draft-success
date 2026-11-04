@@ -348,3 +348,70 @@ Requested a selected-pick readout and legend first, the fixed case later, and ho
 ### Handoff
 
 This round averaged 80.4, below round 4’s 87.2. The reviewers changed between rounds, so the difference does not isolate the effect of the edits. Brain and Implementations received all five scores. The most consistent requests were an immediately legible finding, named player outcomes at the point of use, participation alongside conditional rates, and a simpler path from selected slot to historical players. The annual production comparison is arithmetically transparent but should communicate ambiguity and remain secondary to the draft analysis. The low-count adjacent intervals and same-player correlation contrast were flagged for statistical follow-up. Earlier scores are preserved. The 98/100 acceptance condition remains unmet.
+
+## Round 6 • November 4, 2026
+
+Five fresh basketball reviewers independently used the built page on port 4337. Verified portfolio HEAD `2b03d558196b8928f3cce813d5415c641451a109`; returned HTML SHA-256 `fad46047c518a1f6b4441b2cb1a8e7c693286b920f92e662f56f48cb3f84822f`. No previous scores, target or implementation guidance were supplied.
+
+| Reviewer | Basketball / 50 | Reader experience / 50 | Total / 100 |
+| --- | ---: | ---: | ---: |
+| Basketball operations strategist | 44 | 38 | 82 |
+| Basketball statistician | 44 | 39 | 83 |
+| NBA scout | 42 | 39 | 81 |
+| NBA reporter and historian | 45 | 34 | 79 |
+| Player-development coach | 45 | 40 | 85 |
+| **Round mean** | **44.0** | **38.0** | **82.0** |
+
+### Basketball operations strategist
+
+**44/50 basketball + 38/50 reader experience = 82/100.** 1280 × 720. Tested pick 41 outcomes and evidence, held-out bands, example modes and sections, pick 1 LEBRON, pick 59 actual players, Case 41, and the $11m/$5,307,502 salary ceilings.
+
+> At pick 41, the fit is **1.86 WAR**, the historical median is **0.47**, and Nikola Jokić produced **26.09**. The held-out second-round prediction error was **2.49 WAR**, larger than the band’s predicted mean of **1.60**. That context takes two disclosures to reach.
+
+> At pick 59, Chinemelu Elonu appears in two separate cards because both percentile targets are zero. One card explaining the tie would communicate the frequency of zero production more clearly.
+
+The lower ceiling reduced eligibility 134→67 and changed the pick-41 comparison from Royce O’Neale to Svi Mykhailiuk. At pick 1, Vucevic and Ware both displayed 3.48 WAR but differences rounded to −0.19 and −0.20. Suggested explaining the rounding, emphasizing the incumbent-only budget, and giving the chart greater visual weight relative to controls.
+
+### Basketball statistician
+
+**44/50 basketball + 39/50 reader experience = 83/100.** 1280 × 720. Opened pick-41 model comparisons, class and band errors, methodology, career data and annual matches. Changed to pick 60 LEBRON, inspected seven rated outcomes and used Home to select pick 1.
+
+> The pooled LEBRON model underestimated held-out top-five picks by 0.78 points per 100 possessions across 15 players. For top-five WAR, the average error was just −0.12 wins, while individual prediction RMSE was 7.58 wins.
+
+> Changing metrics closed the evidence and validation panels I had opened, making comparison harder.
+
+Praised the same-player association comparison with class-resampled interval, the three-class test and the refit distinction. Requested cohort years, “among rated players” in the first finding, and an early readout of group calibration versus individual uncertainty. Public summaries alone cannot reconstruct all player-season inputs.
+
+### NBA scout
+
+**42/50 basketball + 39/50 reader experience = 81/100.** 1280 × 720. Opened player outcomes, selected Jokić (26.09 WAR, 6,214 minutes, delayed debut), changed both pick and measure, tested Case 41, joint examples, annual comparisons, paired returners, debut sensitivities and equations.
+
+> The 735-player paired comparison and 143/271 second-round returner denominator earn real credit.
+
+> Annual '0.47 WAR per season' at #41 is fitted 1.86/4, not year-one role, and headlined 3.81/0.47 mean/median make salary-filtered near matches particularly easy to oversell; show actual year-one minutes/participation or annual WAR band next to the named players, label the figure an annualized average.
+
+The scout requested a debut-aligned sensitivity with full follow-up or an early statement that the four-year clock does not answer that question. The 83 delayed entrants cannot be classified by reason from these data. Suggested an explicit Jokić/WAR label for Case 41, scope and opportunity in the opening, less tightly packed links and more legible near-zero outcomes.
+
+### NBA reporter and historian
+
+**45/50 basketball + 34/50 reader experience = 79/100.** Fresh 1280 × 720 desktop browser. Opened evidence, career, methods, annual references and player inspection; changed pick and metric and tested pointer versus keyboard activation on the actual-player plot.
+
+> At Pick 1 → LEBRON, clicking the point labeled “Inspect Ben Simmons, draft 2016, 1.91 LEBRON rate” selected Zion Williamson, 2.22, twice. Pressing Enter on the same point correctly selected Simmons.
+
+> At No. 41, 0.47 is both the observed **four-year median** and the **annualized fitted mean** used for current-player matches.
+
+Praised the named player story and separation of the 735-player rate population. Requested “estimated wins above replacement,” all-team production and 2009–2022 scope in the opening, more room for the actual player inspector, larger navigation targets and a descriptive Case 41 label.
+
+### Player-development coach
+
+**45/50 basketball + 40/50 reader experience = 85/100.** 390 × 844. Tested pick 41 WAR, Career, Annual matches and Players, changed the project pick to 60, switched to LEBRON and opened the delayed-debut sensitivity.
+
+> At 60 the page separated 7/13 rated from six no appearances; actual player cards showed Robert Dozier at zero minutes and unavailable LEBRON.
+
+> At pick 60 LEBRON a training-only top-five test-error sentence precedes selected-pick result and chart extends below first screen; move diagnostic under Validation and lead with '7 of 13 played and were rated.'
+
+Valued the 121/418 single-season versus 169/418 four-season minutes outcomes, 143/271 paired returners and explicit statement that the causes of 83 delayed debuts are unknown. Requested incumbent minutes/rate beside the WAR match, larger touch targets and descriptive navigation such as “Minutes & development.” The opportunity table fit the phone width.
+
+### Handoff
+
+Round 6 averaged 82.0/100. All five scores went to Brain and Implementations. The priority defect is pointer activation of the wrong player when markers overlap. Other actionable findings concern context-sensitive held-out errors, preserving disclosures through measure changes, duplicate percentile cards, opening cohort/metric scope, section-link size and distinguishing four-year totals from annualized figures. The acceptance threshold remains open; the individual scores above are unchanged.
