@@ -1,0 +1,22 @@
+# Review of the draft analysis and trade benchmarks
+
+Reviewed November 4, 2026. The four R scripts collect a draft ledger, measure impact during the first four seasons after selection, compare models on held-out classes, and match picks to players under explicit contract assumptions. This review covers the locally run research workflow and its three JSON outputs.
+
+## Findings and disposition
+
+| Finding | Consequence | Correction and check |
+| --- | --- | --- |
+| The historical comparison filter compared the pick column with itself. | Every slot received the entire cohort's percentile targets. | Research corrected the filter. All 180 exported WAR targets now equal the corresponding within-pick quantiles. |
+| The participation and minutes summaries omitted players whose WAR was missing. | Picks 34 and 44 each showed 11 of 13 playing, although 12 of 14 appeared. | Research restored all eligible selections for opportunity measures. All 60 participation counts, probabilities and mean minutes now agree with the draft and regular-season tables. |
+| Contract duration stopped at an option even when the contract notes recorded that the team had exercised it. | Matches involving players such as Yves Missi credited a single season despite a second committed season. | The contract reader now distinguishes a dated exercise from a pending or conditional option. Fourteen pool members gain a season under the corrected rule. The published team decision corroborates the New Orleans examples. [NBA coverage](https://www.nba.com/news/pelicans-exercise-options-on-former-1st-round-picks-missi-fears-and-queen) |
+| Portfolio copy reused the production-only comparison's glossary and limitations for the contract comparison. | Readers could see a contract budget and then read that the comparison ignores salaries and control. | Reported to Implementations. The displayed glossary, limitations and option wording need to follow the contract benchmark's method. |
+
+## Independent checks
+
+- Verified the recorded hashes of the original sources. Rebuilt the historical checks from the draft HTML, regular-season totals HTML and frozen provider response. Traded-player aggregate rows were counted once. All 16 career-path cells agreed on measured players, eligible selections and mean rate.
+- The 2009–2022 classes contain 838 actual picks. Ten draftees played but lack a complete metric window. Of the 828 complete outcomes, 93 had no NBA appearance within four seasons and 735 supplied a rate. All 745 known participants count toward the participation measure.
+- Recomputed the selected curves and their errors on the three final test classes. Log pick predicted accumulated WAR with RMSE 4.605 wins against 5.545 for the training mean. For possession-weighted LEBRON, the one-standard-error selection rule kept the training mean. Its test RMSE was 1.170 points per 100 possessions. Player-level Spearman correlations were −0.516 for accumulated WAR and −0.130 for the rate.
+- Recomputed the 2,000 whole-class resamples and the simultaneous 60-slot residual screen. Only pick 56 passed the stated screen, with a mean about 0.68 four-season WAR below the fitted curve. Its simultaneous residual interval was −1.26 to −0.09 WAR. Fourteen draft classes support this exploratory screen, and the intervals condition on the selected model.
+- Starting with 279 players who met the 1,000-minute performance threshold, checked the contract responses, player identity, active flag, cap hit, contract seasons and team for the 267 eligible candidates. Reproduced all 180 matches across three salary budgets. The contract evidence dates to October 23, 2026. The scenario carries previous-season WAR forward under those terms. It does not establish roster changes after the snapshot, future performance or a negotiated trade price.
+
+**Disposition:** the corrected numerical exports passed review. This review does not grade the portfolio. The separate blind panel follows Brain's handoff of the populated draft.
