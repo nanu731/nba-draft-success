@@ -43,8 +43,9 @@ vignettes/*.pdf
 # Locally retained source responses and individual provider records.
 .source-*
 
-# pkgdown site
-docs/
+# Local source responses and derived player-level caches
+/data/private/*
+!/data/private/README.md
 
 # translation temp files
 po/*~

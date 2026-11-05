@@ -1,0 +1,4405 @@
+{
+  "schema": "provisional-twin-input-inventory-v1",
+  "status": "PROPOSAL awaiting five-person review of revised work",
+  "source_response_sha256": "090be5120f63630d0888bb165045009e51b4a3ee976c6ef843398d3759f43068",
+  "source_retrieved_utc": "2026-10-23T05:48:39Z",
+  "provider_version": {},
+  "source_totals_sha256_by_season": {
+    "2010": "65e7094a20d783c084252465d43a87074523f5381b4dd536ed465846d54d7e9f",
+    "2011": "3a7ccd9cd8759be6ad7b7155df24280f1f783ba2f460b4ff6dd57c8a6bac4501",
+    "2012": "1384399ad923525149667fe691ebb8d707371f98ca14452aa3ee8fcf506c1292",
+    "2013": "daecebdbe02703f9db5aa4d13dbf20a36113796dccc600a636c9a105a7d045f7",
+    "2014": "6a4284757dff92b4065350adc4e67876524c259ffa878571f149cca21c2b1f8d",
+    "2015": "3f2fbd60638c263302cf6cbfcd5a090fed5ef692488da9a2a114c3c339158edb",
+    "2016": "4308ada38803f66e261cb08b297784097264515752d5bc73ec488df6457d51d4",
+    "2017": "057ff6bb65287d1d0bc7bc2e5d0a8531616fcad46f498e6701ab26854b25cde5",
+    "2018": "2d667bd4a6107ec920bed08a7f56332c31138aff7ed871df12ab9b4b65a4e8ef",
+    "2019": "37e4fb6361d5e7c6888d249506358888f22aaaca6a5194c7791c73ff413de49f",
+    "2020": "bb80dafbd699dbce11e325d3e16bd2421ceec6c784878c5bdd789468afc16fd1",
+    "2021": "b0a88a95791d8dc171b3515e7d2d57e0c69a629681bd301f3ffdeb920be3fb36",
+    "2022": "47787708427ceacdb77ff629d506e116723f5802e5aa581557941f321a34a970",
+    "2023": "758242061a81c083983b619899756c1b9528cb87353d276fdc030fa1e7179bdd",
+    "2024": "e7e2ceae4525e53b7e901f3f2735aa7d5a1cf9516c8100b196bde8281c3454af",
+    "2025": "b0a4c1f555bc1d50cd1f09720323ca39a157deb51f8f57fa6de3be31e080d1e5",
+    "2026": "21cb7242cc0fdff75d5717a8440f855f0abc04ee331571d02ee7df2f56909389"
+  },
+  "participation_sha256": "ea28e0ba8a3f906248dbd6daa368135cbd286f903f2ac4c87291f897a0df365b",
+  "crosswalk_sha256": "9e2ea2fee062aae33aacc110987d428f9b764abb18402f81053b8f6c3ee425e3",
+  "provider_rows": 8733,
+  "independent_box_rows": 8783,
+  "identity": {
+    "unique_nba_ids": 1966,
+    "nba_id_season_duplicates": 0,
+    "corrected_bref_id_season_duplicates": 0,
+    "missing_nba_ids": 0,
+    "missing_bref_ids": 0,
+    "crosswalk_rows_applied": 1,
+    "nba_ids_with_multiple_corrected_bref_ids": 0,
+    "bref_ids_with_multiple_nba_ids": 0
+  },
+  "component_check": {
+    "max_abs_overall_minus_offense_minus_defense": 0.01,
+    "rows_exceeding_0_010001": 0
+  },
+  "independent_parser_check": {
+    "missing_box_rows": 0,
+    "missing_participation_rows": 0,
+    "unequal_games": 0,
+    "unequal_minutes": 0
+  },
+  "provider_by_year": [
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2010,
+      "rows": 428,
+      "unique_nba_ids": 428,
+      "available_LEBRON": 428,
+      "available_O-LEBRON": 428,
+      "available_D-LEBRON": 428,
+      "available_WAR": 428,
+      "available_totMin": 428,
+      "available_net_pts_games": 428,
+      "available_tTmPoss": 428,
+      "available_Age": 428,
+      "available_position": 428,
+      "available_offensive_archetype": 428,
+      "available_defensive_role": 0,
+      "available_player_role": 0,
+      "crosswalk_rows": 0,
+      "independent_matches": 428,
+      "independent_per36_supported": 428,
+      "independent_shooting_mix_supported": 427,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 0,
+      "prior_and_current_1000_minutes": 0,
+      "prior_year_defensive_role_available": 0,
+      "max_component_rounding_gap": 0.01
+    },
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2011,
+      "rows": 434,
+      "unique_nba_ids": 434,
+      "available_LEBRON": 434,
+      "available_O-LEBRON": 434,
+      "available_D-LEBRON": 434,
+      "available_WAR": 434,
+      "available_totMin": 434,
+      "available_net_pts_games": 434,
+      "available_tTmPoss": 434,
+      "available_Age": 434,
+      "available_position": 434,
+      "available_offensive_archetype": 434,
+      "available_defensive_role": 0,
+      "available_player_role": 0,
+      "crosswalk_rows": 0,
+      "independent_matches": 434,
+      "independent_per36_supported": 434,
+      "independent_shooting_mix_supported": 431,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 344,
+      "prior_and_current_1000_minutes": 189,
+      "prior_year_defensive_role_available": 0,
+      "max_component_rounding_gap": 0.01
+    },
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2012,
+      "rows": 474,
+      "unique_nba_ids": 474,
+      "available_LEBRON": 474,
+      "available_O-LEBRON": 474,
+      "available_D-LEBRON": 474,
+      "available_WAR": 474,
+      "available_totMin": 474,
+      "available_net_pts_games": 474,
+      "available_tTmPoss": 474,
+      "available_Age": 474,
+      "available_position": 474,
+      "available_offensive_archetype": 474,
+      "available_defensive_role": 0,
+      "available_player_role": 0,
+      "crosswalk_rows": 0,
+      "independent_matches": 474,
+      "independent_per36_supported": 474,
+      "independent_shooting_mix_supported": 474,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 362,
+      "prior_and_current_1000_minutes": 170,
+      "prior_year_defensive_role_available": 0,
+      "max_component_rounding_gap": 0.01
+    },
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2013,
+      "rows": 455,
+      "unique_nba_ids": 455,
+      "available_LEBRON": 455,
+      "available_O-LEBRON": 455,
+      "available_D-LEBRON": 455,
+      "available_WAR": 455,
+      "available_totMin": 455,
+      "available_net_pts_games": 455,
+      "available_tTmPoss": 455,
+      "available_Age": 455,
+      "available_position": 455,
+      "available_offensive_archetype": 455,
+      "available_defensive_role": 0,
+      "available_player_role": 0,
+      "crosswalk_rows": 0,
+      "independent_matches": 455,
+      "independent_per36_supported": 455,
+      "independent_shooting_mix_supported": 454,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 359,
+      "prior_and_current_1000_minutes": 180,
+      "prior_year_defensive_role_available": 0,
+      "max_component_rounding_gap": 0.01
+    },
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2014,
+      "rows": 482,
+      "unique_nba_ids": 482,
+      "available_LEBRON": 482,
+      "available_O-LEBRON": 482,
+      "available_D-LEBRON": 482,
+      "available_WAR": 482,
+      "available_totMin": 482,
+      "available_net_pts_games": 482,
+      "available_tTmPoss": 482,
+      "available_Age": 482,
+      "available_position": 482,
+      "available_offensive_archetype": 482,
+      "available_defensive_role": 482,
+      "available_player_role": 482,
+      "crosswalk_rows": 0,
+      "independent_matches": 482,
+      "independent_per36_supported": 482,
+      "independent_shooting_mix_supported": 480,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 372,
+      "prior_and_current_1000_minutes": 192,
+      "prior_year_defensive_role_available": 0,
+      "max_component_rounding_gap": 1.33226762955e-15
+    },
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2015,
+      "rows": 492,
+      "unique_nba_ids": 492,
+      "available_LEBRON": 492,
+      "available_O-LEBRON": 492,
+      "available_D-LEBRON": 492,
+      "available_WAR": 492,
+      "available_totMin": 492,
+      "available_net_pts_games": 492,
+      "available_tTmPoss": 492,
+      "available_Age": 492,
+      "available_position": 492,
+      "available_offensive_archetype": 492,
+      "available_defensive_role": 492,
+      "available_player_role": 492,
+      "crosswalk_rows": 0,
+      "independent_matches": 492,
+      "independent_per36_supported": 492,
+      "independent_shooting_mix_supported": 490,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 395,
+      "prior_and_current_1000_minutes": 205,
+      "prior_year_defensive_role_available": 395,
+      "max_component_rounding_gap": 1.554312234475e-15
+    },
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2016,
+      "rows": 476,
+      "unique_nba_ids": 476,
+      "available_LEBRON": 476,
+      "available_O-LEBRON": 476,
+      "available_D-LEBRON": 476,
+      "available_WAR": 476,
+      "available_totMin": 476,
+      "available_net_pts_games": 476,
+      "available_tTmPoss": 476,
+      "available_Age": 476,
+      "available_position": 476,
+      "available_offensive_archetype": 476,
+      "available_defensive_role": 476,
+      "available_player_role": 476,
+      "crosswalk_rows": 0,
+      "independent_matches": 476,
+      "independent_per36_supported": 476,
+      "independent_shooting_mix_supported": 475,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 396,
+      "prior_and_current_1000_minutes": 211,
+      "prior_year_defensive_role_available": 396,
+      "max_component_rounding_gap": 1.7763568394e-15
+    },
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2017,
+      "rows": 486,
+      "unique_nba_ids": 486,
+      "available_LEBRON": 486,
+      "available_O-LEBRON": 486,
+      "available_D-LEBRON": 486,
+      "available_WAR": 486,
+      "available_totMin": 486,
+      "available_net_pts_games": 486,
+      "available_tTmPoss": 486,
+      "available_Age": 486,
+      "available_position": 486,
+      "available_offensive_archetype": 486,
+      "available_defensive_role": 486,
+      "available_player_role": 486,
+      "crosswalk_rows": 0,
+      "independent_matches": 486,
+      "independent_per36_supported": 486,
+      "independent_shooting_mix_supported": 485,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 386,
+      "prior_and_current_1000_minutes": 215,
+      "prior_year_defensive_role_available": 386,
+      "max_component_rounding_gap": 1.7763568394e-15
+    },
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2018,
+      "rows": 540,
+      "unique_nba_ids": 540,
+      "available_LEBRON": 540,
+      "available_O-LEBRON": 540,
+      "available_D-LEBRON": 540,
+      "available_WAR": 540,
+      "available_totMin": 540,
+      "available_net_pts_games": 540,
+      "available_tTmPoss": 540,
+      "available_Age": 540,
+      "available_position": 540,
+      "available_offensive_archetype": 540,
+      "available_defensive_role": 540,
+      "available_player_role": 540,
+      "crosswalk_rows": 0,
+      "independent_matches": 540,
+      "independent_per36_supported": 540,
+      "independent_shooting_mix_supported": 537,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 392,
+      "prior_and_current_1000_minutes": 208,
+      "prior_year_defensive_role_available": 392,
+      "max_component_rounding_gap": 1.609823385706e-15
+    },
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2019,
+      "rows": 530,
+      "unique_nba_ids": 530,
+      "available_LEBRON": 530,
+      "available_O-LEBRON": 530,
+      "available_D-LEBRON": 530,
+      "available_WAR": 530,
+      "available_totMin": 530,
+      "available_net_pts_games": 530,
+      "available_tTmPoss": 530,
+      "available_Age": 530,
+      "available_position": 530,
+      "available_offensive_archetype": 530,
+      "available_defensive_role": 530,
+      "available_player_role": 530,
+      "crosswalk_rows": 0,
+      "independent_matches": 530,
+      "independent_per36_supported": 530,
+      "independent_shooting_mix_supported": 526,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 2,
+      "prior_year_nba_id_matches": 412,
+      "prior_and_current_1000_minutes": 206,
+      "prior_year_defensive_role_available": 412,
+      "max_component_rounding_gap": 1.110223024625e-15
+    },
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2020,
+      "rows": 529,
+      "unique_nba_ids": 529,
+      "available_LEBRON": 529,
+      "available_O-LEBRON": 529,
+      "available_D-LEBRON": 529,
+      "available_WAR": 529,
+      "available_totMin": 529,
+      "available_net_pts_games": 529,
+      "available_tTmPoss": 529,
+      "available_Age": 529,
+      "available_position": 529,
+      "available_offensive_archetype": 529,
+      "available_defensive_role": 529,
+      "available_player_role": 529,
+      "crosswalk_rows": 0,
+      "independent_matches": 529,
+      "independent_per36_supported": 529,
+      "independent_shooting_mix_supported": 527,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 400,
+      "prior_and_current_1000_minutes": 189,
+      "prior_year_defensive_role_available": 400,
+      "max_component_rounding_gap": 1.609823385706e-15
+    },
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2021,
+      "rows": 540,
+      "unique_nba_ids": 540,
+      "available_LEBRON": 540,
+      "available_O-LEBRON": 540,
+      "available_D-LEBRON": 540,
+      "available_WAR": 540,
+      "available_totMin": 540,
+      "available_net_pts_games": 540,
+      "available_tTmPoss": 540,
+      "available_Age": 540,
+      "available_position": 540,
+      "available_offensive_archetype": 540,
+      "available_defensive_role": 540,
+      "available_player_role": 540,
+      "crosswalk_rows": 0,
+      "independent_matches": 540,
+      "independent_per36_supported": 540,
+      "independent_shooting_mix_supported": 539,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 435,
+      "prior_and_current_1000_minutes": 182,
+      "prior_year_defensive_role_available": 435,
+      "max_component_rounding_gap": 1.887379141863e-15
+    },
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2022,
+      "rows": 605,
+      "unique_nba_ids": 605,
+      "available_LEBRON": 605,
+      "available_O-LEBRON": 605,
+      "available_D-LEBRON": 605,
+      "available_WAR": 605,
+      "available_totMin": 605,
+      "available_net_pts_games": 605,
+      "available_tTmPoss": 605,
+      "available_Age": 605,
+      "available_position": 605,
+      "available_offensive_archetype": 605,
+      "available_defensive_role": 605,
+      "available_player_role": 605,
+      "crosswalk_rows": 0,
+      "independent_matches": 605,
+      "independent_per36_supported": 605,
+      "independent_shooting_mix_supported": 596,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 450,
+      "prior_and_current_1000_minutes": 191,
+      "prior_year_defensive_role_available": 450,
+      "max_component_rounding_gap": 1.554312234475e-15
+    },
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2023,
+      "rows": 539,
+      "unique_nba_ids": 539,
+      "available_LEBRON": 539,
+      "available_O-LEBRON": 539,
+      "available_D-LEBRON": 539,
+      "available_WAR": 539,
+      "available_totMin": 539,
+      "available_net_pts_games": 539,
+      "available_tTmPoss": 539,
+      "available_Age": 539,
+      "available_position": 539,
+      "available_offensive_archetype": 539,
+      "available_defensive_role": 539,
+      "available_player_role": 539,
+      "crosswalk_rows": 0,
+      "independent_matches": 539,
+      "independent_per36_supported": 539,
+      "independent_shooting_mix_supported": 537,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 433,
+      "prior_and_current_1000_minutes": 200,
+      "prior_year_defensive_role_available": 433,
+      "max_component_rounding_gap": 2.6645352591e-15
+    },
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2024,
+      "rows": 572,
+      "unique_nba_ids": 572,
+      "available_LEBRON": 572,
+      "available_O-LEBRON": 572,
+      "available_D-LEBRON": 572,
+      "available_WAR": 572,
+      "available_totMin": 572,
+      "available_net_pts_games": 572,
+      "available_tTmPoss": 572,
+      "available_Age": 572,
+      "available_position": 572,
+      "available_offensive_archetype": 572,
+      "available_defensive_role": 572,
+      "available_player_role": 572,
+      "crosswalk_rows": 1,
+      "independent_matches": 572,
+      "independent_per36_supported": 572,
+      "independent_shooting_mix_supported": 568,
+      "unequal_games": 1,
+      "material_exposure_disagreements": 19,
+      "prior_year_nba_id_matches": 450,
+      "prior_and_current_1000_minutes": 209,
+      "prior_year_defensive_role_available": 450,
+      "max_component_rounding_gap": 1.33226762955e-15
+    },
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2025,
+      "rows": 569,
+      "unique_nba_ids": 569,
+      "available_LEBRON": 569,
+      "available_O-LEBRON": 569,
+      "available_D-LEBRON": 569,
+      "available_WAR": 569,
+      "available_totMin": 569,
+      "available_net_pts_games": 569,
+      "available_tTmPoss": 569,
+      "available_Age": 569,
+      "available_position": 569,
+      "available_offensive_archetype": 569,
+      "available_defensive_role": 569,
+      "available_player_role": 569,
+      "crosswalk_rows": 0,
+      "independent_matches": 569,
+      "independent_per36_supported": 569,
+      "independent_shooting_mix_supported": 566,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 447,
+      "prior_and_current_1000_minutes": 201,
+      "prior_year_defensive_role_available": 447,
+      "max_component_rounding_gap": 1.00000052683e-09
+    },
+    {
+      "scope": "all_provider_rows",
+      "season_end": 2026,
+      "rows": 582,
+      "unique_nba_ids": 582,
+      "available_LEBRON": 582,
+      "available_O-LEBRON": 582,
+      "available_D-LEBRON": 582,
+      "available_WAR": 582,
+      "available_totMin": 582,
+      "available_net_pts_games": 582,
+      "available_tTmPoss": 582,
+      "available_Age": 582,
+      "available_position": 582,
+      "available_offensive_archetype": 582,
+      "available_defensive_role": 582,
+      "available_player_role": 582,
+      "crosswalk_rows": 0,
+      "independent_matches": 582,
+      "independent_per36_supported": 582,
+      "independent_shooting_mix_supported": 582,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 464,
+      "prior_and_current_1000_minutes": 190,
+      "prior_year_defensive_role_available": 464,
+      "max_component_rounding_gap": 1.00000052683e-09
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2010,
+      "rows": 245,
+      "unique_nba_ids": 245,
+      "available_LEBRON": 245,
+      "available_O-LEBRON": 245,
+      "available_D-LEBRON": 245,
+      "available_WAR": 245,
+      "available_totMin": 245,
+      "available_net_pts_games": 245,
+      "available_tTmPoss": 245,
+      "available_Age": 245,
+      "available_position": 245,
+      "available_offensive_archetype": 245,
+      "available_defensive_role": 0,
+      "available_player_role": 0,
+      "crosswalk_rows": 0,
+      "independent_matches": 245,
+      "independent_per36_supported": 245,
+      "independent_shooting_mix_supported": 245,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 0,
+      "prior_and_current_1000_minutes": 0,
+      "prior_year_defensive_role_available": 0,
+      "max_component_rounding_gap": 0.01
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2011,
+      "rows": 244,
+      "unique_nba_ids": 244,
+      "available_LEBRON": 244,
+      "available_O-LEBRON": 244,
+      "available_D-LEBRON": 244,
+      "available_WAR": 244,
+      "available_totMin": 244,
+      "available_net_pts_games": 244,
+      "available_tTmPoss": 244,
+      "available_Age": 244,
+      "available_position": 244,
+      "available_offensive_archetype": 244,
+      "available_defensive_role": 0,
+      "available_player_role": 0,
+      "crosswalk_rows": 0,
+      "independent_matches": 244,
+      "independent_per36_supported": 244,
+      "independent_shooting_mix_supported": 244,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 223,
+      "prior_and_current_1000_minutes": 189,
+      "prior_year_defensive_role_available": 0,
+      "max_component_rounding_gap": 0.01
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2012,
+      "rows": 227,
+      "unique_nba_ids": 227,
+      "available_LEBRON": 227,
+      "available_O-LEBRON": 227,
+      "available_D-LEBRON": 227,
+      "available_WAR": 227,
+      "available_totMin": 227,
+      "available_net_pts_games": 227,
+      "available_tTmPoss": 227,
+      "available_Age": 227,
+      "available_position": 227,
+      "available_offensive_archetype": 227,
+      "available_defensive_role": 0,
+      "available_player_role": 0,
+      "crosswalk_rows": 0,
+      "independent_matches": 227,
+      "independent_per36_supported": 227,
+      "independent_shooting_mix_supported": 227,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 198,
+      "prior_and_current_1000_minutes": 170,
+      "prior_year_defensive_role_available": 0,
+      "max_component_rounding_gap": 0.01
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2013,
+      "rows": 258,
+      "unique_nba_ids": 258,
+      "available_LEBRON": 258,
+      "available_O-LEBRON": 258,
+      "available_D-LEBRON": 258,
+      "available_WAR": 258,
+      "available_totMin": 258,
+      "available_net_pts_games": 258,
+      "available_tTmPoss": 258,
+      "available_Age": 258,
+      "available_position": 258,
+      "available_offensive_archetype": 258,
+      "available_defensive_role": 0,
+      "available_player_role": 0,
+      "crosswalk_rows": 0,
+      "independent_matches": 258,
+      "independent_per36_supported": 258,
+      "independent_shooting_mix_supported": 258,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 230,
+      "prior_and_current_1000_minutes": 180,
+      "prior_year_defensive_role_available": 0,
+      "max_component_rounding_gap": 0.01
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2014,
+      "rows": 259,
+      "unique_nba_ids": 259,
+      "available_LEBRON": 259,
+      "available_O-LEBRON": 259,
+      "available_D-LEBRON": 259,
+      "available_WAR": 259,
+      "available_totMin": 259,
+      "available_net_pts_games": 259,
+      "available_tTmPoss": 259,
+      "available_Age": 259,
+      "available_position": 259,
+      "available_offensive_archetype": 259,
+      "available_defensive_role": 259,
+      "available_player_role": 259,
+      "crosswalk_rows": 0,
+      "independent_matches": 259,
+      "independent_per36_supported": 259,
+      "independent_shooting_mix_supported": 259,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 233,
+      "prior_and_current_1000_minutes": 192,
+      "prior_year_defensive_role_available": 0,
+      "max_component_rounding_gap": 1.33226762955e-15
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2015,
+      "rows": 274,
+      "unique_nba_ids": 274,
+      "available_LEBRON": 274,
+      "available_O-LEBRON": 274,
+      "available_D-LEBRON": 274,
+      "available_WAR": 274,
+      "available_totMin": 274,
+      "available_net_pts_games": 274,
+      "available_tTmPoss": 274,
+      "available_Age": 274,
+      "available_position": 274,
+      "available_offensive_archetype": 274,
+      "available_defensive_role": 274,
+      "available_player_role": 274,
+      "crosswalk_rows": 0,
+      "independent_matches": 274,
+      "independent_per36_supported": 274,
+      "independent_shooting_mix_supported": 274,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 251,
+      "prior_and_current_1000_minutes": 205,
+      "prior_year_defensive_role_available": 251,
+      "max_component_rounding_gap": 1.554312234475e-15
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2016,
+      "rows": 274,
+      "unique_nba_ids": 274,
+      "available_LEBRON": 274,
+      "available_O-LEBRON": 274,
+      "available_D-LEBRON": 274,
+      "available_WAR": 274,
+      "available_totMin": 274,
+      "available_net_pts_games": 274,
+      "available_tTmPoss": 274,
+      "available_Age": 274,
+      "available_position": 274,
+      "available_offensive_archetype": 274,
+      "available_defensive_role": 274,
+      "available_player_role": 274,
+      "crosswalk_rows": 0,
+      "independent_matches": 274,
+      "independent_per36_supported": 274,
+      "independent_shooting_mix_supported": 274,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 252,
+      "prior_and_current_1000_minutes": 211,
+      "prior_year_defensive_role_available": 252,
+      "max_component_rounding_gap": 1.7763568394e-15
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2017,
+      "rows": 282,
+      "unique_nba_ids": 282,
+      "available_LEBRON": 282,
+      "available_O-LEBRON": 282,
+      "available_D-LEBRON": 282,
+      "available_WAR": 282,
+      "available_totMin": 282,
+      "available_net_pts_games": 282,
+      "available_tTmPoss": 282,
+      "available_Age": 282,
+      "available_position": 282,
+      "available_offensive_archetype": 282,
+      "available_defensive_role": 282,
+      "available_player_role": 282,
+      "crosswalk_rows": 0,
+      "independent_matches": 282,
+      "independent_per36_supported": 282,
+      "independent_shooting_mix_supported": 282,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 256,
+      "prior_and_current_1000_minutes": 215,
+      "prior_year_defensive_role_available": 256,
+      "max_component_rounding_gap": 1.7763568394e-15
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2018,
+      "rows": 275,
+      "unique_nba_ids": 275,
+      "available_LEBRON": 275,
+      "available_O-LEBRON": 275,
+      "available_D-LEBRON": 275,
+      "available_WAR": 275,
+      "available_totMin": 275,
+      "available_net_pts_games": 275,
+      "available_tTmPoss": 275,
+      "available_Age": 275,
+      "available_position": 275,
+      "available_offensive_archetype": 275,
+      "available_defensive_role": 275,
+      "available_player_role": 275,
+      "crosswalk_rows": 0,
+      "independent_matches": 275,
+      "independent_per36_supported": 275,
+      "independent_shooting_mix_supported": 275,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 247,
+      "prior_and_current_1000_minutes": 208,
+      "prior_year_defensive_role_available": 247,
+      "max_component_rounding_gap": 1.609823385706e-15
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2019,
+      "rows": 276,
+      "unique_nba_ids": 276,
+      "available_LEBRON": 276,
+      "available_O-LEBRON": 276,
+      "available_D-LEBRON": 276,
+      "available_WAR": 276,
+      "available_totMin": 276,
+      "available_net_pts_games": 276,
+      "available_tTmPoss": 276,
+      "available_Age": 276,
+      "available_position": 276,
+      "available_offensive_archetype": 276,
+      "available_defensive_role": 276,
+      "available_player_role": 276,
+      "crosswalk_rows": 0,
+      "independent_matches": 276,
+      "independent_per36_supported": 276,
+      "independent_shooting_mix_supported": 276,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 1,
+      "prior_year_nba_id_matches": 254,
+      "prior_and_current_1000_minutes": 206,
+      "prior_year_defensive_role_available": 254,
+      "max_component_rounding_gap": 1.110223024625e-15
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2020,
+      "rows": 246,
+      "unique_nba_ids": 246,
+      "available_LEBRON": 246,
+      "available_O-LEBRON": 246,
+      "available_D-LEBRON": 246,
+      "available_WAR": 246,
+      "available_totMin": 246,
+      "available_net_pts_games": 246,
+      "available_tTmPoss": 246,
+      "available_Age": 246,
+      "available_position": 246,
+      "available_offensive_archetype": 246,
+      "available_defensive_role": 246,
+      "available_player_role": 246,
+      "crosswalk_rows": 0,
+      "independent_matches": 246,
+      "independent_per36_supported": 246,
+      "independent_shooting_mix_supported": 246,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 221,
+      "prior_and_current_1000_minutes": 189,
+      "prior_year_defensive_role_available": 221,
+      "max_component_rounding_gap": 1.609823385706e-15
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2021,
+      "rows": 251,
+      "unique_nba_ids": 251,
+      "available_LEBRON": 251,
+      "available_O-LEBRON": 251,
+      "available_D-LEBRON": 251,
+      "available_WAR": 251,
+      "available_totMin": 251,
+      "available_net_pts_games": 251,
+      "available_tTmPoss": 251,
+      "available_Age": 251,
+      "available_position": 251,
+      "available_offensive_archetype": 251,
+      "available_defensive_role": 251,
+      "available_player_role": 251,
+      "crosswalk_rows": 0,
+      "independent_matches": 251,
+      "independent_per36_supported": 251,
+      "independent_shooting_mix_supported": 251,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 228,
+      "prior_and_current_1000_minutes": 182,
+      "prior_year_defensive_role_available": 228,
+      "max_component_rounding_gap": 1.887379141863e-15
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2022,
+      "rows": 272,
+      "unique_nba_ids": 272,
+      "available_LEBRON": 272,
+      "available_O-LEBRON": 272,
+      "available_D-LEBRON": 272,
+      "available_WAR": 272,
+      "available_totMin": 272,
+      "available_net_pts_games": 272,
+      "available_tTmPoss": 272,
+      "available_Age": 272,
+      "available_position": 272,
+      "available_offensive_archetype": 272,
+      "available_defensive_role": 272,
+      "available_player_role": 272,
+      "crosswalk_rows": 0,
+      "independent_matches": 272,
+      "independent_per36_supported": 272,
+      "independent_shooting_mix_supported": 272,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 250,
+      "prior_and_current_1000_minutes": 191,
+      "prior_year_defensive_role_available": 250,
+      "max_component_rounding_gap": 1.554312234475e-15
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2023,
+      "rows": 263,
+      "unique_nba_ids": 263,
+      "available_LEBRON": 263,
+      "available_O-LEBRON": 263,
+      "available_D-LEBRON": 263,
+      "available_WAR": 263,
+      "available_totMin": 263,
+      "available_net_pts_games": 263,
+      "available_tTmPoss": 263,
+      "available_Age": 263,
+      "available_position": 263,
+      "available_offensive_archetype": 263,
+      "available_defensive_role": 263,
+      "available_player_role": 263,
+      "crosswalk_rows": 0,
+      "independent_matches": 263,
+      "independent_per36_supported": 263,
+      "independent_shooting_mix_supported": 263,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 242,
+      "prior_and_current_1000_minutes": 200,
+      "prior_year_defensive_role_available": 242,
+      "max_component_rounding_gap": 2.6645352591e-15
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2024,
+      "rows": 266,
+      "unique_nba_ids": 266,
+      "available_LEBRON": 266,
+      "available_O-LEBRON": 266,
+      "available_D-LEBRON": 266,
+      "available_WAR": 266,
+      "available_totMin": 266,
+      "available_net_pts_games": 266,
+      "available_tTmPoss": 266,
+      "available_Age": 266,
+      "available_position": 266,
+      "available_offensive_archetype": 266,
+      "available_defensive_role": 266,
+      "available_player_role": 266,
+      "crosswalk_rows": 0,
+      "independent_matches": 266,
+      "independent_per36_supported": 266,
+      "independent_shooting_mix_supported": 266,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 13,
+      "prior_year_nba_id_matches": 242,
+      "prior_and_current_1000_minutes": 209,
+      "prior_year_defensive_role_available": 242,
+      "max_component_rounding_gap": 1.33226762955e-15
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2025,
+      "rows": 270,
+      "unique_nba_ids": 270,
+      "available_LEBRON": 270,
+      "available_O-LEBRON": 270,
+      "available_D-LEBRON": 270,
+      "available_WAR": 270,
+      "available_totMin": 270,
+      "available_net_pts_games": 270,
+      "available_tTmPoss": 270,
+      "available_Age": 270,
+      "available_position": 270,
+      "available_offensive_archetype": 270,
+      "available_defensive_role": 270,
+      "available_player_role": 270,
+      "crosswalk_rows": 0,
+      "independent_matches": 270,
+      "independent_per36_supported": 270,
+      "independent_shooting_mix_supported": 270,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 242,
+      "prior_and_current_1000_minutes": 201,
+      "prior_year_defensive_role_available": 242,
+      "max_component_rounding_gap": 1.00000052683e-09
+    },
+    {
+      "scope": "provider_minutes_ge_1000",
+      "season_end": 2026,
+      "rows": 279,
+      "unique_nba_ids": 279,
+      "available_LEBRON": 279,
+      "available_O-LEBRON": 279,
+      "available_D-LEBRON": 279,
+      "available_WAR": 279,
+      "available_totMin": 279,
+      "available_net_pts_games": 279,
+      "available_tTmPoss": 279,
+      "available_Age": 279,
+      "available_position": 279,
+      "available_offensive_archetype": 279,
+      "available_defensive_role": 279,
+      "available_player_role": 279,
+      "crosswalk_rows": 0,
+      "independent_matches": 279,
+      "independent_per36_supported": 279,
+      "independent_shooting_mix_supported": 279,
+      "unequal_games": 0,
+      "material_exposure_disagreements": 0,
+      "prior_year_nba_id_matches": 252,
+      "prior_and_current_1000_minutes": 190,
+      "prior_year_defensive_role_available": 252,
+      "max_component_rounding_gap": 1.00000052683e-09
+    }
+  ],
+  "independent_box_by_year": [
+    {
+      "season_end": 2010,
+      "rows": 442,
+      "available_pts": 442,
+      "available_ast": 442,
+      "available_orb": 442,
+      "available_drb": 442,
+      "available_trb": 442,
+      "available_fg": 442,
+      "available_fga": 442,
+      "available_fg3": 442,
+      "available_fg3a": 442,
+      "available_ft": 442,
+      "available_fta": 442,
+      "available_tov": 442,
+      "available_mp": 442,
+      "available_games": 442,
+      "zero_minutes": 1,
+      "missing_minutes": 0,
+      "zero_fga": 2,
+      "missing_fga": 0,
+      "per36_supported": 441,
+      "shooting_mix_supported": 440,
+      "minutes_ge_1000": 252
+    },
+    {
+      "season_end": 2011,
+      "rows": 452,
+      "available_pts": 452,
+      "available_ast": 452,
+      "available_orb": 452,
+      "available_drb": 452,
+      "available_trb": 452,
+      "available_fg": 452,
+      "available_fga": 452,
+      "available_fg3": 452,
+      "available_fg3a": 452,
+      "available_ft": 452,
+      "available_fta": 452,
+      "available_tov": 452,
+      "available_mp": 452,
+      "available_games": 452,
+      "zero_minutes": 0,
+      "missing_minutes": 0,
+      "zero_fga": 3,
+      "missing_fga": 0,
+      "per36_supported": 452,
+      "shooting_mix_supported": 449,
+      "minutes_ge_1000": 255
+    },
+    {
+      "season_end": 2012,
+      "rows": 478,
+      "available_pts": 478,
+      "available_ast": 478,
+      "available_orb": 478,
+      "available_drb": 478,
+      "available_trb": 478,
+      "available_fg": 478,
+      "available_fga": 478,
+      "available_fg3": 478,
+      "available_fg3a": 478,
+      "available_ft": 478,
+      "available_fta": 478,
+      "available_tov": 478,
+      "available_mp": 478,
+      "available_games": 478,
+      "zero_minutes": 0,
+      "missing_minutes": 0,
+      "zero_fga": 0,
+      "missing_fga": 0,
+      "per36_supported": 478,
+      "shooting_mix_supported": 478,
+      "minutes_ge_1000": 227
+    },
+    {
+      "season_end": 2013,
+      "rows": 469,
+      "available_pts": 469,
+      "available_ast": 469,
+      "available_orb": 469,
+      "available_drb": 469,
+      "available_trb": 469,
+      "available_fg": 469,
+      "available_fga": 469,
+      "available_fg3": 469,
+      "available_fg3a": 469,
+      "available_ft": 469,
+      "available_fta": 469,
+      "available_tov": 469,
+      "available_mp": 469,
+      "available_games": 469,
+      "zero_minutes": 1,
+      "missing_minutes": 0,
+      "zero_fga": 2,
+      "missing_fga": 0,
+      "per36_supported": 468,
+      "shooting_mix_supported": 467,
+      "minutes_ge_1000": 263
+    },
+    {
+      "season_end": 2014,
+      "rows": 482,
+      "available_pts": 482,
+      "available_ast": 482,
+      "available_orb": 482,
+      "available_drb": 482,
+      "available_trb": 482,
+      "available_fg": 482,
+      "available_fga": 482,
+      "available_fg3": 482,
+      "available_fg3a": 482,
+      "available_ft": 482,
+      "available_fta": 482,
+      "available_tov": 482,
+      "available_mp": 482,
+      "available_games": 482,
+      "zero_minutes": 0,
+      "missing_minutes": 0,
+      "zero_fga": 2,
+      "missing_fga": 0,
+      "per36_supported": 482,
+      "shooting_mix_supported": 480,
+      "minutes_ge_1000": 259
+    },
+    {
+      "season_end": 2015,
+      "rows": 492,
+      "available_pts": 492,
+      "available_ast": 492,
+      "available_orb": 492,
+      "available_drb": 492,
+      "available_trb": 492,
+      "available_fg": 492,
+      "available_fga": 492,
+      "available_fg3": 492,
+      "available_fg3a": 492,
+      "available_ft": 492,
+      "available_fta": 492,
+      "available_tov": 492,
+      "available_mp": 492,
+      "available_games": 492,
+      "zero_minutes": 0,
+      "missing_minutes": 0,
+      "zero_fga": 2,
+      "missing_fga": 0,
+      "per36_supported": 492,
+      "shooting_mix_supported": 490,
+      "minutes_ge_1000": 274
+    },
+    {
+      "season_end": 2016,
+      "rows": 476,
+      "available_pts": 476,
+      "available_ast": 476,
+      "available_orb": 476,
+      "available_drb": 476,
+      "available_trb": 476,
+      "available_fg": 476,
+      "available_fga": 476,
+      "available_fg3": 476,
+      "available_fg3a": 476,
+      "available_ft": 476,
+      "available_fta": 476,
+      "available_tov": 476,
+      "available_mp": 476,
+      "available_games": 476,
+      "zero_minutes": 0,
+      "missing_minutes": 0,
+      "zero_fga": 1,
+      "missing_fga": 0,
+      "per36_supported": 476,
+      "shooting_mix_supported": 475,
+      "minutes_ge_1000": 274
+    },
+    {
+      "season_end": 2017,
+      "rows": 486,
+      "available_pts": 486,
+      "available_ast": 486,
+      "available_orb": 486,
+      "available_drb": 486,
+      "available_trb": 486,
+      "available_fg": 486,
+      "available_fga": 486,
+      "available_fg3": 486,
+      "available_fg3a": 486,
+      "available_ft": 486,
+      "available_fta": 486,
+      "available_tov": 486,
+      "available_mp": 486,
+      "available_games": 486,
+      "zero_minutes": 0,
+      "missing_minutes": 0,
+      "zero_fga": 1,
+      "missing_fga": 0,
+      "per36_supported": 486,
+      "shooting_mix_supported": 485,
+      "minutes_ge_1000": 282
+    },
+    {
+      "season_end": 2018,
+      "rows": 540,
+      "available_pts": 540,
+      "available_ast": 540,
+      "available_orb": 540,
+      "available_drb": 540,
+      "available_trb": 540,
+      "available_fg": 540,
+      "available_fga": 540,
+      "available_fg3": 540,
+      "available_fg3a": 540,
+      "available_ft": 540,
+      "available_fta": 540,
+      "available_tov": 540,
+      "available_mp": 540,
+      "available_games": 540,
+      "zero_minutes": 0,
+      "missing_minutes": 0,
+      "zero_fga": 3,
+      "missing_fga": 0,
+      "per36_supported": 540,
+      "shooting_mix_supported": 537,
+      "minutes_ge_1000": 275
+    },
+    {
+      "season_end": 2019,
+      "rows": 530,
+      "available_pts": 530,
+      "available_ast": 530,
+      "available_orb": 530,
+      "available_drb": 530,
+      "available_trb": 530,
+      "available_fg": 530,
+      "available_fga": 530,
+      "available_fg3": 530,
+      "available_fg3a": 530,
+      "available_ft": 530,
+      "available_fta": 530,
+      "available_tov": 530,
+      "available_mp": 530,
+      "available_games": 530,
+      "zero_minutes": 0,
+      "missing_minutes": 0,
+      "zero_fga": 4,
+      "missing_fga": 0,
+      "per36_supported": 530,
+      "shooting_mix_supported": 526,
+      "minutes_ge_1000": 276
+    },
+    {
+      "season_end": 2020,
+      "rows": 529,
+      "available_pts": 529,
+      "available_ast": 529,
+      "available_orb": 529,
+      "available_drb": 529,
+      "available_trb": 529,
+      "available_fg": 529,
+      "available_fga": 529,
+      "available_fg3": 529,
+      "available_fg3a": 529,
+      "available_ft": 529,
+      "available_fta": 529,
+      "available_tov": 529,
+      "available_mp": 529,
+      "available_games": 529,
+      "zero_minutes": 0,
+      "missing_minutes": 0,
+      "zero_fga": 2,
+      "missing_fga": 0,
+      "per36_supported": 529,
+      "shooting_mix_supported": 527,
+      "minutes_ge_1000": 246
+    },
+    {
+      "season_end": 2021,
+      "rows": 540,
+      "available_pts": 540,
+      "available_ast": 540,
+      "available_orb": 540,
+      "available_drb": 540,
+      "available_trb": 540,
+      "available_fg": 540,
+      "available_fga": 540,
+      "available_fg3": 540,
+      "available_fg3a": 540,
+      "available_ft": 540,
+      "available_fta": 540,
+      "available_tov": 540,
+      "available_mp": 540,
+      "available_games": 540,
+      "zero_minutes": 0,
+      "missing_minutes": 0,
+      "zero_fga": 1,
+      "missing_fga": 0,
+      "per36_supported": 540,
+      "shooting_mix_supported": 539,
+      "minutes_ge_1000": 251
+    },
+    {
+      "season_end": 2022,
+      "rows": 605,
+      "available_pts": 605,
+      "available_ast": 605,
+      "available_orb": 605,
+      "available_drb": 605,
+      "available_trb": 605,
+      "available_fg": 605,
+      "available_fga": 605,
+      "available_fg3": 605,
+      "available_fg3a": 605,
+      "available_ft": 605,
+      "available_fta": 605,
+      "available_tov": 605,
+      "available_mp": 605,
+      "available_games": 605,
+      "zero_minutes": 0,
+      "missing_minutes": 0,
+      "zero_fga": 9,
+      "missing_fga": 0,
+      "per36_supported": 605,
+      "shooting_mix_supported": 596,
+      "minutes_ge_1000": 272
+    },
+    {
+      "season_end": 2023,
+      "rows": 539,
+      "available_pts": 539,
+      "available_ast": 539,
+      "available_orb": 539,
+      "available_drb": 539,
+      "available_trb": 539,
+      "available_fg": 539,
+      "available_fga": 539,
+      "available_fg3": 539,
+      "available_fg3a": 539,
+      "available_ft": 539,
+      "available_fta": 539,
+      "available_tov": 539,
+      "available_mp": 539,
+      "available_games": 539,
+      "zero_minutes": 0,
+      "missing_minutes": 0,
+      "zero_fga": 2,
+      "missing_fga": 0,
+      "per36_supported": 539,
+      "shooting_mix_supported": 537,
+      "minutes_ge_1000": 263
+    },
+    {
+      "season_end": 2024,
+      "rows": 572,
+      "available_pts": 572,
+      "available_ast": 572,
+      "available_orb": 572,
+      "available_drb": 572,
+      "available_trb": 572,
+      "available_fg": 572,
+      "available_fga": 572,
+      "available_fg3": 572,
+      "available_fg3a": 572,
+      "available_ft": 572,
+      "available_fta": 572,
+      "available_tov": 572,
+      "available_mp": 572,
+      "available_games": 572,
+      "zero_minutes": 0,
+      "missing_minutes": 0,
+      "zero_fga": 4,
+      "missing_fga": 0,
+      "per36_supported": 572,
+      "shooting_mix_supported": 568,
+      "minutes_ge_1000": 266
+    },
+    {
+      "season_end": 2025,
+      "rows": 569,
+      "available_pts": 569,
+      "available_ast": 569,
+      "available_orb": 569,
+      "available_drb": 569,
+      "available_trb": 569,
+      "available_fg": 569,
+      "available_fga": 569,
+      "available_fg3": 569,
+      "available_fg3a": 569,
+      "available_ft": 569,
+      "available_fta": 569,
+      "available_tov": 569,
+      "available_mp": 569,
+      "available_games": 569,
+      "zero_minutes": 0,
+      "missing_minutes": 0,
+      "zero_fga": 3,
+      "missing_fga": 0,
+      "per36_supported": 569,
+      "shooting_mix_supported": 566,
+      "minutes_ge_1000": 270
+    },
+    {
+      "season_end": 2026,
+      "rows": 582,
+      "available_pts": 582,
+      "available_ast": 582,
+      "available_orb": 582,
+      "available_drb": 582,
+      "available_trb": 582,
+      "available_fg": 582,
+      "available_fga": 582,
+      "available_fg3": 582,
+      "available_fg3a": 582,
+      "available_ft": 582,
+      "available_fta": 582,
+      "available_tov": 582,
+      "available_mp": 582,
+      "available_games": 582,
+      "zero_minutes": 0,
+      "missing_minutes": 0,
+      "zero_fga": 0,
+      "missing_fga": 0,
+      "per36_supported": 582,
+      "shooting_mix_supported": 582,
+      "minutes_ge_1000": 279
+    }
+  ],
+  "independent_participation_coverage": [
+    {
+      "season_end": 2010,
+      "provider_rows": 428,
+      "participation_rows": 442,
+      "participation_without_provider": 14,
+      "provider_without_participation": 0
+    },
+    {
+      "season_end": 2011,
+      "provider_rows": 434,
+      "participation_rows": 452,
+      "participation_without_provider": 18,
+      "provider_without_participation": 0
+    },
+    {
+      "season_end": 2012,
+      "provider_rows": 474,
+      "participation_rows": 478,
+      "participation_without_provider": 4,
+      "provider_without_participation": 0
+    },
+    {
+      "season_end": 2013,
+      "provider_rows": 455,
+      "participation_rows": 469,
+      "participation_without_provider": 14,
+      "provider_without_participation": 0
+    },
+    {
+      "season_end": 2014,
+      "provider_rows": 482,
+      "participation_rows": 482,
+      "participation_without_provider": 0,
+      "provider_without_participation": 0
+    },
+    {
+      "season_end": 2015,
+      "provider_rows": 492,
+      "participation_rows": 492,
+      "participation_without_provider": 0,
+      "provider_without_participation": 0
+    },
+    {
+      "season_end": 2016,
+      "provider_rows": 476,
+      "participation_rows": 476,
+      "participation_without_provider": 0,
+      "provider_without_participation": 0
+    },
+    {
+      "season_end": 2017,
+      "provider_rows": 486,
+      "participation_rows": 486,
+      "participation_without_provider": 0,
+      "provider_without_participation": 0
+    },
+    {
+      "season_end": 2018,
+      "provider_rows": 540,
+      "participation_rows": 540,
+      "participation_without_provider": 0,
+      "provider_without_participation": 0
+    },
+    {
+      "season_end": 2019,
+      "provider_rows": 530,
+      "participation_rows": 530,
+      "participation_without_provider": 0,
+      "provider_without_participation": 0
+    },
+    {
+      "season_end": 2020,
+      "provider_rows": 529,
+      "participation_rows": 529,
+      "participation_without_provider": 0,
+      "provider_without_participation": 0
+    },
+    {
+      "season_end": 2021,
+      "provider_rows": 540,
+      "participation_rows": 540,
+      "participation_without_provider": 0,
+      "provider_without_participation": 0
+    },
+    {
+      "season_end": 2022,
+      "provider_rows": 605,
+      "participation_rows": 605,
+      "participation_without_provider": 0,
+      "provider_without_participation": 0
+    },
+    {
+      "season_end": 2023,
+      "provider_rows": 539,
+      "participation_rows": 539,
+      "participation_without_provider": 0,
+      "provider_without_participation": 0
+    },
+    {
+      "season_end": 2024,
+      "provider_rows": 572,
+      "participation_rows": 572,
+      "participation_without_provider": 0,
+      "provider_without_participation": 0
+    },
+    {
+      "season_end": 2025,
+      "provider_rows": 569,
+      "participation_rows": 569,
+      "participation_without_provider": 0,
+      "provider_without_participation": 0
+    },
+    {
+      "season_end": 2026,
+      "provider_rows": 582,
+      "participation_rows": 582,
+      "participation_without_provider": 0,
+      "provider_without_participation": 0
+    }
+  ],
+  "category_counts": [
+    {
+      "season_end": 2010,
+      "field": "defensive_role",
+      "category": "MISSING",
+      "n": 428
+    },
+    {
+      "season_end": 2010,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 57
+    },
+    {
+      "season_end": 2010,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 54
+    },
+    {
+      "season_end": 2010,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 25
+    },
+    {
+      "season_end": 2010,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 13
+    },
+    {
+      "season_end": 2010,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 79
+    },
+    {
+      "season_end": 2010,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 26
+    },
+    {
+      "season_end": 2010,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 13
+    },
+    {
+      "season_end": 2010,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 42
+    },
+    {
+      "season_end": 2010,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 60
+    },
+    {
+      "season_end": 2010,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 44
+    },
+    {
+      "season_end": 2010,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 15
+    },
+    {
+      "season_end": 2010,
+      "field": "player_role",
+      "category": "MISSING",
+      "n": 428
+    },
+    {
+      "season_end": 2010,
+      "field": "position",
+      "category": "C",
+      "n": 90
+    },
+    {
+      "season_end": 2010,
+      "field": "position",
+      "category": "PF",
+      "n": 84
+    },
+    {
+      "season_end": 2010,
+      "field": "position",
+      "category": "PG",
+      "n": 87
+    },
+    {
+      "season_end": 2010,
+      "field": "position",
+      "category": "SF",
+      "n": 86
+    },
+    {
+      "season_end": 2010,
+      "field": "position",
+      "category": "SG",
+      "n": 81
+    },
+    {
+      "season_end": 2011,
+      "field": "defensive_role",
+      "category": "MISSING",
+      "n": 434
+    },
+    {
+      "season_end": 2011,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 56
+    },
+    {
+      "season_end": 2011,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 62
+    },
+    {
+      "season_end": 2011,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 23
+    },
+    {
+      "season_end": 2011,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 17
+    },
+    {
+      "season_end": 2011,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 73
+    },
+    {
+      "season_end": 2011,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 31
+    },
+    {
+      "season_end": 2011,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 17
+    },
+    {
+      "season_end": 2011,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 30
+    },
+    {
+      "season_end": 2011,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 53
+    },
+    {
+      "season_end": 2011,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 47
+    },
+    {
+      "season_end": 2011,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 25
+    },
+    {
+      "season_end": 2011,
+      "field": "player_role",
+      "category": "MISSING",
+      "n": 434
+    },
+    {
+      "season_end": 2011,
+      "field": "position",
+      "category": "C",
+      "n": 100
+    },
+    {
+      "season_end": 2011,
+      "field": "position",
+      "category": "PF",
+      "n": 79
+    },
+    {
+      "season_end": 2011,
+      "field": "position",
+      "category": "PG",
+      "n": 79
+    },
+    {
+      "season_end": 2011,
+      "field": "position",
+      "category": "SF",
+      "n": 85
+    },
+    {
+      "season_end": 2011,
+      "field": "position",
+      "category": "SG",
+      "n": 91
+    },
+    {
+      "season_end": 2012,
+      "field": "defensive_role",
+      "category": "MISSING",
+      "n": 474
+    },
+    {
+      "season_end": 2012,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 58
+    },
+    {
+      "season_end": 2012,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 77
+    },
+    {
+      "season_end": 2012,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 18
+    },
+    {
+      "season_end": 2012,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 19
+    },
+    {
+      "season_end": 2012,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 77
+    },
+    {
+      "season_end": 2012,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 38
+    },
+    {
+      "season_end": 2012,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 20
+    },
+    {
+      "season_end": 2012,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 37
+    },
+    {
+      "season_end": 2012,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 57
+    },
+    {
+      "season_end": 2012,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 52
+    },
+    {
+      "season_end": 2012,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 21
+    },
+    {
+      "season_end": 2012,
+      "field": "player_role",
+      "category": "MISSING",
+      "n": 474
+    },
+    {
+      "season_end": 2012,
+      "field": "position",
+      "category": "C",
+      "n": 99
+    },
+    {
+      "season_end": 2012,
+      "field": "position",
+      "category": "PF",
+      "n": 95
+    },
+    {
+      "season_end": 2012,
+      "field": "position",
+      "category": "PG",
+      "n": 93
+    },
+    {
+      "season_end": 2012,
+      "field": "position",
+      "category": "SF",
+      "n": 93
+    },
+    {
+      "season_end": 2012,
+      "field": "position",
+      "category": "SG",
+      "n": 94
+    },
+    {
+      "season_end": 2013,
+      "field": "defensive_role",
+      "category": "MISSING",
+      "n": 455
+    },
+    {
+      "season_end": 2013,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 51
+    },
+    {
+      "season_end": 2013,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 58
+    },
+    {
+      "season_end": 2013,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 24
+    },
+    {
+      "season_end": 2013,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 19
+    },
+    {
+      "season_end": 2013,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 69
+    },
+    {
+      "season_end": 2013,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 42
+    },
+    {
+      "season_end": 2013,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 30
+    },
+    {
+      "season_end": 2013,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 42
+    },
+    {
+      "season_end": 2013,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 39
+    },
+    {
+      "season_end": 2013,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 53
+    },
+    {
+      "season_end": 2013,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 28
+    },
+    {
+      "season_end": 2013,
+      "field": "player_role",
+      "category": "MISSING",
+      "n": 455
+    },
+    {
+      "season_end": 2013,
+      "field": "position",
+      "category": "C",
+      "n": 94
+    },
+    {
+      "season_end": 2013,
+      "field": "position",
+      "category": "PF",
+      "n": 96
+    },
+    {
+      "season_end": 2013,
+      "field": "position",
+      "category": "PG",
+      "n": 80
+    },
+    {
+      "season_end": 2013,
+      "field": "position",
+      "category": "SF",
+      "n": 94
+    },
+    {
+      "season_end": 2013,
+      "field": "position",
+      "category": "SG",
+      "n": 91
+    },
+    {
+      "season_end": 2014,
+      "field": "defensive_role",
+      "category": "Anchor Big",
+      "n": 63
+    },
+    {
+      "season_end": 2014,
+      "field": "defensive_role",
+      "category": "Chaser",
+      "n": 98
+    },
+    {
+      "season_end": 2014,
+      "field": "defensive_role",
+      "category": "Helper",
+      "n": 132
+    },
+    {
+      "season_end": 2014,
+      "field": "defensive_role",
+      "category": "Low Activity",
+      "n": 20
+    },
+    {
+      "season_end": 2014,
+      "field": "defensive_role",
+      "category": "Mobile Big",
+      "n": 34
+    },
+    {
+      "season_end": 2014,
+      "field": "defensive_role",
+      "category": "Point of Attack",
+      "n": 97
+    },
+    {
+      "season_end": 2014,
+      "field": "defensive_role",
+      "category": "Wing Stopper",
+      "n": 38
+    },
+    {
+      "season_end": 2014,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 27
+    },
+    {
+      "season_end": 2014,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 49
+    },
+    {
+      "season_end": 2014,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 29
+    },
+    {
+      "season_end": 2014,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 37
+    },
+    {
+      "season_end": 2014,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 83
+    },
+    {
+      "season_end": 2014,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 34
+    },
+    {
+      "season_end": 2014,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 43
+    },
+    {
+      "season_end": 2014,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 19
+    },
+    {
+      "season_end": 2014,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 106
+    },
+    {
+      "season_end": 2014,
+      "field": "offensive_archetype",
+      "category": "Slasher",
+      "n": 11
+    },
+    {
+      "season_end": 2014,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 28
+    },
+    {
+      "season_end": 2014,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 10
+    },
+    {
+      "season_end": 2014,
+      "field": "offensive_archetype",
+      "category": "Versatile Big",
+      "n": 6
+    },
+    {
+      "season_end": 2014,
+      "field": "player_role",
+      "category": "Garbage Time",
+      "n": 97
+    },
+    {
+      "season_end": 2014,
+      "field": "player_role",
+      "category": "Key Rotation",
+      "n": 76
+    },
+    {
+      "season_end": 2014,
+      "field": "player_role",
+      "category": "Rotation",
+      "n": 128
+    },
+    {
+      "season_end": 2014,
+      "field": "player_role",
+      "category": "Star",
+      "n": 31
+    },
+    {
+      "season_end": 2014,
+      "field": "player_role",
+      "category": "Starter",
+      "n": 110
+    },
+    {
+      "season_end": 2014,
+      "field": "player_role",
+      "category": "Too Few Games",
+      "n": 40
+    },
+    {
+      "season_end": 2014,
+      "field": "position",
+      "category": "C",
+      "n": 92
+    },
+    {
+      "season_end": 2014,
+      "field": "position",
+      "category": "PF",
+      "n": 98
+    },
+    {
+      "season_end": 2014,
+      "field": "position",
+      "category": "PG",
+      "n": 90
+    },
+    {
+      "season_end": 2014,
+      "field": "position",
+      "category": "SF",
+      "n": 98
+    },
+    {
+      "season_end": 2014,
+      "field": "position",
+      "category": "SG",
+      "n": 104
+    },
+    {
+      "season_end": 2015,
+      "field": "defensive_role",
+      "category": "Anchor Big",
+      "n": 61
+    },
+    {
+      "season_end": 2015,
+      "field": "defensive_role",
+      "category": "Chaser",
+      "n": 110
+    },
+    {
+      "season_end": 2015,
+      "field": "defensive_role",
+      "category": "Helper",
+      "n": 132
+    },
+    {
+      "season_end": 2015,
+      "field": "defensive_role",
+      "category": "Low Activity",
+      "n": 20
+    },
+    {
+      "season_end": 2015,
+      "field": "defensive_role",
+      "category": "Mobile Big",
+      "n": 38
+    },
+    {
+      "season_end": 2015,
+      "field": "defensive_role",
+      "category": "Point of Attack",
+      "n": 99
+    },
+    {
+      "season_end": 2015,
+      "field": "defensive_role",
+      "category": "Wing Stopper",
+      "n": 32
+    },
+    {
+      "season_end": 2015,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 29
+    },
+    {
+      "season_end": 2015,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 46
+    },
+    {
+      "season_end": 2015,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 38
+    },
+    {
+      "season_end": 2015,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 40
+    },
+    {
+      "season_end": 2015,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 84
+    },
+    {
+      "season_end": 2015,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 48
+    },
+    {
+      "season_end": 2015,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 45
+    },
+    {
+      "season_end": 2015,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 17
+    },
+    {
+      "season_end": 2015,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 89
+    },
+    {
+      "season_end": 2015,
+      "field": "offensive_archetype",
+      "category": "Slasher",
+      "n": 15
+    },
+    {
+      "season_end": 2015,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 32
+    },
+    {
+      "season_end": 2015,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 6
+    },
+    {
+      "season_end": 2015,
+      "field": "offensive_archetype",
+      "category": "Versatile Big",
+      "n": 3
+    },
+    {
+      "season_end": 2015,
+      "field": "player_role",
+      "category": "Garbage Time",
+      "n": 81
+    },
+    {
+      "season_end": 2015,
+      "field": "player_role",
+      "category": "Key Rotation",
+      "n": 102
+    },
+    {
+      "season_end": 2015,
+      "field": "player_role",
+      "category": "Rotation",
+      "n": 134
+    },
+    {
+      "season_end": 2015,
+      "field": "player_role",
+      "category": "Star",
+      "n": 29
+    },
+    {
+      "season_end": 2015,
+      "field": "player_role",
+      "category": "Starter",
+      "n": 108
+    },
+    {
+      "season_end": 2015,
+      "field": "player_role",
+      "category": "Too Few Games",
+      "n": 38
+    },
+    {
+      "season_end": 2015,
+      "field": "position",
+      "category": "C",
+      "n": 87
+    },
+    {
+      "season_end": 2015,
+      "field": "position",
+      "category": "PF",
+      "n": 109
+    },
+    {
+      "season_end": 2015,
+      "field": "position",
+      "category": "PG",
+      "n": 98
+    },
+    {
+      "season_end": 2015,
+      "field": "position",
+      "category": "SF",
+      "n": 88
+    },
+    {
+      "season_end": 2015,
+      "field": "position",
+      "category": "SG",
+      "n": 110
+    },
+    {
+      "season_end": 2016,
+      "field": "defensive_role",
+      "category": "Anchor Big",
+      "n": 78
+    },
+    {
+      "season_end": 2016,
+      "field": "defensive_role",
+      "category": "Chaser",
+      "n": 77
+    },
+    {
+      "season_end": 2016,
+      "field": "defensive_role",
+      "category": "Helper",
+      "n": 107
+    },
+    {
+      "season_end": 2016,
+      "field": "defensive_role",
+      "category": "Low Activity",
+      "n": 30
+    },
+    {
+      "season_end": 2016,
+      "field": "defensive_role",
+      "category": "Mobile Big",
+      "n": 18
+    },
+    {
+      "season_end": 2016,
+      "field": "defensive_role",
+      "category": "Point of Attack",
+      "n": 96
+    },
+    {
+      "season_end": 2016,
+      "field": "defensive_role",
+      "category": "Wing Stopper",
+      "n": 70
+    },
+    {
+      "season_end": 2016,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 28
+    },
+    {
+      "season_end": 2016,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 44
+    },
+    {
+      "season_end": 2016,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 46
+    },
+    {
+      "season_end": 2016,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 34
+    },
+    {
+      "season_end": 2016,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 63
+    },
+    {
+      "season_end": 2016,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 53
+    },
+    {
+      "season_end": 2016,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 51
+    },
+    {
+      "season_end": 2016,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 23
+    },
+    {
+      "season_end": 2016,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 68
+    },
+    {
+      "season_end": 2016,
+      "field": "offensive_archetype",
+      "category": "Slasher",
+      "n": 21
+    },
+    {
+      "season_end": 2016,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 28
+    },
+    {
+      "season_end": 2016,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 10
+    },
+    {
+      "season_end": 2016,
+      "field": "offensive_archetype",
+      "category": "Versatile Big",
+      "n": 7
+    },
+    {
+      "season_end": 2016,
+      "field": "player_role",
+      "category": "Garbage Time",
+      "n": 72
+    },
+    {
+      "season_end": 2016,
+      "field": "player_role",
+      "category": "Key Rotation",
+      "n": 77
+    },
+    {
+      "season_end": 2016,
+      "field": "player_role",
+      "category": "Rotation",
+      "n": 146
+    },
+    {
+      "season_end": 2016,
+      "field": "player_role",
+      "category": "Star",
+      "n": 32
+    },
+    {
+      "season_end": 2016,
+      "field": "player_role",
+      "category": "Starter",
+      "n": 113
+    },
+    {
+      "season_end": 2016,
+      "field": "player_role",
+      "category": "Too Few Games",
+      "n": 36
+    },
+    {
+      "season_end": 2016,
+      "field": "position",
+      "category": "C",
+      "n": 92
+    },
+    {
+      "season_end": 2016,
+      "field": "position",
+      "category": "PF",
+      "n": 104
+    },
+    {
+      "season_end": 2016,
+      "field": "position",
+      "category": "PG",
+      "n": 95
+    },
+    {
+      "season_end": 2016,
+      "field": "position",
+      "category": "SF",
+      "n": 90
+    },
+    {
+      "season_end": 2016,
+      "field": "position",
+      "category": "SG",
+      "n": 95
+    },
+    {
+      "season_end": 2017,
+      "field": "defensive_role",
+      "category": "Anchor Big",
+      "n": 74
+    },
+    {
+      "season_end": 2017,
+      "field": "defensive_role",
+      "category": "Chaser",
+      "n": 89
+    },
+    {
+      "season_end": 2017,
+      "field": "defensive_role",
+      "category": "Helper",
+      "n": 106
+    },
+    {
+      "season_end": 2017,
+      "field": "defensive_role",
+      "category": "Low Activity",
+      "n": 31
+    },
+    {
+      "season_end": 2017,
+      "field": "defensive_role",
+      "category": "Mobile Big",
+      "n": 24
+    },
+    {
+      "season_end": 2017,
+      "field": "defensive_role",
+      "category": "Point of Attack",
+      "n": 98
+    },
+    {
+      "season_end": 2017,
+      "field": "defensive_role",
+      "category": "Wing Stopper",
+      "n": 64
+    },
+    {
+      "season_end": 2017,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 18
+    },
+    {
+      "season_end": 2017,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 49
+    },
+    {
+      "season_end": 2017,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 40
+    },
+    {
+      "season_end": 2017,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 38
+    },
+    {
+      "season_end": 2017,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 47
+    },
+    {
+      "season_end": 2017,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 44
+    },
+    {
+      "season_end": 2017,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 55
+    },
+    {
+      "season_end": 2017,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 40
+    },
+    {
+      "season_end": 2017,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 70
+    },
+    {
+      "season_end": 2017,
+      "field": "offensive_archetype",
+      "category": "Slasher",
+      "n": 21
+    },
+    {
+      "season_end": 2017,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 40
+    },
+    {
+      "season_end": 2017,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 15
+    },
+    {
+      "season_end": 2017,
+      "field": "offensive_archetype",
+      "category": "Versatile Big",
+      "n": 9
+    },
+    {
+      "season_end": 2017,
+      "field": "player_role",
+      "category": "Garbage Time",
+      "n": 85
+    },
+    {
+      "season_end": 2017,
+      "field": "player_role",
+      "category": "Key Rotation",
+      "n": 80
+    },
+    {
+      "season_end": 2017,
+      "field": "player_role",
+      "category": "Rotation",
+      "n": 137
+    },
+    {
+      "season_end": 2017,
+      "field": "player_role",
+      "category": "Star",
+      "n": 32
+    },
+    {
+      "season_end": 2017,
+      "field": "player_role",
+      "category": "Starter",
+      "n": 112
+    },
+    {
+      "season_end": 2017,
+      "field": "player_role",
+      "category": "Too Few Games",
+      "n": 40
+    },
+    {
+      "season_end": 2017,
+      "field": "position",
+      "category": "C",
+      "n": 98
+    },
+    {
+      "season_end": 2017,
+      "field": "position",
+      "category": "PF",
+      "n": 102
+    },
+    {
+      "season_end": 2017,
+      "field": "position",
+      "category": "PG",
+      "n": 97
+    },
+    {
+      "season_end": 2017,
+      "field": "position",
+      "category": "SF",
+      "n": 84
+    },
+    {
+      "season_end": 2017,
+      "field": "position",
+      "category": "SG",
+      "n": 105
+    },
+    {
+      "season_end": 2018,
+      "field": "defensive_role",
+      "category": "Anchor Big",
+      "n": 70
+    },
+    {
+      "season_end": 2018,
+      "field": "defensive_role",
+      "category": "Chaser",
+      "n": 95
+    },
+    {
+      "season_end": 2018,
+      "field": "defensive_role",
+      "category": "Helper",
+      "n": 116
+    },
+    {
+      "season_end": 2018,
+      "field": "defensive_role",
+      "category": "Low Activity",
+      "n": 47
+    },
+    {
+      "season_end": 2018,
+      "field": "defensive_role",
+      "category": "Mobile Big",
+      "n": 38
+    },
+    {
+      "season_end": 2018,
+      "field": "defensive_role",
+      "category": "Point of Attack",
+      "n": 108
+    },
+    {
+      "season_end": 2018,
+      "field": "defensive_role",
+      "category": "Wing Stopper",
+      "n": 66
+    },
+    {
+      "season_end": 2018,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 23
+    },
+    {
+      "season_end": 2018,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 84
+    },
+    {
+      "season_end": 2018,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 53
+    },
+    {
+      "season_end": 2018,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 34
+    },
+    {
+      "season_end": 2018,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 46
+    },
+    {
+      "season_end": 2018,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 58
+    },
+    {
+      "season_end": 2018,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 48
+    },
+    {
+      "season_end": 2018,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 33
+    },
+    {
+      "season_end": 2018,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 70
+    },
+    {
+      "season_end": 2018,
+      "field": "offensive_archetype",
+      "category": "Slasher",
+      "n": 19
+    },
+    {
+      "season_end": 2018,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 45
+    },
+    {
+      "season_end": 2018,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 14
+    },
+    {
+      "season_end": 2018,
+      "field": "offensive_archetype",
+      "category": "Versatile Big",
+      "n": 13
+    },
+    {
+      "season_end": 2018,
+      "field": "player_role",
+      "category": "Garbage Time",
+      "n": 101
+    },
+    {
+      "season_end": 2018,
+      "field": "player_role",
+      "category": "Key Rotation",
+      "n": 99
+    },
+    {
+      "season_end": 2018,
+      "field": "player_role",
+      "category": "Rotation",
+      "n": 127
+    },
+    {
+      "season_end": 2018,
+      "field": "player_role",
+      "category": "Star",
+      "n": 28
+    },
+    {
+      "season_end": 2018,
+      "field": "player_role",
+      "category": "Starter",
+      "n": 116
+    },
+    {
+      "season_end": 2018,
+      "field": "player_role",
+      "category": "Too Few Games",
+      "n": 69
+    },
+    {
+      "season_end": 2018,
+      "field": "position",
+      "category": "C",
+      "n": 106
+    },
+    {
+      "season_end": 2018,
+      "field": "position",
+      "category": "PF",
+      "n": 104
+    },
+    {
+      "season_end": 2018,
+      "field": "position",
+      "category": "PG",
+      "n": 111
+    },
+    {
+      "season_end": 2018,
+      "field": "position",
+      "category": "SF",
+      "n": 89
+    },
+    {
+      "season_end": 2018,
+      "field": "position",
+      "category": "SG",
+      "n": 130
+    },
+    {
+      "season_end": 2019,
+      "field": "defensive_role",
+      "category": "Anchor Big",
+      "n": 79
+    },
+    {
+      "season_end": 2019,
+      "field": "defensive_role",
+      "category": "Chaser",
+      "n": 87
+    },
+    {
+      "season_end": 2019,
+      "field": "defensive_role",
+      "category": "Helper",
+      "n": 107
+    },
+    {
+      "season_end": 2019,
+      "field": "defensive_role",
+      "category": "Low Activity",
+      "n": 55
+    },
+    {
+      "season_end": 2019,
+      "field": "defensive_role",
+      "category": "Mobile Big",
+      "n": 27
+    },
+    {
+      "season_end": 2019,
+      "field": "defensive_role",
+      "category": "Point of Attack",
+      "n": 106
+    },
+    {
+      "season_end": 2019,
+      "field": "defensive_role",
+      "category": "Wing Stopper",
+      "n": 69
+    },
+    {
+      "season_end": 2019,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 19
+    },
+    {
+      "season_end": 2019,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 69
+    },
+    {
+      "season_end": 2019,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 67
+    },
+    {
+      "season_end": 2019,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 36
+    },
+    {
+      "season_end": 2019,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 40
+    },
+    {
+      "season_end": 2019,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 56
+    },
+    {
+      "season_end": 2019,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 45
+    },
+    {
+      "season_end": 2019,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 41
+    },
+    {
+      "season_end": 2019,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 65
+    },
+    {
+      "season_end": 2019,
+      "field": "offensive_archetype",
+      "category": "Slasher",
+      "n": 17
+    },
+    {
+      "season_end": 2019,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 37
+    },
+    {
+      "season_end": 2019,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 23
+    },
+    {
+      "season_end": 2019,
+      "field": "offensive_archetype",
+      "category": "Versatile Big",
+      "n": 15
+    },
+    {
+      "season_end": 2019,
+      "field": "player_role",
+      "category": "Garbage Time",
+      "n": 88
+    },
+    {
+      "season_end": 2019,
+      "field": "player_role",
+      "category": "Key Rotation",
+      "n": 112
+    },
+    {
+      "season_end": 2019,
+      "field": "player_role",
+      "category": "Rotation",
+      "n": 137
+    },
+    {
+      "season_end": 2019,
+      "field": "player_role",
+      "category": "Star",
+      "n": 30
+    },
+    {
+      "season_end": 2019,
+      "field": "player_role",
+      "category": "Starter",
+      "n": 105
+    },
+    {
+      "season_end": 2019,
+      "field": "player_role",
+      "category": "Too Few Games",
+      "n": 58
+    },
+    {
+      "season_end": 2019,
+      "field": "position",
+      "category": "C",
+      "n": 95
+    },
+    {
+      "season_end": 2019,
+      "field": "position",
+      "category": "PF",
+      "n": 107
+    },
+    {
+      "season_end": 2019,
+      "field": "position",
+      "category": "PG",
+      "n": 107
+    },
+    {
+      "season_end": 2019,
+      "field": "position",
+      "category": "SF",
+      "n": 87
+    },
+    {
+      "season_end": 2019,
+      "field": "position",
+      "category": "SG",
+      "n": 134
+    },
+    {
+      "season_end": 2020,
+      "field": "defensive_role",
+      "category": "Anchor Big",
+      "n": 82
+    },
+    {
+      "season_end": 2020,
+      "field": "defensive_role",
+      "category": "Chaser",
+      "n": 99
+    },
+    {
+      "season_end": 2020,
+      "field": "defensive_role",
+      "category": "Helper",
+      "n": 132
+    },
+    {
+      "season_end": 2020,
+      "field": "defensive_role",
+      "category": "Low Activity",
+      "n": 35
+    },
+    {
+      "season_end": 2020,
+      "field": "defensive_role",
+      "category": "Mobile Big",
+      "n": 24
+    },
+    {
+      "season_end": 2020,
+      "field": "defensive_role",
+      "category": "Point of Attack",
+      "n": 106
+    },
+    {
+      "season_end": 2020,
+      "field": "defensive_role",
+      "category": "Wing Stopper",
+      "n": 51
+    },
+    {
+      "season_end": 2020,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 26
+    },
+    {
+      "season_end": 2020,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 80
+    },
+    {
+      "season_end": 2020,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 61
+    },
+    {
+      "season_end": 2020,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 32
+    },
+    {
+      "season_end": 2020,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 19
+    },
+    {
+      "season_end": 2020,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 63
+    },
+    {
+      "season_end": 2020,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 47
+    },
+    {
+      "season_end": 2020,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 40
+    },
+    {
+      "season_end": 2020,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 57
+    },
+    {
+      "season_end": 2020,
+      "field": "offensive_archetype",
+      "category": "Slasher",
+      "n": 12
+    },
+    {
+      "season_end": 2020,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 56
+    },
+    {
+      "season_end": 2020,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 22
+    },
+    {
+      "season_end": 2020,
+      "field": "offensive_archetype",
+      "category": "Versatile Big",
+      "n": 14
+    },
+    {
+      "season_end": 2020,
+      "field": "player_role",
+      "category": "Garbage Time",
+      "n": 96
+    },
+    {
+      "season_end": 2020,
+      "field": "player_role",
+      "category": "Key Rotation",
+      "n": 97
+    },
+    {
+      "season_end": 2020,
+      "field": "player_role",
+      "category": "Rotation",
+      "n": 135
+    },
+    {
+      "season_end": 2020,
+      "field": "player_role",
+      "category": "Star",
+      "n": 28
+    },
+    {
+      "season_end": 2020,
+      "field": "player_role",
+      "category": "Starter",
+      "n": 115
+    },
+    {
+      "season_end": 2020,
+      "field": "player_role",
+      "category": "Too Few Games",
+      "n": 58
+    },
+    {
+      "season_end": 2020,
+      "field": "position",
+      "category": "C",
+      "n": 111
+    },
+    {
+      "season_end": 2020,
+      "field": "position",
+      "category": "PF",
+      "n": 112
+    },
+    {
+      "season_end": 2020,
+      "field": "position",
+      "category": "PG",
+      "n": 92
+    },
+    {
+      "season_end": 2020,
+      "field": "position",
+      "category": "SF",
+      "n": 93
+    },
+    {
+      "season_end": 2020,
+      "field": "position",
+      "category": "SG",
+      "n": 121
+    },
+    {
+      "season_end": 2021,
+      "field": "defensive_role",
+      "category": "Anchor Big",
+      "n": 78
+    },
+    {
+      "season_end": 2021,
+      "field": "defensive_role",
+      "category": "Chaser",
+      "n": 114
+    },
+    {
+      "season_end": 2021,
+      "field": "defensive_role",
+      "category": "Helper",
+      "n": 121
+    },
+    {
+      "season_end": 2021,
+      "field": "defensive_role",
+      "category": "Low Activity",
+      "n": 39
+    },
+    {
+      "season_end": 2021,
+      "field": "defensive_role",
+      "category": "Mobile Big",
+      "n": 29
+    },
+    {
+      "season_end": 2021,
+      "field": "defensive_role",
+      "category": "Point of Attack",
+      "n": 108
+    },
+    {
+      "season_end": 2021,
+      "field": "defensive_role",
+      "category": "Wing Stopper",
+      "n": 51
+    },
+    {
+      "season_end": 2021,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 22
+    },
+    {
+      "season_end": 2021,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 72
+    },
+    {
+      "season_end": 2021,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 87
+    },
+    {
+      "season_end": 2021,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 25
+    },
+    {
+      "season_end": 2021,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 26
+    },
+    {
+      "season_end": 2021,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 59
+    },
+    {
+      "season_end": 2021,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 44
+    },
+    {
+      "season_end": 2021,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 35
+    },
+    {
+      "season_end": 2021,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 55
+    },
+    {
+      "season_end": 2021,
+      "field": "offensive_archetype",
+      "category": "Slasher",
+      "n": 18
+    },
+    {
+      "season_end": 2021,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 62
+    },
+    {
+      "season_end": 2021,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 25
+    },
+    {
+      "season_end": 2021,
+      "field": "offensive_archetype",
+      "category": "Versatile Big",
+      "n": 10
+    },
+    {
+      "season_end": 2021,
+      "field": "player_role",
+      "category": "Garbage Time",
+      "n": 116
+    },
+    {
+      "season_end": 2021,
+      "field": "player_role",
+      "category": "Key Rotation",
+      "n": 101
+    },
+    {
+      "season_end": 2021,
+      "field": "player_role",
+      "category": "Rotation",
+      "n": 142
+    },
+    {
+      "season_end": 2021,
+      "field": "player_role",
+      "category": "Star",
+      "n": 30
+    },
+    {
+      "season_end": 2021,
+      "field": "player_role",
+      "category": "Starter",
+      "n": 111
+    },
+    {
+      "season_end": 2021,
+      "field": "player_role",
+      "category": "Too Few Games",
+      "n": 40
+    },
+    {
+      "season_end": 2021,
+      "field": "position",
+      "category": "C",
+      "n": 101
+    },
+    {
+      "season_end": 2021,
+      "field": "position",
+      "category": "PF",
+      "n": 111
+    },
+    {
+      "season_end": 2021,
+      "field": "position",
+      "category": "PG",
+      "n": 104
+    },
+    {
+      "season_end": 2021,
+      "field": "position",
+      "category": "SF",
+      "n": 100
+    },
+    {
+      "season_end": 2021,
+      "field": "position",
+      "category": "SG",
+      "n": 124
+    },
+    {
+      "season_end": 2022,
+      "field": "defensive_role",
+      "category": "Anchor Big",
+      "n": 58
+    },
+    {
+      "season_end": 2022,
+      "field": "defensive_role",
+      "category": "Chaser",
+      "n": 115
+    },
+    {
+      "season_end": 2022,
+      "field": "defensive_role",
+      "category": "Helper",
+      "n": 140
+    },
+    {
+      "season_end": 2022,
+      "field": "defensive_role",
+      "category": "Low Activity",
+      "n": 54
+    },
+    {
+      "season_end": 2022,
+      "field": "defensive_role",
+      "category": "Mobile Big",
+      "n": 61
+    },
+    {
+      "season_end": 2022,
+      "field": "defensive_role",
+      "category": "Point of Attack",
+      "n": 121
+    },
+    {
+      "season_end": 2022,
+      "field": "defensive_role",
+      "category": "Wing Stopper",
+      "n": 56
+    },
+    {
+      "season_end": 2022,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 36
+    },
+    {
+      "season_end": 2022,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 109
+    },
+    {
+      "season_end": 2022,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 79
+    },
+    {
+      "season_end": 2022,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 24
+    },
+    {
+      "season_end": 2022,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 20
+    },
+    {
+      "season_end": 2022,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 67
+    },
+    {
+      "season_end": 2022,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 48
+    },
+    {
+      "season_end": 2022,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 42
+    },
+    {
+      "season_end": 2022,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 62
+    },
+    {
+      "season_end": 2022,
+      "field": "offensive_archetype",
+      "category": "Slasher",
+      "n": 11
+    },
+    {
+      "season_end": 2022,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 65
+    },
+    {
+      "season_end": 2022,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 32
+    },
+    {
+      "season_end": 2022,
+      "field": "offensive_archetype",
+      "category": "Versatile Big",
+      "n": 10
+    },
+    {
+      "season_end": 2022,
+      "field": "player_role",
+      "category": "Garbage Time",
+      "n": 107
+    },
+    {
+      "season_end": 2022,
+      "field": "player_role",
+      "category": "Key Rotation",
+      "n": 104
+    },
+    {
+      "season_end": 2022,
+      "field": "player_role",
+      "category": "Rotation",
+      "n": 154
+    },
+    {
+      "season_end": 2022,
+      "field": "player_role",
+      "category": "Star",
+      "n": 27
+    },
+    {
+      "season_end": 2022,
+      "field": "player_role",
+      "category": "Starter",
+      "n": 112
+    },
+    {
+      "season_end": 2022,
+      "field": "player_role",
+      "category": "Too Few Games",
+      "n": 101
+    },
+    {
+      "season_end": 2022,
+      "field": "position",
+      "category": "C",
+      "n": 109
+    },
+    {
+      "season_end": 2022,
+      "field": "position",
+      "category": "PF",
+      "n": 106
+    },
+    {
+      "season_end": 2022,
+      "field": "position",
+      "category": "PG",
+      "n": 112
+    },
+    {
+      "season_end": 2022,
+      "field": "position",
+      "category": "SF",
+      "n": 120
+    },
+    {
+      "season_end": 2022,
+      "field": "position",
+      "category": "SG",
+      "n": 158
+    },
+    {
+      "season_end": 2023,
+      "field": "defensive_role",
+      "category": "Anchor Big",
+      "n": 61
+    },
+    {
+      "season_end": 2023,
+      "field": "defensive_role",
+      "category": "Chaser",
+      "n": 99
+    },
+    {
+      "season_end": 2023,
+      "field": "defensive_role",
+      "category": "Helper",
+      "n": 132
+    },
+    {
+      "season_end": 2023,
+      "field": "defensive_role",
+      "category": "Low Activity",
+      "n": 37
+    },
+    {
+      "season_end": 2023,
+      "field": "defensive_role",
+      "category": "Mobile Big",
+      "n": 47
+    },
+    {
+      "season_end": 2023,
+      "field": "defensive_role",
+      "category": "Point of Attack",
+      "n": 108
+    },
+    {
+      "season_end": 2023,
+      "field": "defensive_role",
+      "category": "Wing Stopper",
+      "n": 55
+    },
+    {
+      "season_end": 2023,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 29
+    },
+    {
+      "season_end": 2023,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 71
+    },
+    {
+      "season_end": 2023,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 89
+    },
+    {
+      "season_end": 2023,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 21
+    },
+    {
+      "season_end": 2023,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 19
+    },
+    {
+      "season_end": 2023,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 52
+    },
+    {
+      "season_end": 2023,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 51
+    },
+    {
+      "season_end": 2023,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 38
+    },
+    {
+      "season_end": 2023,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 64
+    },
+    {
+      "season_end": 2023,
+      "field": "offensive_archetype",
+      "category": "Slasher",
+      "n": 15
+    },
+    {
+      "season_end": 2023,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 57
+    },
+    {
+      "season_end": 2023,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 24
+    },
+    {
+      "season_end": 2023,
+      "field": "offensive_archetype",
+      "category": "Versatile Big",
+      "n": 9
+    },
+    {
+      "season_end": 2023,
+      "field": "player_role",
+      "category": "Garbage Time",
+      "n": 102
+    },
+    {
+      "season_end": 2023,
+      "field": "player_role",
+      "category": "Key Rotation",
+      "n": 96
+    },
+    {
+      "season_end": 2023,
+      "field": "player_role",
+      "category": "Rotation",
+      "n": 140
+    },
+    {
+      "season_end": 2023,
+      "field": "player_role",
+      "category": "Star",
+      "n": 34
+    },
+    {
+      "season_end": 2023,
+      "field": "player_role",
+      "category": "Starter",
+      "n": 105
+    },
+    {
+      "season_end": 2023,
+      "field": "player_role",
+      "category": "Too Few Games",
+      "n": 62
+    },
+    {
+      "season_end": 2023,
+      "field": "position",
+      "category": "C",
+      "n": 109
+    },
+    {
+      "season_end": 2023,
+      "field": "position",
+      "category": "PF",
+      "n": 103
+    },
+    {
+      "season_end": 2023,
+      "field": "position",
+      "category": "PG",
+      "n": 93
+    },
+    {
+      "season_end": 2023,
+      "field": "position",
+      "category": "SF",
+      "n": 105
+    },
+    {
+      "season_end": 2023,
+      "field": "position",
+      "category": "SG",
+      "n": 129
+    },
+    {
+      "season_end": 2024,
+      "field": "defensive_role",
+      "category": "Anchor Big",
+      "n": 45
+    },
+    {
+      "season_end": 2024,
+      "field": "defensive_role",
+      "category": "Chaser",
+      "n": 105
+    },
+    {
+      "season_end": 2024,
+      "field": "defensive_role",
+      "category": "Helper",
+      "n": 138
+    },
+    {
+      "season_end": 2024,
+      "field": "defensive_role",
+      "category": "Low Activity",
+      "n": 44
+    },
+    {
+      "season_end": 2024,
+      "field": "defensive_role",
+      "category": "Mobile Big",
+      "n": 66
+    },
+    {
+      "season_end": 2024,
+      "field": "defensive_role",
+      "category": "Point of Attack",
+      "n": 115
+    },
+    {
+      "season_end": 2024,
+      "field": "defensive_role",
+      "category": "Wing Stopper",
+      "n": 59
+    },
+    {
+      "season_end": 2024,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 28
+    },
+    {
+      "season_end": 2024,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 95
+    },
+    {
+      "season_end": 2024,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 101
+    },
+    {
+      "season_end": 2024,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 17
+    },
+    {
+      "season_end": 2024,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 14
+    },
+    {
+      "season_end": 2024,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 56
+    },
+    {
+      "season_end": 2024,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 49
+    },
+    {
+      "season_end": 2024,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 33
+    },
+    {
+      "season_end": 2024,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 63
+    },
+    {
+      "season_end": 2024,
+      "field": "offensive_archetype",
+      "category": "Slasher",
+      "n": 12
+    },
+    {
+      "season_end": 2024,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 77
+    },
+    {
+      "season_end": 2024,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 19
+    },
+    {
+      "season_end": 2024,
+      "field": "offensive_archetype",
+      "category": "Versatile Big",
+      "n": 8
+    },
+    {
+      "season_end": 2024,
+      "field": "player_role",
+      "category": "Garbage Time",
+      "n": 117
+    },
+    {
+      "season_end": 2024,
+      "field": "player_role",
+      "category": "Key Rotation",
+      "n": 101
+    },
+    {
+      "season_end": 2024,
+      "field": "player_role",
+      "category": "Rotation",
+      "n": 150
+    },
+    {
+      "season_end": 2024,
+      "field": "player_role",
+      "category": "Star",
+      "n": 33
+    },
+    {
+      "season_end": 2024,
+      "field": "player_role",
+      "category": "Starter",
+      "n": 104
+    },
+    {
+      "season_end": 2024,
+      "field": "player_role",
+      "category": "Too Few Games",
+      "n": 67
+    },
+    {
+      "season_end": 2024,
+      "field": "position",
+      "category": "C",
+      "n": 95
+    },
+    {
+      "season_end": 2024,
+      "field": "position",
+      "category": "PF",
+      "n": 114
+    },
+    {
+      "season_end": 2024,
+      "field": "position",
+      "category": "PG",
+      "n": 105
+    },
+    {
+      "season_end": 2024,
+      "field": "position",
+      "category": "SF",
+      "n": 123
+    },
+    {
+      "season_end": 2024,
+      "field": "position",
+      "category": "SG",
+      "n": 135
+    },
+    {
+      "season_end": 2025,
+      "field": "defensive_role",
+      "category": "Anchor Big",
+      "n": 35
+    },
+    {
+      "season_end": 2025,
+      "field": "defensive_role",
+      "category": "Chaser",
+      "n": 121
+    },
+    {
+      "season_end": 2025,
+      "field": "defensive_role",
+      "category": "Helper",
+      "n": 133
+    },
+    {
+      "season_end": 2025,
+      "field": "defensive_role",
+      "category": "Low Activity",
+      "n": 39
+    },
+    {
+      "season_end": 2025,
+      "field": "defensive_role",
+      "category": "Mobile Big",
+      "n": 78
+    },
+    {
+      "season_end": 2025,
+      "field": "defensive_role",
+      "category": "Point of Attack",
+      "n": 114
+    },
+    {
+      "season_end": 2025,
+      "field": "defensive_role",
+      "category": "Wing Stopper",
+      "n": 49
+    },
+    {
+      "season_end": 2025,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 44
+    },
+    {
+      "season_end": 2025,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 124
+    },
+    {
+      "season_end": 2025,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 79
+    },
+    {
+      "season_end": 2025,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 24
+    },
+    {
+      "season_end": 2025,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 8
+    },
+    {
+      "season_end": 2025,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 52
+    },
+    {
+      "season_end": 2025,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 20
+    },
+    {
+      "season_end": 2025,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 33
+    },
+    {
+      "season_end": 2025,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 87
+    },
+    {
+      "season_end": 2025,
+      "field": "offensive_archetype",
+      "category": "Slasher",
+      "n": 5
+    },
+    {
+      "season_end": 2025,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 57
+    },
+    {
+      "season_end": 2025,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 29
+    },
+    {
+      "season_end": 2025,
+      "field": "offensive_archetype",
+      "category": "Versatile Big",
+      "n": 7
+    },
+    {
+      "season_end": 2025,
+      "field": "player_role",
+      "category": "Garbage Time",
+      "n": 106
+    },
+    {
+      "season_end": 2025,
+      "field": "player_role",
+      "category": "Key Rotation",
+      "n": 121
+    },
+    {
+      "season_end": 2025,
+      "field": "player_role",
+      "category": "Rotation",
+      "n": 145
+    },
+    {
+      "season_end": 2025,
+      "field": "player_role",
+      "category": "Star",
+      "n": 36
+    },
+    {
+      "season_end": 2025,
+      "field": "player_role",
+      "category": "Starter",
+      "n": 102
+    },
+    {
+      "season_end": 2025,
+      "field": "player_role",
+      "category": "Too Few Games",
+      "n": 59
+    },
+    {
+      "season_end": 2025,
+      "field": "position",
+      "category": "C",
+      "n": 101
+    },
+    {
+      "season_end": 2025,
+      "field": "position",
+      "category": "PF",
+      "n": 108
+    },
+    {
+      "season_end": 2025,
+      "field": "position",
+      "category": "PG",
+      "n": 101
+    },
+    {
+      "season_end": 2025,
+      "field": "position",
+      "category": "SF",
+      "n": 107
+    },
+    {
+      "season_end": 2025,
+      "field": "position",
+      "category": "SG",
+      "n": 152
+    },
+    {
+      "season_end": 2026,
+      "field": "defensive_role",
+      "category": "Anchor Big",
+      "n": 29
+    },
+    {
+      "season_end": 2026,
+      "field": "defensive_role",
+      "category": "Chaser",
+      "n": 117
+    },
+    {
+      "season_end": 2026,
+      "field": "defensive_role",
+      "category": "Helper",
+      "n": 152
+    },
+    {
+      "season_end": 2026,
+      "field": "defensive_role",
+      "category": "Low Activity",
+      "n": 25
+    },
+    {
+      "season_end": 2026,
+      "field": "defensive_role",
+      "category": "Mobile Big",
+      "n": 87
+    },
+    {
+      "season_end": 2026,
+      "field": "defensive_role",
+      "category": "Point of Attack",
+      "n": 117
+    },
+    {
+      "season_end": 2026,
+      "field": "defensive_role",
+      "category": "Wing Stopper",
+      "n": 55
+    },
+    {
+      "season_end": 2026,
+      "field": "offensive_archetype",
+      "category": "Athletic Finisher",
+      "n": 21
+    },
+    {
+      "season_end": 2026,
+      "field": "offensive_archetype",
+      "category": "Low Minute",
+      "n": 79
+    },
+    {
+      "season_end": 2026,
+      "field": "offensive_archetype",
+      "category": "Movement Shooter",
+      "n": 112
+    },
+    {
+      "season_end": 2026,
+      "field": "offensive_archetype",
+      "category": "Off Screen Shooter",
+      "n": 16
+    },
+    {
+      "season_end": 2026,
+      "field": "offensive_archetype",
+      "category": "Post Scorer",
+      "n": 5
+    },
+    {
+      "season_end": 2026,
+      "field": "offensive_archetype",
+      "category": "Primary Ball Handler",
+      "n": 60
+    },
+    {
+      "season_end": 2026,
+      "field": "offensive_archetype",
+      "category": "Roll + Cut Big",
+      "n": 50
+    },
+    {
+      "season_end": 2026,
+      "field": "offensive_archetype",
+      "category": "Secondary Ball Handler",
+      "n": 37
+    },
+    {
+      "season_end": 2026,
+      "field": "offensive_archetype",
+      "category": "Shot Creator",
+      "n": 97
+    },
+    {
+      "season_end": 2026,
+      "field": "offensive_archetype",
+      "category": "Slasher",
+      "n": 5
+    },
+    {
+      "season_end": 2026,
+      "field": "offensive_archetype",
+      "category": "Stationary Shooter",
+      "n": 64
+    },
+    {
+      "season_end": 2026,
+      "field": "offensive_archetype",
+      "category": "Stretch Big",
+      "n": 27
+    },
+    {
+      "season_end": 2026,
+      "field": "offensive_archetype",
+      "category": "Versatile Big",
+      "n": 9
+    },
+    {
+      "season_end": 2026,
+      "field": "player_role",
+      "category": "Garbage Time",
+      "n": 79
+    },
+    {
+      "season_end": 2026,
+      "field": "player_role",
+      "category": "Key Rotation",
+      "n": 130
+    },
+    {
+      "season_end": 2026,
+      "field": "player_role",
+      "category": "Rotation",
+      "n": 156
+    },
+    {
+      "season_end": 2026,
+      "field": "player_role",
+      "category": "Star",
+      "n": 30
+    },
+    {
+      "season_end": 2026,
+      "field": "player_role",
+      "category": "Starter",
+      "n": 115
+    },
+    {
+      "season_end": 2026,
+      "field": "player_role",
+      "category": "Too Few Games",
+      "n": 72
+    },
+    {
+      "season_end": 2026,
+      "field": "position",
+      "category": "C",
+      "n": 107
+    },
+    {
+      "season_end": 2026,
+      "field": "position",
+      "category": "PF",
+      "n": 106
+    },
+    {
+      "season_end": 2026,
+      "field": "position",
+      "category": "PG",
+      "n": 98
+    },
+    {
+      "season_end": 2026,
+      "field": "position",
+      "category": "SF",
+      "n": 112
+    },
+    {
+      "season_end": 2026,
+      "field": "position",
+      "category": "SG",
+      "n": 159
+    }
+  ],
+  "interpretation": ["1000 provider minutes is an audit subset, not an approved eligibility threshold.", "Prior-year matches use exactly year minus one and stable NBA ID, not previous observed season; earliest cached year lacks a predecessor.", "No player-level records are written to the public inventory; a local ignored data/private/.source-twin-player-seasons.csv retains canonical inputs. Counts are availability checks, not twin-quality results.", "Per36 potential uses positive independent minutes and finite points/assists/total rebounds; shooting mix uses positive FGA and finite 3PA/FTA.", "Cached BRef traits are unused prospective retrieval dimensions, not statistically independent of the BBI box prior.", "Age reference date and historical category/metric information timing remain unresolved."]
+}

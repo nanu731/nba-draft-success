@@ -1,5 +1,32 @@
 # NBA Draft Success
 
+A reproducible R study of NBA draft position, four-season production, and historical
+player comparisons. Start with the findings below or the [reproduction guide](docs/reproducibility/README.md).
+
+## Repository guide
+
+```text
+scripts/                 Data collection and analysis
+  experimental/          Optional player-to-player research
+tests/                   Independent R validation scripts
+data/
+  inputs/                Reference inputs: rookie salary scale
+  processed/             Player-ID crosswalk and source provenance
+  results/               Main model outputs, diagnostics, and website data
+  experimental/          Optional research outputs
+  private/               Ignored local source caches and player-level intermediates
+docs/
+  methods/               Sources, definitions, and modeling protocols
+  reports/               Findings and validation explanations
+  reviews/               Council, technical, and usability reviews; approval records
+  reproducibility/       Run order and recorded R environment
+delivery/                Portfolio website patch and handoff instructions
+```
+
+All commands run from the repository root. [Scripts and checks](#where-to-work)
+connect the main tasks to their entry points. The optional player-to-player
+experiment is separate from the approved expected-pick comparisons.
+
 ## First four seasons after selection
 
 Among 735 players with a measurable four-season LEBRON rate, the rank correlation
@@ -21,19 +48,19 @@ retained a line on log pick. In the held-out 2020–2022 drafts its prediction
 error was 4.60 wins against 5.55 for the mean-only baseline. Pick 56 averaged 0.11 WAR across 14 classes. Its difference from the
 selected log curve was −0.68 wins, but the difference from an eligible straight
 line was +0.41. The apparent shortfall depends on the choice of curve. See the
-[independent technical review](technical-panel.md) for interval estimates.
+[independent technical review](docs/reviews/technical-panel.md) for interval estimates.
 
-[Model results](draft-results.json) · [Sources and methodology](research.md) ·
-[Career paths](career-paths.json) · [Contract scenarios](trade-benchmarks.json)
+[Model results](data/results/draft-results.json) · [Sources and methodology](docs/methods/research.md) ·
+[Career paths](data/results/career-paths.json) · [Contract scenarios](data/results/trade-benchmarks.json)
 
 ## Expected-pick player references and private website draft
 
-[All 60 references](expected-pick-references.json) pair the fitted four-season
+[All 60 references](data/results/expected-pick-references.json) pair the fitted four-season
 WAR and playing time for each slot with an actual historical draftee. The
 candidate can come from a different draft slot. The comparison shows the
 player's own pick and year, observed totals, and signed gaps from the modeled
-outcome. The [method and validation](expected-pick-reference-report.md) and
-[five technical approvals](technical-panel.md) document its scope.
+outcome. The [method and validation](docs/reports/expected-pick-reference-report.md) and
+[five technical approvals](docs/reviews/technical-panel.md) document its scope.
 
 All five technical reviewers approved the expected-pick method (mean score
 96.4/100). Five new AI reviewers representing basic NBA fans then used the
@@ -41,30 +68,31 @@ rendered page without instructions on its controls. Each chose a pick, explained
 the reference, found another player, returned to the comparison and reported
 satisfaction. Three initially needed to enter a complete name. The revised
 search accepts unique partial names and offers a choice for ambiguous ones.
-The [first-exposure and follow-up records](fan-review.md) distinguish the fan
+The [first-exposure and follow-up records](docs/reviews/fan-review.md) distinguish the fan
 study from the model validation.
 
 The private repository includes the portfolio source changes and data needed to
-reconstruct the working website in [portfolio-draft.patch](portfolio-draft.patch).
+reconstruct the working website in [delivery/portfolio-draft.patch](delivery/portfolio-draft.patch).
 The base is commit `63520a139dd93ca1f287a5e010cc08784cc3317c` of
 `nanu731/portfolio`. In a clean checkout of that commit, apply the patch with
-`git apply /path/to/portfolio-draft.patch` and use the portfolio's local development
+`git apply /path/to/nba-draft-success/delivery/portfolio-draft.patch` and use the portfolio's local development
 preview at `/projects/nba-draft-success/`. The page has `draft: true`. A normal
 production build omits its route, homepage entry, project listing and sitemap entry.
-Raw upstream source caches stay local. See [research.md](research.md) for the
+Raw upstream source caches stay local. See [docs/methods/research.md](docs/methods/research.md) for the
 inputs needed to regenerate the analytical results.
 
 ## Where to work
 
 Run the R scripts from the repository root so their relative data paths resolve.
+See the [run order and prerequisites](docs/reproducibility/README.md).
 
 | Task | Start here | Result or check |
 | --- | --- | --- |
-| Collect draft picks, participation and LEBRON | [Collector](collect-data.R) | [Source dates and hashes](provenance.json) |
-| Rebuild the pick curves and compare held-out errors | [Draft analysis](analyze-draft.R) | [Model checks](validate-results.R) |
-| Find the historical player for each expected pick | [Approved matching method](expected-pick-references.R) | [Independent validation](validate-expected-pick-references.R) |
-| Compare annual production at a salary ceiling | [Contract comparison](trade-benchmarks.R) | [Equal-budget check](validate-rookie-budget-comparison.R) |
-| Inspect the separate player-to-player experiment | [Research protocol](player-production-twins-protocol.md) | [Experiment report](player-production-twin-report.md) |
+| Collect draft picks, participation and LEBRON | [Collector](scripts/collect-data.R) | [Source dates and hashes](data/processed/provenance.json) |
+| Rebuild the pick curves and compare held-out errors | [Draft analysis](scripts/analyze-draft.R) | [Model checks](tests/validate-results.R) |
+| Find the historical player for each expected pick | [Approved matching method](scripts/expected-pick-references.R) | [Independent validation](tests/validate-expected-pick-references.R) |
+| Compare annual production at a salary ceiling | [Contract comparison](scripts/trade-benchmarks.R) | [Equal-budget check](tests/validate-rookie-budget-comparison.R) |
+| Inspect the separate player-to-player experiment | [Research protocol](docs/methods/player-production-twins-protocol.md) | [Experiment report](docs/reports/player-production-twin-report.md) |
 
 <details>
 <summary>Original project brief, interpretation rules and working agreements</summary>
@@ -157,7 +185,7 @@ Future work should consult it and update it when decisions change.
 
 ## Data sources
 
-See [research.md](research.md) and [provenance.json](provenance.json) for the sources used and their fingerprints.
+See [docs/methods/research.md](docs/methods/research.md) and [data/processed/provenance.json](data/processed/provenance.json) for the sources used and their fingerprints.
 
 - [NBA draft history](https://www.nba.com/stats/draft/history): candidate source for
   draft selections.
@@ -215,7 +243,7 @@ Design. Include model and limitations sections, and make selected underlined
 terms open a short definition with a link to the glossary.
 
 The original mixed basketball and interface panels are recorded in
-[the review log](panel-review.md). The current review proceeds in two stages.
+[the review log](docs/reviews/panel-review.md). The current review proceeds in two stages.
 
 1. Five new sports analytics research reviewers independently grade the metrics,
    model logic, validation, and fidelity of statistical comparisons. Keep their
@@ -233,7 +261,7 @@ trade benchmark explicit. [Wharton Sports Analytics Journal](https://wsb.wharton
 The metric provider describes LEBRON as an on-court impact rate per 100
 possessions. [BBall Index methodology](https://www.bball-index.com/lebron-introduction/).
 
-Keep the initial work in the existing repository structure. Ask before adding
+The initial work used a flat structure; the November 5, 2026 reorganization groups files by purpose. Ask before adding
 dependencies, moving or reorganizing files, or deleting work. Commit each completed
 step with a clear description of what changed.
 
