@@ -83,5 +83,5 @@ approval hashes; the numerical results and matching logic are unchanged.
 Use the baseline commit to recover the exact reviewed bytes. This is a mechanical
 migration, not a new review or a new statistical approval.
 
-The [website handoff](../../delivery/README.md) retains its original source patch
-unchanged, including its frozen data and draft status.
+The [website handoff](../../delivery/README.md) contains the website source patch, including its frozen analytical data and
+draft status. Interface-only additions are recorded in the handoff notes.
