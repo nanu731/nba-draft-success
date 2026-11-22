@@ -162,10 +162,10 @@ index 0000000..666c627
 +</style>
 diff --git a/src/components/DraftExpectedReference.astro b/src/components/DraftExpectedReference.astro
 new file mode 100644
-index 0000000000000000000000000000000000000000..5238935cd4ff8d6a4816035b96a9bd96fe6c56bd
+index 0000000000000000000000000000000000000000..f6a6e2dd767bb4f6f2876541409dc9ef58e0f0dc
 --- /dev/null
 +++ b/src/components/DraftExpectedReference.astro
-@@ -0,0 +1,41 @@
+@@ -0,0 +1,44 @@
 +---
 +import DefinitionHelp from './DefinitionHelp.astro';
 +import refs from '../data/draft-expected-pick-references.json';
@@ -173,26 +173,29 @@ index 0000000000000000000000000000000000000000..5238935cd4ff8d6a4816035b96a9bd96
 +import outcomes from '../data/draft-actual-outcomes.json';
 +import draft from '../data/draft-results.json';
 +const f=(n:number|null|undefined,d=2)=>n==null?'Unavailable':(Math.abs(n)<0.5*10**-d?0:n).toFixed(d);
-+const signed=(n:number,d=2)=>(n>=0?'+':'')+f(n,d);
++const jokic = outcomes.players.find(p=>p.pick===41 && p.draft_year===2014)!;
 +// Approval is external to these exact, immutable export bytes: five technical votes on SHA-256 1c410d44…42a47e2.
 +if(approval.status!=='approved'||approval.approved!==5||approval.analytical_files['expected-pick-references.json']!=='1c410d4433f3df0d2e999a4fa5bc153ebf165d377e20d3ffe3f12c53a42a47e2')throw new Error('Expected-pick approval mismatch');
 +if(refs.schema_version!=='nba-draft-expected-pick-reference-v1'||refs.picks.length!==60||refs.picks.some(r=>Math.abs(r.target.expected_war-draft.picks[r.pick-1].expected_war)>0.000001||r.target.rate_target!==null||r.alternatives.length>3||r.selected_candidate_id!==null&&!r.alternatives.some(a=>a.profile_id===r.selected_candidate_id)||r.alternatives.some(a=>Math.abs(a.war-r.target.expected_war-a.war_gap)>0.000002||Math.abs(a.minutes-r.target.expected_minutes!-a.minutes_gap)>0.000002||!outcomes.players.some(p=>p.pick===a.pick&&p.draft_year===a.draft_year&&Math.abs(p.war!-a.war)<0.000002&&p.minutes===a.minutes))))throw new Error('Expected-pick reference contract mismatch');
 +---
 +<div class="expected-reference" data-expected-reference>
 +{refs.picks.map(r=><section data-reference-pick={r.pick} data-default-reference={r.selected_candidate_id??''} hidden={r.pick!==41} aria-label={`Historical example for pick ${r.pick}`}>
-+  <p class="estimate">The model estimates <strong>{f(r.target.expected_war)} <DefinitionHelp id={`pick-wins-${r.pick}`} label="wins above replacement" detailTarget="draft-definitions">Estimated wins a player adds compared with a readily available replacement playing the same minutes. WAR adds up across the four seasons after draft night.</DefinitionHelp></strong> in total over the first four seasons.</p>
++  <p class="estimate">The model estimates <strong>{f(r.target.expected_war)} <DefinitionHelp id={`pick-wins-${r.pick}`} label="wins above replacement" detailTarget="draft-definitions">Estimated wins a player adds compared with a readily available replacement playing the same minutes. WAR adds up across the four seasons after draft night.</DefinitionHelp></strong> over the first four seasons.</p>
 +  {r.selected_candidate_id===null && <p>No historical player came close enough to illustrate this estimate.</p>}
-+  <div aria-live="polite">{r.alternatives.map(a=><p data-reference-record={a.profile_id} hidden={a.profile_id!==r.selected_candidate_id}>For comparison, {a.from_selected_slot?'a player drafted here':'a player from a different pick'} produced <strong>{f(a.war)} wins above replacement</strong> in four seasons. That was <strong>{a.player}</strong>, drafted No. {a.pick} in {a.draft_year}. {a.within_war_support?(a.within_minutes_support?'His playing time was also close.':'His playing time differed.'):'His production falls outside the matching range.'}</p>)}</div>
 +  {r.observed_slot.fitted_target_outside_observed_war_range && <p>The estimate is outside the range recorded by players drafted at this spot.</p>}
-+  <a class="actual-link" href={r.pick===41?'?pick=41&player=2014#draft-historical':'#draft-historical'}>{r.pick===41?'See Jokić and the other No. 41 picks':`See who was actually drafted No. ${r.pick}`} →</a>
-+  <details><summary>How this estimate compares with real players</summary>
++  <a class="actual-link" href={r.pick===41?'?pick=41&player=2014#draft-historical':'#draft-historical'}>{r.pick===41?`See how Jokić produced ${f(jokic.war)} wins above replacement at No. 41`:`See who was actually drafted No. ${r.pick}`} →</a>
++  <details><summary>
++    <span data-reference-record="" hidden={r.selected_candidate_id!==null}>How the model finds a comparison player</span>
++    {r.alternatives.map(a=><span data-reference-record={a.profile_id} hidden={a.profile_id!==r.selected_candidate_id}>{a.within_war_support?'Similar production':'Outside the matching range'} · {a.player}, {f(a.war)} wins above replacement</span>)}
++  </summary>
++    <p>A comparison player can come from any pick. A close total illustrates the estimate. Individual careers vary.</p>
 +    <p>The model uses picks across the 2009–2022 drafts. At No. {r.pick} there were {r.observed_slot.n_complete_war} complete records. Their average was {f(r.observed_slot.mean_war)} wins above replacement and their median was {f(r.observed_slot.median_war)}.</p>
 +    <label>Compare another player<select data-reference-choice aria-label={`Historical example for pick ${r.pick}`}><option value="" disabled selected={!r.selected_candidate_id}>No supported example</option>{r.alternatives.map(a=><option value={a.profile_id} selected={a.profile_id===r.selected_candidate_id}>{a.player} · No. {a.pick} in {a.draft_year}</option>)}</select></label>
-+    {r.alternatives.map(a=>{const record=outcomes.players.find(p=>p.pick===a.pick&&p.draft_year===a.draft_year)!;return <article data-reference-record={a.profile_id} hidden={a.profile_id!==r.selected_candidate_id}>
-+      <p>{a.player} played {f(a.minutes,0)} NBA minutes. The model estimates {f(r.target.expected_minutes,0)} minutes for this pick. His four-season WAR differs from the estimate by {signed(a.war_gap)}.</p>
++    {r.alternatives.map(a=>{const record=outcomes.players.find(p=>p.pick===a.pick&&p.draft_year===a.draft_year)!;return <article aria-live="polite" data-reference-record={a.profile_id} hidden={a.profile_id!==r.selected_candidate_id}>
++      <p>{a.player} went No. {a.pick} in {a.draft_year} and played {f(a.minutes,0)} NBA minutes. The model estimates {f(r.target.expected_minutes,0)} minutes for No. {r.pick}.{!a.within_war_support?' His production falls outside the matching range.':!a.within_minutes_support?' His playing time falls outside the matching range.':''}</p>
 +      <details><summary>{a.player}’s four seasons</summary><p>{a.games} games. His possession-weighted LEBRON was {f(a.lebron)} over his measured minutes.</p><table><caption>Playing time after draft night</caption><thead><tr><th>Season</th><th>Minutes</th><th>Games</th></tr></thead><tbody>{record.annual_exposure.map(y=><tr><th scope="row">{a.draft_year+y.year_after_draft-1}–{String(a.draft_year+y.year_after_draft).slice(-2)}</th><td>{y.minutes}</td><td>{y.games}</td></tr>)}</tbody></table></details>
 +    </article>})}
-+    <details><summary>Matching rules and uncertainty</summary><p>We look for similar four-season WAR first, then similar playing time. A player can come from any pick. Similar totals can come from very different playing styles. The library includes {refs.meta.n_complete_library} complete records and excludes {refs.meta.n_unresolved_excluded} unresolved records.</p><p>The 95% interval for the estimated average is {f(r.target.war_low)} to {f(r.target.war_high)} WAR and {f(r.target.minutes_low,0)} to {f(r.target.minutes_high,0)} minutes. Individual careers vary more. Matching on WAR alone would yield {r.baseline_reference.player}.</p></details>
++    <details><summary>Matching rules and uncertainty</summary><p>We look for similar four-season WAR first, then similar playing time. Similar totals can come from very different playing styles. The library includes {refs.meta.n_complete_library} complete records and excludes {refs.meta.n_unresolved_excluded} unresolved records.</p><p>The 95% interval for the estimated average is {f(r.target.war_low)} to {f(r.target.war_high)} WAR and {f(r.target.minutes_low,0)} to {f(r.target.minutes_high,0)} minutes. Individual careers vary more. Matching on WAR alone would yield {r.baseline_reference.player}.</p></details>
 +  </details>
 +</section>)}
 +</div>
@@ -209,10 +212,10 @@ index 0000000000000000000000000000000000000000..5238935cd4ff8d6a4816035b96a9bd96
 +</style>
 diff --git a/src/components/DraftExplorer.astro b/src/components/DraftExplorer.astro
 new file mode 100644
-index 0000000000000000000000000000000000000000..1939625f223d30cce5a9b7d94e426250bff0d93f
+index 0000000000000000000000000000000000000000..6d6f914310a656ce44ac59027778739240b0114b
 --- /dev/null
 +++ b/src/components/DraftExplorer.astro
-@@ -0,0 +1,786 @@
+@@ -0,0 +1,784 @@
 +---
 +import data from '../data/draft-results.json';
 +import pickSpark from '../assets/draft-pick-spark.png';
@@ -358,7 +361,7 @@ index 0000000000000000000000000000000000000000..1939625f223d30cce5a9b7d94e426250
 +    return <section data-view={view.id} hidden={view.id !== 'war'} aria-label={view.label}>
 +      <p class="plot-unit"><strong>{view.id==='rate'?'LEBRON: points per 100 possessions relative to league average':'WAR: estimated wins above replacement over four seasons'}</strong></p>
 +
-+      <output class="sr-only" data-selected-readout>Selected pick 41</output>
++      <output class="live-answer" data-selected-readout>Pick 41 average: {f(view.rows[40].mean)}. {view.id==='rate'?'Average across all rated picks':'Model estimate'}: {f(view.rows[40].expected)}.</output>
 +      <div class="chart-and-result">
 +      <aside class="player-tools" aria-label="Select and inspect an actual player">
 +      {view.rows.map(p=>{
@@ -369,8 +372,7 @@ index 0000000000000000000000000000000000000000..1939625f223d30cce5a9b7d94e426250
 +      <output class="plot-player-readout" data-plot-player-readout aria-live="polite">Choose a player by name or tap a blue dot.</output>
 +      </aside>
 +      <figure>
-+        <figcaption id={`draft-legend-${view.id}`}><span class="legend-key"><span class="key-dot" aria-hidden="true"></span>Pick mean</span> <span class="legend-key"><span class="key-fit" aria-hidden="true"></span>{view.id==='rate'?'Shared rate benchmark':'Fit'}</span> <span class="legend-key"><span class="key-band" aria-hidden="true"></span>{view.id==='rate'?'95% pooled mean interval':'95% fit interval'}</span> <span class="legend-key"><span class="key-actual" aria-hidden="true"></span>Players · tap</span></figcaption>
-+        {view.id==='rate' && <p class="rate-note" data-top-five-note hidden><strong>Top-five held-out check:</strong> {f(diagnostics.held_out.lebron[0].predicted_mean)} predicted vs {f(diagnostics.held_out.lebron[0].observed_mean)} observed LEBRON among {diagnostics.held_out.lebron[0].n_measured} rated players in 2020–2022. These predictions use the training-period pooled benchmark; the plotted curve is the full-data refit.</p>}
++        <figcaption id={`draft-legend-${view.id}`}><span class="legend-key"><span class="key-dot" aria-hidden="true"></span>Average at this pick</span> <span class="legend-key"><span class="key-fit" aria-hidden="true"></span>{view.id==='rate'?'Average across all rated picks':'Model estimate'}</span> <span class="legend-key"><span class="key-band" aria-hidden="true"></span>{view.id==='rate'?'95% interval for the shared average':'95% interval for the model average'}</span> <span class="legend-key"><span class="key-actual" aria-hidden="true"></span>Players · tap</span></figcaption>
 +        <div class="plot-frame">
 +          <div class="y-labels" aria-hidden="true"><span>{max}</span><span>{f((max+min)/2,1)}</span><span>{min!==0 && Math.abs(y(0)-y(min))/260<0.26?'':min}</span>{min!==0 && (max+min)/2!==0 && <span class="zero-label" style={`top:${y(0)/260*100}%`}>0</span>}</div>
 +          <svg viewBox="0 0 600 260" preserveAspectRatio="none" data-plot data-y-values={JSON.stringify(view.rows.map(p=>y(p.mean)))} role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="60" aria-valuenow="41" aria-valuetext="Pick 41" aria-describedby={`draft-legend-${view.id}`} aria-label={`${view.label} by draft pick. Tap a position or use Left and Right arrow keys to choose a slot. Home selects pick 1; End selects pick 60.`}>
@@ -398,9 +400,6 @@ index 0000000000000000000000000000000000000000..1939625f223d30cce5a9b7d94e426250
 +          <span class="x-axis-name" aria-hidden="true">Pick →</span><div class="x-labels" aria-hidden="true">{[1,15,30,45,60].map(p=><span>{p}</span>)}</div>
 +        </div>
 +
-+      {view.id==='war' && <p class="held-out-caption">Held-out 2020–2022 drafts: {f(data.summary.test_rmse)} WAR prediction error (RMSE), versus {f(data.summary.baseline_test_rmse)} for the no-pick baseline. Lower is better.</p>}
-+      <p class="same-population-caption">Same {career.equal_population_correlations.same_rated_participants.n} rated players: pick–WAR rank correlation {f(career.equal_population_correlations.same_rated_participants.pick_war)}; pick–LEBRON {f(career.equal_population_correlations.same_rated_participants.pick_lebron)}.</p>
-+
 +      </figure>      <div class="pick-results">
 +      {view.rows.map(p=>{
 +        const players=observedPlayers.filter(player=>player.pick===p.pick).sort((a,b)=>a.draft_year-b.draft_year);
@@ -415,8 +414,8 @@ index 0000000000000000000000000000000000000000..1939625f223d30cce5a9b7d94e426250
 +          <div class="inline-player"><p data-player-hint hidden></p><a href="#draft-historical" data-open-player-record>Open this player’s four-year record</a></div>
 +          <div class="pick-summary"><h3>Pick {p.pick} · four seasons after selection</h3>
 +          <p class="live-answer">Median {f(p.median)} {view.id==='war'?'four-season WAR':'LEBRON among rated players'}{p.n!==raw.n_drafted?` (n=${p.n})`:''}; {counts} in this window.</p>
-+          <p class="spread-answer">The {f(p.expected)} {view.id==='war'?'four-season WAR fit':'LEBRON shared benchmark'} is a mean. The observed 10th–90th percentiles span {span(p.low,p.high)} {view.id==='war'?'four-season WAR':'points per 100 possessions'}, not a future-player prediction interval.</p>
-+          {p.pick===41 && view.id==='war' && <p class="star-share">Jokić supplied {Math.round(diagnostics.historical_examples.pick_41.war/pick41TotalWar*100)}% of this slot’s total observed four-season WAR. Exceptional outcomes pull the mean above its {f(p.median)} WAR median over four seasons.</p>}
++          <p class="spread-answer">The observed 10th–90th percentiles span {span(p.low,p.high)} {view.id==='war'?'four-season WAR':'points per 100 possessions'}, not a future-player prediction interval.</p>
++          {p.pick===41 && view.id==='war' && <p class="star-share">Jokić supplied {Math.round(diagnostics.historical_examples.pick_41.war/pick41TotalWar*100)}% of this slot’s total observed four-season WAR. That pulls the average above the median.</p>}
 +          {p.pick===1 && <p class="spread-answer">At No. 1, Zion Williamson recorded {f(zion.lebron,3)} LEBRON in {f(zion.minutes,0)} minutes and {f(zion.war,3)} WAR; Paolo Banchero recorded {f(paolo.lebron,3)} LEBRON in {f(paolo.minutes,0)} minutes and {f(paolo.war,3)} WAR. The higher measured rate did not produce the larger accumulated total.</p>}
 +          {view.id==='rate' && <p class="spread-answer">League average and replacement are different baselines: a below-average LEBRON rate can coexist with positive accumulated WAR.</p>}
 +          </div>
@@ -438,6 +437,8 @@ index 0000000000000000000000000000000000000000..1939625f223d30cce5a9b7d94e426250
 +      {view.id === 'rate' && view.summary.selected_model === 'mean' && <p class="rate-warning">The simplicity rule retains the pooled cohort mean after comparing candidate models. It does not establish equal talent or precise calibration at each pick. Rate measurement excludes nonparticipants and unresolved windows.</p>}
 +      </details>
 +      <details class="model-evidence"><summary>Validation and model details</summary>
++        {view.id==='rate' && <p class="rate-note" data-top-five-note hidden><strong>Top-five held-out check:</strong> {f(diagnostics.held_out.lebron[0].predicted_mean)} predicted vs {f(diagnostics.held_out.lebron[0].observed_mean)} observed LEBRON among {diagnostics.held_out.lebron[0].n_measured} rated players in 2020–2022. These predictions use the training-period pooled benchmark; the plotted curve is the full-data refit.</p>}
++      {view.id==='war' && <p>Held-out 2020–2022 drafts: {f(data.summary.test_rmse)} WAR prediction error (RMSE), versus {f(data.summary.baseline_test_rmse)} for the no-pick baseline. Lower is better.</p>}
 +      <details><summary>Held-out prediction errors by pick band — {view.label}</summary>
 +        <p>{diagnostics.meta.evaluation} {diagnostics.meta.error_convention}. The chart above instead uses the final refit on all complete classes.</p>
 +        <table tabindex="0"><caption>{view.unit}; test classes 2020–2022 only. Swipe or use arrow keys to see every column.</caption><thead><tr><th scope="col">Picks</th><th scope="col">n</th><th scope="col">Observed mean</th><th scope="col">Predicted mean</th><th scope="col">Signed error</th><th scope="col">RMSE</th></tr></thead><tbody>{diagnostics.held_out[view.id==='rate'?'lebron':'war'].map(r=><tr><th scope="row">{r.tier}</th><td>{r.n_measured}</td><td>{f(r.observed_mean)}</td><td>{f(r.predicted_mean)}</td><td>{f(r.mean_signed_error)}</td><td>{f(r.rmse)}</td></tr>)}</tbody></table><p>Three test classes give small subgroup samples; these are not precise estimates of lasting tier bias.</p>
@@ -454,7 +455,7 @@ index 0000000000000000000000000000000000000000..1939625f223d30cce5a9b7d94e426250
 +    </section>;
 +  })}
 +
-+  <button type="button" data-jump-pick="41" data-jump-measure="war">Reset chart to pick 41</button>
++  <button type="button" data-jump-pick="41" data-jump-measure="war" data-chart-reset hidden>Reset to pick 41 and total wins</button>
 +  </details>
 +  </section><section data-reader-section id="draft-historical" aria-labelledby="draft-historical-heading"><h2 id="draft-historical-heading" data-historical-heading >Players drafted No. 41</h2>
 +  <div class="section-body">
@@ -667,7 +668,8 @@ index 0000000000000000000000000000000000000000..1939625f223d30cce5a9b7d94e426250
 +        this.querySelectorAll<HTMLElement>('[data-example-method]').forEach(panel=>panel.hidden=panel.dataset.exampleMethod!==examples.value);
 +        const x = 6 + (Number(pick.value)-1)/59*588;
 +        this.querySelectorAll<SVGElement>('[data-plot]').forEach(plot=>{const ys=JSON.parse(plot.dataset.yValues!); const dot=plot.querySelector('[data-selected-dot]')!; dot.setAttribute('cx',String(x));dot.setAttribute('cy',String(ys[Number(pick.value)-1]));});
-+        this.querySelectorAll<HTMLOutputElement>('[data-selected-readout]').forEach(output=>{const view=output.closest('[data-view]')!;const panel=view.querySelector<HTMLElement>(`[data-pick-detail="${pick.value}"]`)!;output.value=view.getAttribute('data-view')==='rate'?`Pick ${pick.value} observed mean: ${panel.dataset.meanLabel} points per 100 possessions. One shared benchmark for all rated picks: ${panel.dataset.fitLabel}.`:`Observed four-season mean: ${panel.dataset.meanLabel} WAR. Fitted four-season mean: ${panel.dataset.fitLabel} WAR.`;});
++        this.querySelectorAll<HTMLOutputElement>('[data-selected-readout]').forEach(output=>{const view=output.closest('[data-view]')!;const panel=view.querySelector<HTMLElement>(`[data-pick-detail="${pick.value}"]`)!;output.value=view.getAttribute('data-view')==='rate'?`Pick ${pick.value} average: ${panel.dataset.meanLabel}. Average across all rated picks: ${panel.dataset.fitLabel} points per 100 possessions.`:`Pick ${pick.value} average: ${panel.dataset.meanLabel} WAR. Model estimate: ${panel.dataset.fitLabel} WAR.`;});
++        this.querySelector<HTMLButtonElement>('[data-chart-reset]')!.hidden=pick.value==='41' && measure.value==='war';
 +        this.querySelector<HTMLButtonElement>('[data-prev-pick]')!.disabled=pick.value==='1';
 +        this.querySelector<HTMLButtonElement>('[data-next-pick]')!.disabled=pick.value==='60';
 +        this.querySelectorAll('[data-selected-line]').forEach(line => {line.setAttribute('x1',String(x));line.setAttribute('x2',String(x));});
@@ -922,7 +924,6 @@ index 0000000000000000000000000000000000000000..1939625f223d30cce5a9b7d94e426250
 +  .annual-target {margin-top:var(--space-xs);font-size:1.3rem;line-height:1.3;}
 +  .annual-cap,.annual-units,.annual-range {font-size:1rem;line-height:1.4;margin-block:var(--space-xs);}
 +  .near-matches p,.near-matches summary {font-size:0.95rem;line-height:1.4;}
-+  .same-population-caption,.held-out-caption {font-size:0.85rem;line-height:1.35;margin-block:var(--space-xs);}
 +  .rate-note {border-block:var(--rule-thin) solid var(--green);padding-block:var(--space-xs);}
 +  @media(max-width:40rem){.near-matches{grid-template-columns:1fr;}}
 +  .plot-unit { margin-block:var(--space-3xs); font-size:0.9rem; }
