@@ -212,10 +212,10 @@ index 0000000000000000000000000000000000000000..f6a6e2dd767bb4f6f2876541409dc9ef
 +</style>
 diff --git a/src/components/DraftExplorer.astro b/src/components/DraftExplorer.astro
 new file mode 100644
-index 0000000000000000000000000000000000000000..6d6f914310a656ce44ac59027778739240b0114b
+index 0000000000000000000000000000000000000000..163a0255b13932e5739259bab6adebc86b83f7cb
 --- /dev/null
 +++ b/src/components/DraftExplorer.astro
-@@ -0,0 +1,784 @@
+@@ -0,0 +1,805 @@
 +---
 +import data from '../data/draft-results.json';
 +import pickSpark from '../assets/draft-pick-spark.png';
@@ -347,7 +347,7 @@ index 0000000000000000000000000000000000000000..6d6f914310a656ce44ac590277787392
 +  <h2 class="sr-only">Pick overview</h2>
 +  <noscript><p>Interactive selection requires JavaScript. The complete pick table below provides both measures.</p></noscript>
 +  <details data-chart><summary>Compare all 60 picks on the chart</summary>
-+  <p>Earlier picks generally produced more total wins. Draft position was less closely tied to impact per possession among players who earned a rating.</p>
++  <p>Earlier picks generally produced more total wins. Draft position was less closely tied to impact per possession among players who earned a rating. <a href="#draft-exceptions">Which picks break the four-season wins trend?</a></p>
 +  <label>Chart measure<select aria-label="Chart measure" data-measure><option value="war">Total wins above replacement</option><option value="rate">Impact per 100 possessions (LEBRON)</option></select></label>
 +  {views.map(view => {
 +    const observedPlayers = actual.players.filter(player=>player.complete_war && (view.id==='war' || Number.isFinite(player.lebron)))
@@ -514,18 +514,25 @@ index 0000000000000000000000000000000000000000..6d6f914310a656ce44ac590277787392
 +        <ul class="near-matches">{t.nearest_matches.map(reference=><li><h4>{displayName(reference.player)}</h4><p><strong>{f(reference.war)} observed WAR</strong> · {dollars(reference.cap_hit)} year-one cap hit</p><details><summary>Contract context</summary><p>{reference.counted_term_seasons} counted {reference.counted_term_seasons===1?'season':'seasons'}, {dollars(reference.counted_cap_total)} total counted cap hits. {reference.team} at snapshot; source age {reference.age}. <a href={reference.source}>Contract source</a>. {gap(reference.annual_difference)}; differences use unrounded inputs.</p></details></li>)}</ul>
 +        <p class="annual-range">Three nearby references from {t.candidates} eligible incumbents: {f(Math.min(...t.nearest_matches.map(r=>r.war)))}–{f(Math.max(...t.nearest_matches.map(r=>r.war)))} observed WAR. Tiny gaps do not establish a uniquely equivalent player.</p>
 +        <details><summary>Comparison assumptions and rookie cost</summary>        {t.pick===41 && <p class="annual-units">The observed pick-41 median is {f(data.picks[40].median_war)} WAR <strong>across four seasons</strong>. The fitted annual target above is a different quantity, even though both round to {f(t.target_annual_war)}.</p>}
-+        <p class="salary-status">{scale?<><strong>Rookie year-one scale range:</strong> {dollars(scale.base_y1*0.8)}–{dollars(scale.base_y1*1.2)} (80–120%). <strong>{salaryRangeStatus(scale.base_y1,t.budget)}</strong> <a href={rookie.cross_check}>Rookie scale source</a>.</>:<><strong>No fixed pick-specific rookie scale is supplied for this second-round slot.</strong> Rookie cost and asset surplus remain unpriced.</>}</p>
++        {scale && <p class="salary-status"><strong>Rookie year-one scale range:</strong> {dollars(scale.base_y1*0.8)}–{dollars(scale.base_y1*1.2)} (80–120%). <strong>{salaryRangeStatus(scale.base_y1,t.budget)}</strong> <a href={rookie.cross_check}>Rookie scale source</a>.</p>}
 +<p>This divides fitted four-season pick WAR by four and compares that average with one observed incumbent season. It does not estimate trade cost or match roles. Counted contract terms are context; the production comparison remains annual.</p><p>{trades.annual_method}</p><p>Snapshots date to October 23, 2026; scenario evaluated November 4. The ceiling applies only to incumbent year-one cap hits, not the pick or total contract cost. No future player production is projected. Growth, role, fit, future deals, control, discounting and trade feasibility are unpriced.</p>{scale&&<p>At 100% rookie scale, four years total {dollars(scale.base_y1+scale.base_y2+scale.option_y3+scale.option_y3*(1+scale.option_y4_raise_pct/100))} only if both team options are exercised. This is not all guaranteed.</p>}</details>
 +      </section>;
 +    })}
-+    <details class="rookie-budget"><summary>Compare at 120% of rookie scale</summary>
-+      <p>This optional panel uses a separate incumbent cap ceiling: 120% of the first-year base scale for picks 1–30. The selected salary ceiling and its comparison above remain unchanged. It retains the same annual WAR target and signed-player eligibility. It is not a first-year rookie forecast, a signed rookie salary, or a trade-feasibility calculation.</p>
-+      {rookieBudget.picks.map(r=><section data-pick-detail={r.pick} hidden={r.pick!==41}>
-+        <h3>Rookie-scale comparison · pick {r.pick} · 120% of base</h3>
-+        <p>{dollars(r.base_y1)} base × 1.20 = <strong>{dollars(r.cap_ceiling)} incumbent cap ceiling</strong> in {rookieBudget.meta.contract_season}. Target: {f(r.expected_war)} four-season WAR ÷ 4 = {f(r.target_annual_war)} WAR per season. <a href={rookie.cross_check}>Scale source</a>.</p>
-+        {r.status==='no_eligible_players'?<p>No eligible incumbents under this ceiling. This scenario remains unpriced.</p>:<><p>Up to three nearby references from {r.n_eligible} eligible incumbents, using observed {rookieBudget.meta.performance_season} WAR.</p><ul class="near-matches">{r.nearest_matches.map(m=><li><h4>{displayName(m.player)}</h4><p>{f(m.war)} observed WAR · {dollars(m.cap_hit)} year-one cap hit.</p><p>{gap(m.annual_difference)} · {dollars(m.budget_remaining)} below ceiling. <a href={m.source}>Contract source</a>.</p></li>)}</ul></>}
-+      </section>)}
-+      {data.picks.filter(p=>p.pick>30).map(p=><p data-pick-detail={p.pick} hidden={p.pick!==41}><strong>Pick {p.pick}: not applicable.</strong> No first-round rookie scale applies to this second-round slot; no ceiling or matches are supplied.</p>)}
++    <p data-second-round-note>Second-round picks have no fixed rookie salary scale.</p>
++    <details class="rookie-budget" hidden><summary>Compare at 120% of rookie scale</summary>
++      {rookieBudget.picks.map(r=>{
++        const rookieIds = r.nearest_matches.map(match=>match.nba_id);
++        const sameBudgets = tradeMatches.filter(t=>t.pick===r.pick && t.nearest_matches.length===rookieIds.length
++          && t.nearest_matches.every(match=>rookieIds.includes(match.nba_id))).map(t=>t.budget_percentile);
++        return <section data-pick-detail={r.pick} data-same-budgets={sameBudgets.join(' ')} hidden>
++          <p data-same-players hidden>All three players above are also the closest matches under the {dollars(r.cap_ceiling)} rookie-scale ceiling.</p>
++          <div data-rookie-results>
++            <p>The year-one salary ceiling is {dollars(r.cap_ceiling)} for {rookieBudget.meta.contract_season}. The production target stays at {f(r.target_annual_war)} WAR per season.</p>
++            {r.status==='no_eligible_players'?<p>No eligible players under this ceiling.</p>:<><p>Closest matches among {r.n_eligible} eligible players, using {rookieBudget.meta.performance_season} production.</p><ul class="near-matches">{r.nearest_matches.map(m=><li><h4>{displayName(m.player)}</h4><p>{f(m.war)} observed WAR · {dollars(m.cap_hit)} year-one cap hit.</p><p>{gap(m.annual_difference)} · {dollars(m.budget_remaining)} below ceiling. <a href={m.source}>Contract source</a>.</p></li>)}</ul></>}
++          </div>
++          <a href={rookie.cross_check}>Rookie scale source</a>
++        </section>;
++      })}
 +    </details>
 +  </div>
 +  </section><section data-reader-section aria-labelledby="draft-career"><h2 id="draft-career">Playing time is part of the result</h2>
@@ -579,9 +586,9 @@ index 0000000000000000000000000000000000000000..6d6f914310a656ce44ac590277787392
 +  <p>{data.uncertainty.mean_intervals}. {data.uncertainty.curve_intervals}. {data.uncertainty.correlation_intervals}.</p>
 +
 +  </details>
-+  <details><summary>Which picks break the trend?</summary>
-+  <p>Raw pick averages can rise at later slots. The scan below compares observed mean WAR with the fitted WAR trend across all 60 slots; it does not establish a causal or lasting advantage. Simultaneous bands account for scanning the slots together and remain conditional on the selected model.</p>
-+  <p>In this scan, pick 56's mean WAR is {f(data.anomalies[55].mean_war)} versus fitted {f(data.anomalies[55].expected_war)}: a residual of {f(data.anomalies[55].residual)}. Removing the highest-WAR player at every slot and refitting shrinks that residual to {f(data.anomalies[55].without_best_residual)}. The main scan's simultaneous 95% band {span(data.anomalies[55].simultaneous_low,data.anomalies[55].simultaneous_high)} does not establish a lasting effect. The negative sign is conditional on this expected curve: another eligible curve can change the sign. This is a model-choice-dependent residual, not a lasting slot effect, a forecast or a reason to prefer a nearby slot.</p>
++  <details><summary id="draft-exceptions">Which picks break the trend?</summary>
++  <p>No. 56 averaged {f(data.anomalies[55].mean_war)} wins above replacement over four seasons, compared with a model estimate of {f(data.anomalies[55].expected_war)}. Another eligible curve can reverse the direction of that gap.</p>
++  <p>The observed average minus the estimate was {f(data.anomalies[55].residual)} WAR. Removing the highest-WAR player at every pick and refitting reduced the gap to {f(data.anomalies[55].without_best_residual)}. The 95% band of {span(data.anomalies[55].simultaneous_low,data.anomalies[55].simultaneous_high)} WAR accounts for checking all 60 slots with the chosen curve.</p>
 +  <details><summary>Pick 56: period and exceptional-player checks</summary><p>Against the same main fitted curve, the observed-minus-fitted WAR residual in 2009–2015 is {f(data.anomalies[55]['residual_2009-2015'])}; in 2016–2022: {f(data.anomalies[55]['residual_2016-2022'])}. After removing the highest-WAR player at every slot and refitting, the residual is {f(data.anomalies[55].without_best_residual)}. These checks are negative relative to the specified main curve or its refit. They do not establish a curve-independent direction: the sign depends on the expected curve chosen.</p></details>
 +  <details><summary>Matched adjacent-slot differences</summary><p>{career.meta.adjacent_sign}. Positive differences favor the later-numbered slot on the measured outcome. Each row uses only draft classes observed at both slots. Intervals are pointwise and exploratory, without a simultaneous correction for scanning all pairs.</p>{(['war','lebron'] as const).map(key=><table tabindex="0"><caption>{key==='war'?'Four-season WAR':'Four-season LEBRON rate among measured participants'}: later slot minus earlier slot within the same classes.</caption><thead><tr><th scope="col">Earlier → later</th><th scope="col">Matched classes</th><th scope="col">Missing pairs</th><th scope="col">Mean difference</th><th scope="col">95% interval</th></tr></thead><tbody>{career.adjacent_slots[key].map(r=><tr><th scope="row">{r.pick} → {r.next_pick}</th><td>{r.n_matched_classes}</td><td>{r.n_missing_pair_classes}</td><td>{f(r.mean_difference)}</td><td>{r.n_matched_classes<=3 && 'observed_class_differences' in r?<><strong>Only three pairs; no stable interval.</strong><ul>{r.observed_class_differences.map(pair=><li>{pair.draft_year}: {f(pair.difference)} later-minus-earlier</li>)}</ul></>:span(r.low,r.high)}</td></tr>)}</tbody></table>)}</details>
 +  <details><summary>Explore all pick deviations</summary><table tabindex="0"><caption>Observed mean minus fitted four-season WAR; simultaneous 95% bands.</caption><thead><tr><th scope="col">Pick</th><th scope="col">Difference</th><th scope="col">Band</th><th scope="col">Exploratory signal</th></tr></thead><tbody>{data.anomalies.map(a=><tr><th scope="row">{a.pick}</th><td>{f(a.residual)}</td><td>{span(a.simultaneous_low,a.simultaneous_high)}</td><td>{a.scan_supported ? 'Band excludes zero' : 'Band includes zero'}</td></tr>)}</tbody></table></details>
@@ -661,6 +668,15 @@ index 0000000000000000000000000000000000000000..6d6f914310a656ce44ac590277787392
 +        const openTrade = this.querySelector<HTMLElement>('[data-trade-pick]:not([hidden])')?.querySelector('details')?.open ?? false;
 +        this.querySelectorAll<HTMLElement>('[data-view]').forEach(panel => panel.hidden = panel.dataset.view !== measure.value);
 +        this.querySelectorAll<HTMLElement>('[data-pick-detail]').forEach(panel => panel.hidden = panel.dataset.pickDetail !== pick.value);
++        const rookiePanel=this.querySelector<HTMLDetailsElement>('.rookie-budget')!;
++        const rookiePick=rookiePanel.querySelector<HTMLElement>(`[data-pick-detail="${pick.value}"]`);
++        rookiePanel.hidden=!rookiePick;
++        this.querySelector<HTMLElement>('[data-second-round-note]')!.hidden=Boolean(rookiePick);
++        if(rookiePick){
++          const samePlayers=rookiePick.dataset.sameBudgets!.split(' ').includes(budget.value);
++          rookiePick.querySelector<HTMLElement>('[data-same-players]')!.hidden=!samePlayers;
++          rookiePick.querySelector<HTMLElement>('[data-rookie-results]')!.hidden=samePlayers;
++        }
 +        this.querySelectorAll<HTMLElement>('[data-trade-pick]').forEach(panel => { panel.hidden = panel.dataset.tradePick !== pick.value || panel.dataset.tradeBudget !== budget.value; if (!panel.hidden) { const details=panel.querySelector('details'); if (details) details.open=openTrade; } });
 +        this.querySelectorAll<HTMLElement>('[data-player-picker-pick]').forEach(field=>field.hidden=field.dataset.playerPickerPick!==pick.value);
 +        this.querySelectorAll('[data-actual-slot]').forEach(group=>group.toggleAttribute('hidden',group.getAttribute('data-actual-slot')!==pick.value));
@@ -758,7 +774,7 @@ index 0000000000000000000000000000000000000000..6d6f914310a656ce44ac590277787392
 +        output.value=select.value?option.dataset.summary!+(smallRate?' Small minute sample; interpret cautiously.':''):hint.dataset.nearby?`Nearby: ${hint.dataset.nearby}. Use the actual-player chooser; none is selected automatically.`:'No actual player is selected. Use the actual-player chooser.';
 +      }));
 +      this.querySelectorAll<HTMLSelectElement>('[data-historical-player]').forEach(select=>select.addEventListener('change',()=>{selectedYear=select.value;update();this.querySelector<HTMLElement>('[data-active-player-record]:not([hidden]) .player-record-name')?.scrollIntoView({block:'start'});}));
-+      const showSection=(target:Element)=>{
++      const showSection=(target:Element, saveHistory=true)=>{
 +        const section=target.closest<HTMLElement>('[data-reader-section]');if(!section)return;
 +        activeSection=section.id || section.getAttribute('aria-labelledby')!;
 +        this.querySelector<HTMLSelectElement>('[data-reader-nav]')!.value=activeSection;
@@ -768,14 +784,19 @@ index 0000000000000000000000000000000000000000..6d6f914310a656ce44ac590277787392
 +        this.querySelectorAll<HTMLAnchorElement>('.explorer-jumps a').forEach(link=>{const destination=document.getElementById(link.hash.slice(1));if(destination?.closest('[data-reader-section]')===section)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
 +        let parent:Element|null=target;while(parent && parent!==section){if(parent instanceof HTMLDetailsElement)parent.open=true;parent=parent.parentElement;}
 +        updateHeading();
-+        saveState();
++        if(saveHistory)saveState();
 +      };
 +      this.addEventListener('click',event=>{
 +        const button=(event.target as Element).closest<HTMLElement>('[data-detail-target]');
 +        const target=button && document.getElementById(button.dataset.detailTarget!);
 +        if(target){restoring=true;showSection(target);restoring=false;}
 +      },true);
-+      this.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{const target=document.getElementById(link.hash.slice(1));if(target)showSection(target);if(link.closest('.explorer-jumps')){event.preventDefault();}}));
++      this.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{
++        const target=document.getElementById(link.hash.slice(1));
++        const isSectionNav=Boolean(link.closest('.explorer-jumps'));
++        if(target)showSection(target,isSectionNav);
++        if(isSectionNav)event.preventDefault();
++      }));
 +      this.querySelectorAll<HTMLButtonElement>('[data-open-validation]').forEach(button=>button.addEventListener('click',()=>{const details=button.closest('[data-view]')!.querySelector<HTMLDetailsElement>('.model-evidence')!;details.open=true;details.querySelectorAll<HTMLDetailsElement>('details').forEach(panel=>panel.open=true);details.querySelector<HTMLElement>('[data-model-comparison]')!.scrollIntoView({block:'start'});}));
 +      const restoreState=()=>{
 +        restoring=true;
