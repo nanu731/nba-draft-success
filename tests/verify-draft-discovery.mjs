@@ -12,7 +12,34 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  const project = new URL(url);
+  for (const entry of ['/', '/projects/']) {
+    await page.goto(new URL(entry, project).href);
+    const hook = page.getByRole('link', {name: /Nikola Jokić went 41st/});
+    assert.equal(new URL(await hook.getAttribute('href'), project).pathname, project.pathname);
+  }
+  await page.getByRole('link', {name: /Nikola Jokić went 41st/}).click();
+  await page.waitForFunction(() => !document.querySelector('[data-surprise-pick]')?.disabled);
+  assert.equal(await page.locator('main h1').innerText(), 'What is pick No. 41 worth?');
+  const reference = page.locator('[data-reference-pick]:visible');
+  assert.match(await reference.locator('.estimate').innerText(), /1\.86/);
+  assert.match(await reference.locator('p[data-reference-record]:visible').innerText(), /different pick.*1\.96.*Saben Lee.*38.*2020/);
+  await page.getByRole('link', {name:/See Jokić/}).click();
+  await page.locator('[data-active-player-record]:visible h3', {hasText:/Joki/}).waitFor();
+  const record = page.locator('[data-active-player-record]:visible');
+  assert.match(await record.innerText(), /26\.09 wins above replacement.*1\.86/);
+  await record.getByText('Playing time and impact rating', {exact:true}).click();
+  assert.match(await record.innerText(), /4\.06 points per 100 possessions above league average/);
+  await page.goBack();
+  await reference.waitFor();
+  await reference.getByRole('button', {name:/Explain wins above replacement/}).click();
+  await reference.getByRole('button', {name:/See all definitions/}).click();
+  assert(await page.locator('#draft-definitions').isVisible());
   await page.goto(url);
+  await page.locator('[data-chart] > summary').click();
+  await page.locator('[data-measure]').selectOption('rate');
+  assert(await page.locator('[data-view="rate"]').isVisible());
+  assert.match(await reference.locator('.estimate').innerText(), /1\.86/);
   const button = page.locator('[data-surprise-pick]');
   const pick = page.locator('[data-pick]');
   await button.waitFor();
@@ -22,6 +49,7 @@ try {
   const original = await pick.inputValue();
   await button.click();
   assert.notEqual(await pick.inputValue(), original);
+  assert.equal(await page.locator('main h1').innerText(), `What is pick No. ${await pick.inputValue()} worth?`);
   await page.waitForFunction(() => document.querySelector('[data-pick-spark]').getContext('2d').getImageData(0,0,112,108).data.some((v,i)=>i%4===3&&v>0));
   await page.waitForFunction(() => document.querySelector('[data-pick-spark]').getContext('2d').getImageData(0,0,112,108).data.every((v,i)=>i%4!==3||v===0));
   for (let i=0;i<20;i++) {
@@ -69,7 +97,7 @@ try {
   const noScript = await browser.newPage({javaScriptEnabled:false});
   await noScript.goto(url);
   assert(await noScript.locator('[data-surprise-pick]').isDisabled());
-  console.log('PASS: sprite plays and clears, repeated picks change, URL/reload, Enter/Space/focus, 1440/375/320px reflow and target size, reduced motion, missing artwork and no-JS fallback.');
+  console.log('PASS: both portfolio hooks, opening estimate and comparison, Jokić record, impact units, glossary, chart measure, sprite plays and clears, repeated picks change, URL/reload, Enter/Space/focus, 1440/375/320px reflow and target size, reduced motion, missing artwork and no-JS fallback.');
 } finally {
   await browser.close();
 }

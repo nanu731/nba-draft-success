@@ -30,3 +30,28 @@ The four fans who had reported search or history friction retried their original
 | Occasional family viewer | Submitted **Lillard** once and opened Damian Lillard (2012, pick 6, 30.85 WAR). Back restored the pick-7 Players view; Overview restored Meeks and the 7.97 target. |
 
 The coordinator separately submitted **Brown** in a fresh rendered tab. The page presented 11 distinct year-and-pick-labeled choices and left the choice unselected. All three reported partial-name retries and the stale history confirmation are resolved. No new score or satisfaction vote was requested or substituted for the cold study. The focused follow-up is complete.
+
+
+## Pick-first revision
+
+On November 22, 2026, five fresh NBA-fan agents independently entered through
+the homepage or Projects listing and used the rendered local draft. They received
+no model explanation or walkthrough. All five reported satisfaction.
+
+| Visit | What the reader found |
+|---|---|
+| Desktop, player search | Followed Jokić’s No. 41 record and found Giannis at No. 15 by first name. |
+| 390 × 844 phone viewport | Read the model estimate, opened Jokić, switched to No. 7, and selected Stephen Curry. Wanted the estimate beside the player result. |
+| Desktop, term and salary lookup | Opened the wins-above-replacement definition, switched to No. 42 and recognized that salary eligibility gives no negotiated trade price. |
+| Laptop, portfolio entry | Compared Jokić’s 26.09 wins above replacement with the 1.86 estimate. Paused over why Saben Lee went 38th. |
+| Desktop, second-round search | Compared Jokić with the pick estimate and found Draymond Green at No. 35 using only his first name. |
+
+The revised opening identifies a cross-pick comparison before introducing the
+player. Player records display the modeled pick benchmark beside the observed
+total. The optional impact breakdown explains LEBRON in points per 100
+possessions relative to league average. Jokić’s calculation is available on demand.
+
+Two returning reviewers retried their original points of friction. The phone
+reader could compare 26.09 with 1.86 on the same screen. The desktop reader
+correctly explained both Saben Lee’s role and the units of Jokić’s 4.06 rating.
+These are simulated visits. Human click-through and retention remain unmeasured.
